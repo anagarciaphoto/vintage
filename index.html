@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
-<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a comic strip maker and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261222-190301">
+<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
+<meta name="sg-build" content="20261222-222455">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -14,6 +14,7 @@ button,select{font:inherit;color:inherit}
 .b{background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:4px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
 .b:active,.b[aria-pressed=true]{border-color:var(--edge) var(--hi) var(--hi) var(--edge);box-shadow:inset 2px 2px var(--lo);background:#fbeae3}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -36,8 +37,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .tools .b{padding:4px 9px}.tools output{margin-left:auto;padding:0 6px;font-variant-numeric:tabular-nums}
 .stage{flex:1;min-height:0;position:relative;overflow:hidden;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);touch-action:none}
 .stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163066;padding:16px 18px;text-align:center;width:min(290px,88%);z-index:9000}
+.msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163066;padding:16px 18px;text-align:center;width:min(290px,88%);z-index:9000;font-size:16px;font-weight:400}
 .msg h2{margin:0 0 6px;font-size:23px;line-height:1.1}.msg p{margin:0 0 12px;font-size:16px}.msg[hidden]{display:none}
+.msg input{display:block;width:100%;height:46px;margin:0 0 12px;padding:0 10px;font:16px "Pixelify Sans",Verdana,sans-serif;text-align:center;color:var(--ink);background:#fffaf3;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge)}.msg .share{display:flex;gap:10px;align-items:center;text-align:left;font-size:15px;margin:0 0 12px;min-height:44px;cursor:pointer}.msg .share input{width:24px;height:24px;margin:0;flex:none;accent-color:#0e5a63}.tabs{display:flex;gap:4px;margin-bottom:5px}.tabs .b{flex:1}.msg .won{font-weight:600;color:#a3264c;margin-bottom:8px}
+.board{top:50%;width:min(350px,96%);max-height:97%;overflow-y:auto;padding:12px;z-index:9001;touch-action:pan-y}.board p{margin:0 0 6px}.board select{width:100%;height:44px;font-size:16px;background:#fffaf3;border:2px solid var(--edge);padding:0 8px;margin-bottom:6px}.board ol{list-style:none;margin:0 0 4px;padding:0;background:#fffaf3;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);text-align:left}.board li{display:flex;gap:8px;align-items:baseline;padding:1px 10px;font-size:16px}.board li:nth-child(even){background:#fbe9e1}.board li.me{background:#ffd98a;font-weight:600}.board b{width:20px;text-align:right;color:#a3264c}.board span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board small{font-size:13px;color:#74384f;white-space:nowrap}.board i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}.board h2{font-size:21px;margin-bottom:2px}.brow{position:sticky;bottom:-12px;background:var(--face);margin:0 -4px;padding:4px 0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.brow [hidden]{display:none}
 #bar{height:52px;display:flex;gap:4px;padding:3px;background:var(--face);border-top:2px solid var(--hi);z-index:9500;position:relative}
 #start{font-weight:600;font-size:18px;padding:0 12px}#start svg{width:24px;height:24px}
 #tasks{flex:1;display:flex;gap:3px;overflow:hidden}
@@ -59,6 +62,11 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 <nav id="menu" hidden><header>Sawgrass</header><h3>Programs. The button on the right keeps one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
 <footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
 <div id="saver" hidden></div>
+<script>
+// PUBLIC SCORE BOARDS: put your Firebase project ID between the quotes, for example "sawgrass-1a2b3".
+// It is not a password. Leave it empty and every score stays on the device it was made on.
+window.SG_BOARD_PROJECT = "";
+</script>
 <script>
 // Sawgrass: window manager, Start menu, shortcuts, sound and shared helpers.
 const $=s=>document.querySelector(s);
@@ -89,12 +97,12 @@ SG.pad=(root,cb,mid)=>{const p=el('div',{className:'pad'});for(const[d,t,n]of[['
 SG.swipe=(e,cb)=>{let o=null;e.addEventListener('pointerdown',v=>{o=[v.clientX,v.clientY]});e.addEventListener('pointermove',v=>{if(!o)return;const x=v.clientX-o[0],y=v.clientY-o[1];if(Math.max(Math.abs(x),Math.abs(y))<26)return;cb(Math.abs(x)>Math.abs(y)?x>0?'r':'l':y>0?'d':'u');o=[v.clientX,v.clientY]});for(const k of['pointerup','pointercancel','pointerleave'])e.addEventListener(k,()=>o=null)};
 SG.arrows={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
 // ---- saving a picture: through Claude when hosted there, as a plain download anywhere else
-SG.saver=async()=>{if(!window.claude)return(cv,name)=>cv.toBlob(b=>{const u=URL.createObjectURL(b),l=el('a',{href:u,download:name});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
-  try{const d=await claude.use('downloads');return d&&(async(cv,name)=>{try{await d.save({filename:name,data:await new Promise(r=>cv.toBlob(r,'image/png'))})}catch{}})}catch{return null}};
+SG.saver=async()=>{const blob=x=>x instanceof Blob?Promise.resolve(x):new Promise(r=>x.toBlob(r,'image/png'));if(!window.claude)return(x,name)=>blob(x).then(b=>{const u=URL.createObjectURL(b),l=el('a',{href:u,download:name});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+  try{const d=await claude.use('downloads');return d&&(async(x,name)=>{try{await d.save({filename:name,data:await blob(x)})}catch{}})}catch{return null}};
 // ---- notices, and watching for a newer copy of the page
 SG.toast=(text,btn,fn)=>{$('#toast')?.remove();const t=el('div',{id:'toast'}),m=el('span',{textContent:text}),b=el('button',{className:'b',textContent:btn}),x=el('button',{className:'b',textContent:'✕'});t.setAttribute('role','status');x.setAttribute('aria-label','Dismiss');b.onclick=()=>{t.remove();fn?.()};x.onclick=()=>t.remove();t.append(m,b,x);document.body.append(t)};
 SG.build=()=>$('meta[name=sg-build]').content;
-SG.watch=()=>{const was=SG.get('build',null),now=SG.build();if(was!==now){SG.set('build',now);if(was||SG.get('pins',null))setTimeout(()=>SG.toast('Sawgrass has been updated. New programs are on the desktop.','Lovely'),600)}
+SG.watch=()=>{const was=SG.get('build',null),now=SG.build();if(was!==now){SG.set('build',now);if(was||SG.get('pins',null))setTimeout(()=>SG.toast('Sawgrass has been updated.','Lovely'),600)}
   if(window.claude||!location.protocol.startsWith('http'))return; // claude.ai reloads its own pages
   let told='',last=0;const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{const r=await fetch(location.pathname+'?check='+last,{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).match(/name="sg-build" content="([^"]+)"/)?.[1];
     if(v&&v!=now&&v!=told){told=v;SG.toast('A new version of Sawgrass is ready.','Refresh',async()=>{try{await fetch(location.href,{cache:'reload'})}catch{}location.reload()})}}catch{}};SG.look=()=>{last=0;return look()};
@@ -162,7 +170,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   SG.shortcuts();SG.watch();SG.wall();
   $('#start').onclick=()=>{SG.menu($('#menu').hidden);SG.beep(420,.04)};
   addEventListener('pointerdown',e=>{idleAt=Date.now();if(!$('#menu').hidden&&!e.target.closest('#menu,#start'))SG.menu(false)},true);
-  addEventListener('pointermove',()=>idleAt=Date.now(),{passive:true});addEventListener('keydown',e=>{idleAt=Date.now();if(e.key=='Escape')SG.menu(false)});addEventListener('contextmenu',e=>e.preventDefault());
+  addEventListener('pointermove',()=>idleAt=Date.now(),{passive:true});addEventListener('keydown',e=>{idleAt=Date.now();if(e.key=='Escape')SG.menu(false)});addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
   const snd=()=>$('#snd').innerHTML=SG.svg(`<path fill="#2c1630" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>`+(SG.sound?'<path fill="#e8567c" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#a8707a" d="M11 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));
   snd();$('#snd').onclick=()=>{SG.sound=!SG.sound;SG.set('sound',SG.sound);snd();SG.beep()};
   const idl=()=>$('#idle').textContent='Auto screensaver: '+(SG.get('idle',true)?'on':'off');idl();$('#idle').onclick=()=>{SG.set('idle',!SG.get('idle',true));idl()};
@@ -173,6 +181,55 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{SG.wall();if(small())document.querySelectorAll('.win').forEach(w=>w.classList.add('max'))},150)});
 };
+</script>
+<script>
+// High score boards: a top ten for each game, and for each level or layout where that is fairer.
+{const time=s=>(s/60|0)+':'+String(s%60).padStart(2,'0'),pts=v=>v.toLocaleString()+' pts';
+const DEF={klondike:{b:['Draw 1','Draw 3'],low:1,f:time,by:'Fastest time'},marsh:{b:['Creek','Marsh','Glades'],low:1,f:time,by:'Fastest time'},
+  tiles:{b:['Sandbar','Atoll','Twin keys'],low:1,f:time,by:'Fastest time'},burrow:{b:[1,2,3,4,5,6,7,8].map(n=>'Level '+n),low:1,f:v=>v+' steps',by:'Fewest steps'},
+  ski:{b:['All runs'],f:pts,by:'Highest score'},pinball:{b:['All games'],f:pts,by:'Highest score'},canal:{b:['All games'],f:pts,by:'Highest score'},snake:{b:['All games'],f:pts,by:'Highest score'}};
+const all=()=>SG.get('hs',{}),list=(id,b)=>all()[id]?.[b]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
+// bests saved before the boards existed keep their place
+if(!SG.get('hs',null)){const H={},put=(id,b,k)=>{const v=SG.get(k,null);if(v)(H[id]=H[id]||{})[b]=[{n:'Earlier best',v,d:0}]};
+  put('klondike',SG.get('kl3',false)?1:0,'klb');[0,1,2].forEach(i=>put('marsh',i,'gfb'+i));DEF.tiles.b.forEach((n,i)=>put('tiles',i,'tpb'+n));put('ski',0,'skb');put('pinball',0,'pbb');put('canal',0,'bcb');put('snake',0,'inb');SG.set('hs',H)}
+SG.scores={DEF,list,
+  rank(id,b,v){if(!(v>0))return 0;const r=list(id,b).filter(e=>DEF[id].low?e.v<=v:e.v>=v).length+1;return r<=10?r:0},
+  add(id,b,v,n){const r=this.rank(id,b,v);if(!r)return 0;const H=all(),L=[...list(id,b)];L.splice(r-1,0,{n,v,d:Date.now()});(H[id]=H[id]||{})[b]=L.slice(0,10);SG.set('hs',H);return r},
+  clear(id,b){const H=all();if(H[id])delete H[id][b];SG.set('hs',H)}};
+// show a board over a game; done runs when it is closed
+SG.board=(st,id,b=0,mark=0,btn='Close',done,key='',note='')=>{let pub=SG.world.on&&!note&&SG.get('hsw',true),turn=0;st.querySelector('.board')?.remove();const D=DEF[id],m=el('div',{className:'msg board'}),head=el('h2',{textContent:'High scores'}),sub=el('p'),tb=el('ol'),row=el('div',{className:'brow'});
+  m.setAttribute('role','dialog');m.setAttribute('aria-label',SG.apps[id].name+' high scores');m.append(head,sub);const tabs=[];if(SG.world.on){const r=el('div',{className:'tabs'});for(const[t,p]of[['Everyone',true],['This device',false]]){const q=el('button',{className:'b',textContent:t});q.onclick=()=>{pub=p;note='';SG.set('hsw',p);draw()};tabs.push([q,p]);r.append(q)}m.append(r)}
+  if(D.b.length>1){const s=el('select',{id:'hsb'+id});s.setAttribute('aria-label','Which board');D.b.forEach((n,i)=>s.append(el('option',{value:i,textContent:n})));s.value=b;s.onchange=()=>{b=+s.value;mark=0;key='';note='';draw()};m.append(s)}
+  const ok=el('button',{className:'b',textContent:btn}),cl=el('button',{className:'b',textContent:'Clear board'});let sure=0;ok.onclick=()=>{m.remove();done?.()};
+  cl.onclick=()=>{if(!sure){sure=1;cl.textContent='Clear it for good?';return}SG.scores.clear(id,b);mark=0;draw()};
+  const fill=(L,own)=>{tb.textContent='';for(let i=0;i<10;i++){const e=L[i],li=el('li',{className:(own?i+1==mark:e&&key&&e.key==key)?'me':''});li.append(el('b',{textContent:i+1}),el('span',{textContent:e?e.n:'···'}),el('small',{textContent:e?day(e.d):''}),el('i',{textContent:e?D.f(e.v):''}));tb.append(li)}};
+  const draw=async()=>{sure=0;const at=++turn;cl.textContent='Clear board';tabs.forEach(([q,p])=>q.setAttribute('aria-pressed',p==pub));sub.textContent=note||D.by;if(!pub){const L=list(id,b);cl.hidden=!L.length;return fill(L,true)}
+    cl.hidden=true;fill([],false);sub.textContent='Fetching the board...';try{const L=await SG.world.list(id,b);if(at!=turn)return;fill(L,false);sub.textContent=L.length?D.by:'No one is here yet. Be the first!'}catch{if(at==turn)sub.textContent='The public board cannot be reached just now.'}};
+  draw();row.append(cl,ok);m.append(tb,row);st.append(m);return m};
+// the end of a game: take a name if the result earned a place, otherwise offer the board
+SG.finish=(st,id,b,v,title,text,btn,fn)=>{const r=SG.scores.rank(id,b,v);if(!r){const m=SG.msg(st,title,text,btn,fn),s=el('button',{className:'b',textContent:'High scores'});s.style.marginLeft='6px';s.onclick=()=>SG.board(st,id,b);m.append(s);return m}
+  const go=()=>{const n=inp.value.trim().slice(0,14)||'Anonymous';SG.set('who',n);const at=SG.scores.add(id,b,v,n);SG.beep(880,.1);if(!SG.world.on||!share?.checked){if(share)SG.set('hspost',false);return SG.board(st,id,b,at,btn,fn,'',share?'Saved on this device':'')}SG.set('hspost',true);
+    const w=SG.msg(st,'One moment','Taking your score to the public board.',btn,fn);SG.world.post(id,b,v,n).then(k=>{if(!w.isConnected)return;w.remove();if(k)SG.set('hsw',true);SG.board(st,id,b,at,btn,fn,k,k?'':'Saved here. The public top ten is higher still.')},x=>{const later=!x.status||x.status>=500||x.status==429;if(later)SG.world.hold([id,b,v,n]);if(!w.isConnected)return;w.remove();SG.board(st,id,b,at,btn,fn,'',later?'Saved here. It will be sent when the board can be reached.':'Saved here. The public board did not accept it.')})},m=SG.msg(st,title,text,'Save my score',go);
+  const inp=el('input',{id:'hsname'+id,maxLength:14,value:SG.get('who',''),placeholder:'Your name',autocomplete:'off'}),p=el('p',{className:'won',textContent:r==1?'A new first place!':`Number ${r} on the high score board`});inp.setAttribute('aria-label','Your name for the high score board');
+  for(const k of['keydown','keyup'])inp.addEventListener(k,e=>{e.stopPropagation();if(k=='keydown'&&e.key=='Enter'){m.remove();go()}});
+  let share=null;if(SG.world.on){const l=el('label',{className:'share'});share=el('input',{type:'checkbox',id:'hspost'+id,checked:SG.get('hspost',true)});l.append(share,el('span',{textContent:'Post to the public board. Anyone can see it, so a nickname is wise.'}));m.insertBefore(l,m.lastChild)}
+  const skip=el('button',{className:'b',textContent:'Skip'});skip.style.marginLeft='6px';skip.onclick=()=>{m.remove();fn?.()};const before=share?share.parentNode:m.lastChild;m.insertBefore(p,before);m.insertBefore(inp,before);m.append(skip);return m};
+// the toolbar button; the game holds still while its board is open
+SG.scoreBtn=(id,tools,st,which=()=>0)=>{const b=el('button',{className:'b',textContent:'Scores'});b.setAttribute('aria-label','High scores');b.onclick=()=>{if(st.querySelector('.board'))return;const w=SG.wins[id];w?.app.stop?.();SG.board(st,id,which(),0,'Close',()=>{if(SG.wins[id]?.run)SG.wins[id].app.start?.()})};tools.insertBefore(b,tools.querySelector('output'))}}
+</script>
+<script>
+// The public score boards, kept in a Firestore database. Off until SG_BOARD_PROJECT is filled in near the top of index.html.
+{const PID=(window.SG_BOARD_PROJECT||'').trim(),URL0=`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PID)}/databases/(default)/documents/boards/`;
+const call=async(path,body)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(URL0+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Object.assign(new Error('board '+r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}};
+SG.world={on:!!PID&&!window.claude, // claude.ai does not let a page call other sites
+  async list(id,b){const low=SG.scores.DEF[id].low,r=await call(`${id}_${b}:runQuery`,{structuredQuery:{from:[{collectionId:'entries'}],orderBy:[{field:{fieldPath:'v'},direction:low?'ASCENDING':'DESCENDING'}],limit:10}});
+    return r.filter(x=>x.document).map(({document:d})=>({n:String(d.fields?.n?.stringValue||'?').slice(0,14),v:Number(d.fields?.v?.integerValue)||0,d:Date.parse(d.createTime)||0,key:d.name}))},
+  // sends a score only when it would reach the public top ten; gives back the new entry's key, or '' when it falls short
+  async post(id,b,v,n){const L=await this.list(id,b),low=SG.scores.DEF[id].low;if(L.length>=10&&(low?v>=L[9].v:v<=L[9].v))return'';return(await call(`${id}_${b}/entries`,{fields:{n:{stringValue:n},v:{integerValue:String(v)}}})).name},
+  // scores made while offline wait here for the next visit
+  hold(e){SG.set('hsq',[...SG.get('hsq',[]),e].slice(-12))},
+  async flush(){if(!this.on)return;const Q=SG.get('hsq',[]);if(!Q.length)return;SG.set('hsq',[]);for(const e of Q)try{await this.post(...e)}catch(x){if(!x.status||x.status>=500||x.status==429)this.hold(e)}}};
+setTimeout(()=>SG.world.flush(),4000);addEventListener('online',()=>SG.world.flush())}
 </script>
 <script>
 // Heron Klondike: the traditional patience game with its own deck.
@@ -189,7 +246,7 @@ mount(root){
   const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b};
   let g,hist=[],W=300,H=400,cw,ch,gp,drag=null,tm=0,won=false;
   B('New',()=>deal());B('Undo',()=>{if(hist.length&&!won){const t=g.t;g=JSON.parse(hist.pop());g.t=t;g.mv++;draw()}});B('Hint',hint);const dr=B('',()=>{SG.set('kl3',!SG.get('kl3',false));deal()});
-  const out=el('output');tools.append(out);
+  const out=el('output');tools.append(out);SG.scoreBtn('klondike',tools,st,()=>SG.get('kl3',false)?1:0);
   const cards=[],slots={};
   for(let i=0;i<52;i++){const s=i/13|0,r=i%13,e=el('div',{className:'kc'+(s==1||s==2?' r':'')},`<b>${N[r]}</b><i>${S[s]}</i><u>${S[s]}</u>`);e.dataset.i=i;st.append(e);cards.push(e)}
   for(const k of['s','w','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6']){const e=el('div',{className:'ks',textContent:k=='s'?'↻':k[0]=='f'?'A':''});e.dataset.p=k;slots[k]=e;st.prepend(e)}
@@ -208,7 +265,7 @@ mount(root){
     const s=g.p.s.at(-1);lit(s?cards[s.s*13+s.r]:slots.s)}
   function check(){const n=[0,1,2,3].reduce((a,i)=>a+g.p['f'+i].length,0);if(n==52&&!won){won=true;SG.tune([523,659,784,1047,1319]);const b=SG.get('klb',null);if(b==null||g.t<b)SG.set('klb',g.t);
       cards.forEach((c,i)=>{c.style.transition='transform 1.6s ease-in '+(i%13)*.08+'s';c.style.transform=`translate(${W*(.5+.8*Math.cos(i*2.4))}px,${-ch*2}px) rotate(${i*40}deg)`});
-      setTimeout(()=>won&&SG.msg(st,'The flock is home',`Solved in ${fmt(g.t)} and ${g.mv} moves. Best time ${fmt(SG.get('klb',g.t))}.`,'Deal again',deal),1800);return}
+      setTimeout(()=>won&&SG.finish(st,'klondike',SG.get('kl3',false)?1:0,g.t,'The flock is home',`Solved in ${fmt(g.t)} and ${g.mv} moves. Best time ${fmt(SG.get('klb',g.t))}.`,'Deal again',deal),1800);return}
     if(!won&&!g.p.s.length&&!g.p.w.length&&[0,1,2,3,4,5,6].every(i=>g.p['t'+i].every(c=>c.up)))for(let i=0;i<7;i++){const k='t'+i,j=g.p[k].length-1;if(j<0)continue;for(let f=0;f<4;f++)if(fits([g.p[k][j]],'f'+f)){const now=g;return void setTimeout(()=>{if(g==now&&g.p[k].length-1==j)move(k,j,'f'+f)},130)}}}
   const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
   const pos=k=>{const y=gp;if(k=='s')return[gp,y];if(k=='w')return[gp*2+cw,y];const n=+k[1];return k[0]=='f'?[gp+(n+3)*(cw+gp),y]:[gp+n*(cw+gp),gp*2.5+ch]};
@@ -238,14 +295,14 @@ SG.add('marsh',{name:'Gator Flats',w:460,h:640,
 icon:'<path fill="#2b6f5e" d="M0 9h16v7H0z"/><path fill="#5da04a" d="M1 4h1v6H1zM3 6h1v4H3zM13 3h1v7h-1zM11 6h1v4h-1z"/><path fill="#1d3b24" d="M3 11h11v3H3zM5 9h3v2H5z"/><path fill="#7fc25c" d="M4 11h9v2H4zM5 10h2v1H5z"/><path fill="#ffc857" d="M6 10h1v1H6z"/><path fill="#fff" d="M10 13h1v1h-1zM12 13h1v1h-1z"/>',
 mount(root){
   const L=[['Creek',8,10,11],['Marsh',10,14,24],['Glades',12,18,44]];
-  root.append(el('style',{},`.gf{background:#174b48;display:grid;place-content:center;gap:1px}.gf button{border:0;padding:0;margin:0;touch-action:none;display:grid;place-items:center;font-weight:600;cursor:pointer}
+  root.append(el('style',{},`.gf{background:#174b48;display:grid;place-content:center;gap:1px}.gf>button{border:0;padding:0;margin:0;touch-action:none;display:grid;place-items:center;font-weight:600;cursor:pointer}
 .gf .g{background:#5d9a48;box-shadow:inset 2px 2px #93c766,inset -2px -2px #2f6233}.gf .g svg,.gf .o svg{width:88%;height:88%;pointer-events:none}.gf .o{background:#cfeee6;box-shadow:inset 1px 1px #9ed3c8}.gf .x{background:#e8567c}`));
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage gf'});root.append(tools,st);
   const TUFT=SG.svg('<path fill="#3a7638" d="M3 7h1v7H3zM5 4h1v10H5zM8 6h1v8H8zM10 3h1v11h-1zM12 8h1v6h-1z"/>'),BUOY=SG.svg('<path fill="#2c1630" d="M7 1h2v5H7z"/><path fill="#ffc857" d="M9 1h4v3H9z"/><path fill="#fff" d="M5 6h6v3H5z"/><path fill="#d8315b" d="M4 9h8v4H4z"/><path fill="#2c1630" d="M3 13h10v1H3z"/>'),
   GATOR=SG.svg('<path fill="#1d5a30" d="M1 7h2V6h2V4h3v2h7v2h1v3h-1v1H2v-1H1z"/><path fill="#ffc857" d="M6 5h1v1H6z"/><path fill="#fff" d="M9 9h1v2H9zM11 9h1v2h-1zM13 9h1v2h-1z"/><path fill="#102d1b" d="M8 8h8v1H8z"/>');
   const C=['','#1457a8','#1d7a35','#c32a4b','#5a2c94','#9a4a12','#0b6c74','#2c1630','#6b5560'];
   let lv=SG.get('gfl',0),w,h,n,cell,on=false,over,t,mode=0,tm,els;
-  const m=el('button',{className:'b'}),l=el('button',{className:'b'}),nb=el('button',{className:'b',textContent:'New'}),out=el('output');tools.append(nb,l,m,out);
+  const m=el('button',{className:'b'}),l=el('button',{className:'b'}),nb=el('button',{className:'b',textContent:'New'}),out=el('output');tools.append(nb,l,m,out);SG.scoreBtn('marsh',tools,st,()=>lv);
   const ml=()=>{m.innerHTML=(mode?BUOY:TUFT)+(mode?'Buoy':'Wade');m.querySelector('svg').style.width='24px';m.setAttribute('aria-pressed',!!mode)};
   m.onclick=()=>{mode^=1;ml()};nb.onclick=()=>init();l.onclick=()=>{lv=(lv+1)%3;SG.set('gfl',lv);init()};
   const nb8=i=>{const r=[],x=i%w,y=i/w|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&x+a>=0&&x+a<w&&y+b>=0&&y+b<h)r.push(i+a+b*w);return r};
@@ -256,7 +313,7 @@ mount(root){
   const show=i=>{const c=cell[i],e=els[i];e.className=c.o?'o':'g';e.innerHTML=c.o?(c.m?GATOR:c.c||''):c.f?BUOY:TUFT;e.style.color=C[c.c]};
   function wade(i){if(over||cell[i].f)return;if(!on)plant(i);if(cell[i].o){const q=nb8(i);if(cell[i].c&&q.filter(j=>cell[j].f).length==cell[i].c)q.forEach(j=>!cell[j].o&&!cell[j].f&&wade(j));return}
     const Q=[i];while(Q.length){const j=Q.pop(),c=cell[j];if(c.o||c.f)continue;c.o=1;show(j);if(c.m)return lose(j);if(!c.c)Q.push(...nb8(j))}SG.beep(500,.03);
-    if(cell.every(c=>c.m||c.o)){over=true;SG.tune([523,659,784,1047]);const b=SG.get('gfb'+lv,null);if(!b||t<b)SG.set('gfb'+lv,t);stat();SG.msg(st,'Dry boots',`You crossed ${L[lv][0]} in ${t} seconds and every gator slept through it.`,'Cross again',init)}}
+    if(cell.every(c=>c.m||c.o)){over=true;SG.tune([523,659,784,1047]);const b=SG.get('gfb'+lv,null);if(!b||t<b)SG.set('gfb'+lv,t);stat();SG.finish(st,'marsh',lv,Math.max(1,t),'Dry boots',`You crossed ${L[lv][0]} in ${t} seconds and every gator slept through it.`,'Cross again',init)}}
   function lose(j){over=true;SG.beep(200,.5,'sawtooth',.08,-140);cell.forEach((c,i)=>{if(c.m){c.o=1;show(i)}});els[j].classList.add('x');setTimeout(()=>over&&st.isConnected&&SG.msg(st,'Chomp','That was not a log.','Try again',init),700)}
   const buoy=i=>{if(over||cell[i].o)return;cell[i].f^=1;show(i);SG.beep(cell[i].f?800:350,.04);stat()};
   let hold,d=null;st.onpointerdown=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(e.button==2)return buoy(i);d={i,x:e.clientX,y:e.clientY};hold=setTimeout(()=>{if(d){d=null;mode?wade(i):buoy(i);navigator.vibrate?.(15)}},380)};
@@ -310,7 +367,7 @@ SG.add('ski',{name:'Flamingo Downhill',w:560,h:660,
 icon:'<path fill="#dff1ff" d="M0 0h16v16H0z"/><path fill="#fff" d="M0 6h4v2h4v2h4v2h4v4H0z"/><path fill="#e8567c" d="M8 2h3v2h-1v3h-1v1H5V6h3zM5 6h4v3H5z"/><path fill="#2c1630" d="M11 3h2v1h-2z"/><path fill="#c23a63" d="M6 9h1v3H6zM8 9h1v3H8z"/><path fill="#0e5a63" d="M3 12h9v1H3zM12 11h1v1h-1z"/>',
 mount(root){
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas');st.append(cv);root.append(tools,st);
-  const jb=el('button',{className:'b',textContent:'Hop'}),out=el('output');jb.style.flex='0 0 96px';tools.append(jb,out);
+  const jb=el('button',{className:'b',textContent:'Hop'}),out=el('output');jb.style.flex='0 0 96px';tools.append(jb,out);SG.scoreBtn('ski',tools,st);
   let W=300,H=400,c,o,x,y,vx,vy,ang,z,vz,down,av,pts,fruit,gate,state='ready',next,tr,aim=null,keys={},best=SG.get('skb',0),t=0,inv=0,flakes=[];
   const R=(a,b)=>a+Math.random()*(b-a);
   function reset(){o=[];tr=[];x=0;y=0;vx=0;vy=60;ang=0;z=0;vz=0;down=0;av=-900;pts=0;fruit=0;inv=0;next=260;gate=0;t=0;for(let i=260;i<1200;i+=1)spawn(i)}
@@ -334,7 +391,7 @@ mount(root){
       else if(a.k=='ramp'){if(z<=0&&!down){a.done=1;vz=235;z=.1;pts+=20;SG.beep(300,.3,'square',.04,500)}}
       else if(a.k=='drift'){if(z<=0)vy*=1-dt*4}
       else if(z<(a.k=='pine'?42:15))crash()}
-    const gap=y-av;if(y>1500){av+=(215+Math.min(170,y/70))*dt;if(gap>H*1.3)av=y-H*1.3;if(gap<18){state='over';const m=y/10|0,s=m+pts;if(s>best){best=s;SG.set('skb',s)}SG.beep(90,.8,'sawtooth',.09,-50);SG.msg(st,'Snowed in',`${m} m downhill, ${fruit} orange slices, score ${s}. Best ${best}. The locals say it does not snow in Miami.`,'Ski again',go)}}else av=y-H*1.3;
+    const gap=y-av;if(y>1500){av+=(215+Math.min(170,y/70))*dt;if(gap>H*1.3)av=y-H*1.3;if(gap<18){state='over';const m=y/10|0,s=m+pts;if(s>best){best=s;SG.set('skb',s)}SG.beep(90,.8,'sawtooth',.09,-50);SG.finish(st,'ski',0,s,'Snowed in',`${m} m downhill, ${fruit} orange slices, score ${s}. Best ${best}. The locals say it does not snow in Miami.`,'Ski again',go)}}else av=y-H*1.3;
   }
   let boost=0;
   const pf=(f,p)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fill()};
@@ -377,7 +434,7 @@ SG.add('pinball',{name:'Moonrise Pinball',w:460,h:760,
 icon:'<path fill="#2c1630" d="M2 0h12v16H2z"/><path fill="#1b2a6b" d="M3 1h10v14H3z"/><path fill="#fff0b8" d="M6 2h4v1h1v3h-1v1H6V6H5V3h1z"/><path fill="#e8567c" d="M4 8h2v2H4zM10 8h2v2h-2z"/><path fill="#5cf0dc" d="M4 12h1v1h2v1H5v-1H4zM11 12h1v1h-1v1H9v-1h2z"/><path fill="#fff" d="M8 10h1v1H8z"/>',
 mount(root){
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas');st.style.background='#0b0f33';st.append(cv);root.append(tools,st);
-  const out=el('output'),inf=el('span'),nb=el('button',{className:'b',textContent:'Nudge'});inf.style.cssText='flex:1;padding-left:6px';tools.append(nb,inf,out);
+  const out=el('output'),inf=el('span'),nb=el('button',{className:'b',textContent:'Nudge'});inf.style.cssText='flex:1;padding-left:6px';tools.append(nb,inf,out);SG.scoreBtn('pinball',tools,st);
   const r=8,G=520,segs=[],S=(a,b,o={})=>{const s={a,b,e:.45,...o};segs.push(s);return s},M=p=>[332-p[0],p[1]];
   // cabinet walls
   const arc=[];for(let i=0;i<=36;i++){const q=Math.PI*(1+i/36);arc.push([180+166*Math.cos(q),176+166*Math.sin(q)])}for(let i=0;i<36;i++)S(arc[i],arc[i+1],{e:.3});
@@ -391,7 +448,7 @@ mount(root){
   const say=s=>{note=s;nt=2.4},add=n=>{score+=n*mult*(moon>0?2:1)};
   const fresh=()=>{ball={x:332,y:595,vx:0,vy:0,lane:true};saveT=9;still=0};
   const go=()=>{st.querySelector('.msg')?.remove();score=0;balls=3;mult=1;moon=0;lanes.forEach(l=>l.on=0);tg.forEach(q=>q.on=0);fresh();state='run';say('Hold the plunger, then let go')};
-  function lost(){if(saveT>0&&ball.shot){say('Saved by the tide');return fresh()}balls--;SG.beep(300,.5,'triangle',.08,-220);if(balls>0){mult=1;fresh();say(balls==1?'Last ball':balls+' balls left')}else{state='over';ball=null;const nw=score>best;if(nw){best=score;SG.set('pbb',best)}SG.msg(st,nw?'New high tide':'Low tide',`Score ${score.toLocaleString()}. Best ${best.toLocaleString()}.`,'Play again',go)}}
+  function lost(){if(saveT>0&&ball.shot){say('Saved by the tide');return fresh()}balls--;SG.beep(300,.5,'triangle',.08,-220);if(balls>0){mult=1;fresh();say(balls==1?'Last ball':balls+' balls left')}else{state='over';ball=null;const nw=score>best;if(nw){best=score;SG.set('pbb',best)}SG.finish(st,'pinball',0,score,nw?'New high tide':'Low tide',`Score ${score.toLocaleString()}. Best ${best.toLocaleString()}.`,'Play again',go)}}
   function hit(s){if(s.sling){add(10);s.f=.12;SG.beep(500,.05)}if(s.tg&&!s.on){s.on=1;add(100);SG.beep(760,.08);const n=tg.filter(q=>q.on).length;if(n==6){moon=30;add(2000);say('Moonrise! Double scoring');SG.tune([392,523,659,784,1047]);setTimeout(()=>tg.forEach(q=>q.on=0),600)}else say(`${n} of 6 hatchlings at sea`)}else if(s.tg)add(10)}
   function sub(h){const b=ball;for(const f of fl){const to=f.on?-.52:.44,sp=f.on?17:9,o=f.a;f.a+=Math.max(-sp*h,Math.min(sp*h,to-f.a));f.w=(f.a-o)/h}
     if(!b)return;if(hole.t>0){hole.t-=h;b.x=hole.x;b.y=hole.y;b.vx=b.vy=0;if(hole.t<=0){const q=Math.random()*1.2+.95;b.vx=Math.cos(q)*330;b.vy=Math.sin(q)*330;hole.cd=1.5;SG.beep(300,.2,'square',.05,500)}return}
@@ -558,12 +615,12 @@ mount(root){
   const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b};
   let n=Math.min(SG.get('obn',0),LV.length-1),far=SG.get('obf',0),s,hist=[],c,W=300,H=300,t=0,px,py,busy=false;
   const back=()=>{if(hist.length){s=hist.pop();busy=false;st.querySelector('.msg')?.remove();stat()}};
-  B('Undo',back);B('Restart',()=>load(n));const pv=B('‹',()=>load(n-1)),nx=B('›',()=>load(n+1));pv.setAttribute('aria-label','Previous level');nx.setAttribute('aria-label','Next level');tools.append(out);
+  B('Undo',back);B('Restart',()=>load(n));const pv=B('‹',()=>load(n-1)),nx=B('›',()=>load(n+1));pv.setAttribute('aria-label','Previous level');nx.setAttribute('aria-label','Next level');tools.append(out);SG.scoreBtn('burrow',tools,st,()=>n);
   function load(i){if(i<0||i>=LV.length||i>far)return SG.beep(150,.05);n=i;SG.set('obn',n);s=parse(LV[n][2]);px=s.x;py=s.y;hist=[];busy=false;st.querySelector('.msg')?.remove();info.textContent=`${LV[n][0]}. ${LV[n][1]}`;stat()}
   const stat=()=>{out.textContent=`Level ${n+1}  ${s.left} to find`;pv.style.opacity=n?1:.5;nx.style.opacity=n<far?1:.5};
   function move(d){if(busy||!s)return;const q=step(s,d);if(!q)return SG.beep(150,.04);hist.push(s);s=q;const e={fly:()=>SG.beep(980,.1),key:()=>SG.tune([660,880],.07),gate:()=>SG.beep(260,.15,'triangle',.08,200),splash:()=>SG.beep(500,.25,'sine',.08,-380),push:()=>SG.beep(200,.05)}[s.ev];e?e():SG.beep(320,.02,'triangle',.03);stat();
     if(s.dead){busy=true;SG.beep(240,.4,'sawtooth',.06,-150);SG.msg(st,'Pinched!','The crab was only passing through. So were you.','Take it back',back)}
-    if(s.won){busy=true;far=Math.max(far,Math.min(n+1,LV.length-1));SG.set('obf',far);SG.tune([523,659,784]);const last=n==LV.length-1;SG.msg(st,last?'Home at last':'The burrow glows',last?'Every lantern is lit, and Olive is asleep by dawn. Well done.':`${s.n} steps. The next field awaits.`,last?'Start over':'Next level',()=>load(last?0:n+1))}}
+    if(s.won){busy=true;far=Math.max(far,Math.min(n+1,LV.length-1));SG.set('obf',far);SG.tune([523,659,784]);const last=n==LV.length-1;SG.finish(st,'burrow',n,s.n,last?'Home at last':'The burrow glows',last?'Every lantern is lit, and Olive is asleep by dawn. Well done.':`${s.n} steps. The next field awaits.`,last?'Start over':'Next level',()=>load(last?0:n+1))}}
   const wb=el('button',{className:'b',textContent:'Wait'});wb.style.fontSize='16px';wb.onclick=()=>move('w');SG.pad(root,move,wb);SG.swipe(cv,move);
   const kd=e=>{const d=SG.arrows[e.key];if(d&&!(e.key=='d'&&e.ctrlKey)){move(d);e.preventDefault()}else if(e.key==' '&&!e.target.closest('button')){move('w');e.preventDefault()}else if(e.key=='z')back()};
   function draw(dt){t+=dt;if(!c||!s)return;const w=s.g[0].length,h=s.g.length,k=Math.min((W-8)/w,(H-8)/h);px+=(s.x-px)*Math.min(1,dt*18);py+=(s.y-py)*Math.min(1,dt*18);c.fillStyle='#1c2450';c.fillRect(0,0,W,H);c.save();c.translate((W-w*k)/2,(H-h*k)/2);c.scale(k/32,k/32);
@@ -591,7 +648,7 @@ icon:'<path fill="#8fbf5a" d="M0 0h16v16H0z"/><path fill="#6b4a2f" d="M0 5h9v6H0
 mount(root){
   const CW=7,CR=8,PC=['lr','ud','ru','rd','lu','ld','lrud'],OP={l:'r',r:'l',u:'d',d:'u'},V={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),out=el('output');st.append(cv);root.append(tools,st);
-  const nb=el('button',{className:'b',textContent:'New'}),fb=el('button',{className:'b',textContent:'Open the sluice'});nb.onclick=()=>{score=0;lvl=1;setup()};fb.onclick=()=>{if(state=='run')fast=true};tools.append(nb,fb,out);
+  const nb=el('button',{className:'b',textContent:'New'}),fb=el('button',{className:'b',textContent:'Open the sluice'});nb.onclick=()=>{score=0;lvl=1;setup()};fb.onclick=()=>{if(state=='run')fast=true};tools.append(nb,fb,out);SG.scoreBtn('canal',tools,st);
   let g,q,cur,ent,pr,wait,fast,state='ready',lvl=1,score=0,goal,best=SG.get('bcb',0),c,W=300,H=300,k,ox,oy,t=0,hov=-1;
   const R=n=>Math.random()*n|0,at=(x,y)=>x>=0&&y>=0&&x<CW&&y<CR?g[y*CW+x]:null,draw1=()=>PC[[0,0,1,1,2,3,4,5,2,3,4,5,6][R(13)]];
   function setup(){st.querySelector('.msg')?.remove();g=Array.from({length:CW*CR},()=>({p:null,bed:0,w:0,rock:0}));const sx=1+R(CW-2),sy=1+R(CR-3),d='lrud'[R(4)];const s=g[sy*CW+sx];s.src=d;s.w=1;
@@ -603,7 +660,7 @@ mount(root){
   const exit=()=>{const a=g[cur];if(a.src)return a.src;return a.p.length==4?OP[ent]:[...a.p].find(x=>x!=ent)};
   function flow(dt){if(wait>0){wait-=fast?dt*40:dt;return}pr+=dt*(fast?7:1)/Math.max(1.5,4-lvl*.25);if(pr<1)return;const e=exit(),x=cur%CW+V[e][0],y=(cur/CW|0)+V[e][1],n=at(x,y),j=y*CW+x;
     if(!n||!n.p||!n.p.includes(OP[e])||(n.w&&n.p.length<4))return end();cur=j;ent=OP[e];pr=0;n.w=(n.w||0)+1;(n.in=n.in||[]).push(ent);score+=n.w>1?50:10;bloom(j)}
-  function end(){state='over';const b=blooms(),win=b>=goal;if(score>best){best=score;SG.set('bcb',best)}if(win){SG.tune([523,659,784,1047]);SG.msg(st,'In full bloom',`${b} beds watered, and only ${goal} were needed. Score ${score}.`,'Next garden',()=>{lvl++;setup()})}else{SG.beep(300,.5,'sine',.08,-220);SG.msg(st,'A leak',`${b} of ${goal} beds watered. Score ${score}, best ${best}.`,'Try again',()=>{score=0;setup()})}}
+  function end(){state='over';const b=blooms(),win=b>=goal;if(score>best){best=score;SG.set('bcb',best)}if(win){SG.tune([523,659,784,1047]);SG.msg(st,'In full bloom',`${b} beds watered, and only ${goal} were needed. Score ${score}.`,'Next garden',()=>{lvl++;setup()})}else{SG.beep(300,.5,'sine',.08,-220);SG.finish(st,'canal',0,score,'A leak',`${b} of ${goal} beds watered. Score ${score}, best ${best}.`,'Try again',()=>{score=0;setup()})}}
   const PT={l:[0,.5],r:[1,.5],u:[.5,0],d:[.5,1]};
   function chan(a,b,x,y,s,w,f,p=1){c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();const A=a?PT[a]:[.5,.5],Z=PT[b],n=Math.ceil(16*p);for(let i=0;i<=n;i++){const u=i/16>p?p:i/16,m=1-u,X=m*m*A[0]+2*m*u*.5+u*u*Z[0],Y=m*m*A[1]+2*m*u*.5+u*u*Z[1];i?c.lineTo(x+X*s,y+Y*s):c.moveTo(x+X*s,y+Y*s)}c.stroke()}
   function piece(p,x,y,s){for(const[w,f]of[[.5,'#6b4a2f'],[.34,'#b98d5e']])if(p.length==4){chan('l','r',x,y,s,s*w,f);chan('u','d',x,y,s,s*w,f)}else chan(p[0],p[1],x,y,s,s*w,f)}
@@ -630,13 +687,13 @@ mount(root){
     Atoll:()=>[...grid(8,7,0,0,0).filter(([x,y])=>x<2||x>5||y<2||y>4),...grid(7,6,.5,.5,1).filter(([x,y])=>x<1||x>6||y<1||y>5),...[2,3,4].flatMap(x=>[[x+.5,.5,2],[x+.5,5.5,2]])],
     'Twin keys':()=>[...grid(4,7,0,0,0),...grid(4,7,5,0,0),...grid(2,4,1,1.5,1),...grid(2,4,6,1.5,1)]};
   function grid(w,h,x,y,z){const r=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)r.push([x+i,y+j,z]);return r}
-  root.append(el('style',{},`.tp{background:#1a6f78}.tp button{position:absolute;padding:0;border:1px solid #2c1630;border-radius:4px;background:#fffaf0;box-shadow:inset -2px -3px #e3cdb4;cursor:pointer;touch-action:manipulation}.tp button svg{width:100%;height:100%;display:block;pointer-events:none}
-.tp button.no{background:#d9cfc6}.tp button.no svg{opacity:.62}.tp button.on{background:#ffd98a}.tp button.hi{background:#a9efd9}`));
+  root.append(el('style',{},`.tp{background:#1a6f78}.tp>button{position:absolute;padding:0;border:1px solid #2c1630;border-radius:4px;background:#fffaf0;box-shadow:inset -2px -3px #e3cdb4;cursor:pointer;touch-action:manipulation}.tp>button svg{width:100%;height:100%;display:block;pointer-events:none}
+.tp>button.no{background:#d9cfc6}.tp>button.no svg{opacity:.62}.tp>button.on{background:#ffd98a}.tp>button.hi{background:#a9efd9}`));
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage tp'});root.append(tools,st);
   const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b},out=el('output');
   let T=[],sel=null,un=[],lay=SG.get('tpl','Sandbar'),tm,sec=0;
   B('New',()=>deal());B('Undo',()=>{const u=un.pop();if(u){u.forEach(t=>t.out=false);sel=null;draw()}});B('Hint',()=>{const p=pair();if(p)p.forEach(t=>{t.e.classList.add('hi');setTimeout(()=>t.e.classList.remove('hi'),1200)});else stuck()});B('Shuffle',()=>mix());
-  const lb=B('',()=>{const k=Object.keys(LAY);lay=k[(k.indexOf(lay)+1)%k.length];SG.set('tpl',lay);deal()});tools.append(out);
+  const lb=B('',()=>{const k=Object.keys(LAY);lay=k[(k.indexOf(lay)+1)%k.length];SG.set('tpl',lay);deal()});tools.append(out);SG.scoreBtn('tiles',tools,st,()=>Object.keys(LAY).indexOf(lay));
   // faces: suns 1-6, tides 1-6, and six keepsakes
   const spot=[[[12,16]],[[12,9],[12,23]],[[7,8],[12,16],[17,24]],[[7,9],[17,9],[7,23],[17,23]],[[7,8],[17,8],[12,16],[7,24],[17,24]],[[7,8],[17,8],[7,16],[17,16],[7,24],[17,24]]];
   const face=n=>`<svg viewBox="0 0 24 32">${n<6?spot[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n?3.7:7}" fill="#e8567c"/><circle cx="${x}" cy="${y}" r="${n?1.5:3}" fill="#ffc857"/>`).join(''):n<12?Array.from({length:n-5},(_,i)=>`<path d="M3 ${16+(i-(n-6)/2)*4.6}q4.5-4 9 0t9 0" fill="none" stroke="${i%2?'#1f8a86':'#1c4e9c'}" stroke-width="2.4"/>`).join(''):[
@@ -652,7 +709,7 @@ mount(root){
   const faces=()=>T.forEach(t=>{t.e.innerHTML=face(t.n);t.e.setAttribute('aria-label',NAME(t.n))});
   function mix(){const L=live(),c={};L.forEach(t=>c[t.n]=(c[t.n]||0)+1);const ns=[];for(const n in c)for(let i=0;i<c[n]/2;i++)ns.push(+n);sel=null;un=[];st.querySelector('.msg')?.remove();if(!give(L,ns)){SG.msg(st,'High and dry','These last tiles cannot be freed in any order.','New deal',deal);return}faces();draw();SG.beep(380,.1)}
   const stuck=()=>SG.msg(st,'No pairs left','Every open tile is a stranger to the others. Shuffle what remains?','Shuffle',mix);
-  function pick(t){const L=live();if(!free(t,L))return SG.beep(150,.05);if(sel==t)sel=null;else if(sel&&sel.n==t.n){sel.out=t.out=true;un.push([sel,t]);sel=null;SG.beep(760,.07);if(!live().length){SG.tune([523,659,784,1047]);const k='tpb'+lay,b=SG.get(k,null);if(b==null||sec<b)SG.set(k,sec);draw();return SG.msg(st,'Clear water',`Solved in ${fmt(sec)}. Best time ${fmt(SG.get(k,sec))}.`,'Deal again',deal)}if(!pair())setTimeout(stuck,300)}else{sel=t;SG.beep(480,.04)}draw()}
+  function pick(t){const L=live();if(!free(t,L))return SG.beep(150,.05);if(sel==t)sel=null;else if(sel&&sel.n==t.n){sel.out=t.out=true;un.push([sel,t]);sel=null;SG.beep(760,.07);if(!live().length){SG.tune([523,659,784,1047]);const k='tpb'+lay,b=SG.get(k,null);if(b==null||sec<b)SG.set(k,sec);draw();return SG.finish(st,'tiles',Object.keys(LAY).indexOf(lay),Math.max(1,sec),'Clear water',`Solved in ${fmt(sec)}. Best time ${fmt(SG.get(k,sec))}.`,'Deal again',deal)}if(!pair())setTimeout(stuck,300)}else{sel=t;SG.beep(480,.04)}draw()}
   const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0'),stat=()=>out.textContent=`${live().length} tiles  ${fmt(sec)}`;
   function draw(){const W=st.clientWidth,H=st.clientHeight;if(!W||!T.length)return;const mx=Math.max(...T.map(t=>t.x))+1,my=Math.max(...T.map(t=>t.y))+1,w=Math.min((W-14)/(mx+.3),(H-16)/(my+.3)/1.28,62),h=w*1.28,d=w*.1,ox=(W-w*mx)/2,oy=(H-h*my)/2+d,L=live();
     T.forEach(t=>{const s=t.e.style;s.display=t.out?'none':'';s.width=w-1+'px';s.height=h-1+'px';s.left=ox+t.x*w-t.z*d+'px';s.top=oy+t.y*h-t.z*d*1.3+'px';s.boxShadow=`inset -2px -3px #e3cdb4,${d}px ${d*1.2}px 0 #0a3b4577`;t.e.className=(free(t,L)?'':'no')+(t==sel?' on':'')});lb.textContent=lay;stat();SG.set('tp',{lay,sec,t:T.map(t=>[t.x,t.y,t.z,t.n,t.out?1:0])})}
@@ -666,7 +723,7 @@ mount(root){
 SG.add('snake',{name:'Indigo',w:480,h:720,
 icon:'<path fill="#f3dca6" d="M0 0h16v16H0z"/><path fill="#2b2a6e" d="M2 3h9v3H5v2h8v6H3v-3h7v-1H2z"/><path fill="#5a62c9" d="M3 4h7v1H4v4h8v4H4v-1h7V9H3z"/><path fill="#fff" d="M10 3h1v1h-1z"/><path fill="#e8562a" d="M12 4h1v1h-1z"/><path fill="#ff9d2e" d="M13 9h2v3h-2zM14 8h1v1h-1z"/><path fill="#3f8a48" d="M13 7h2v1h-2z"/>',
 mount(root){
-  const N=17,M=19,tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),out=el('output'),pb=el('button',{className:'b',textContent:'Pause'});st.append(cv);tools.append(pb,out);root.append(tools,st);
+  const N=17,M=19,tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),out=el('output'),pb=el('button',{className:'b',textContent:'Pause'});st.append(cv);tools.append(pb,out);root.append(tools,st);SG.scoreBtn('snake',tools,st);
   // six groves, each a rule for where the hedges stand
   const G=[['Open grove',()=>0],['Two hedges',(x,y)=>(x==4||x==12)&&y>3&&y<15],['Crossroads',(x,y)=>(x==8&&(y<6||y>12))||(y==9&&(x<4||x>12))],['Orchard rows',(x,y)=>(x%4==2)&&(y%6>2)&&y>2&&y<17],['Courtyard',(x,y)=>((y==5||y==13)&&x>3&&x<13&&x!=8)||((x==4||x==12)&&y>5&&y<13&&y!=9)],['The maze',(x,y)=>(y%4==3&&y<17&&(y%8==3?x<12:x>4))]],V={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},OP={l:'r',r:'l',u:'d',d:'u'};
   let c,W,H,k,ox,oy,s,d,Q,food,ate,lv,lives,score,state='ready',acc=0,t=0,grow,gate,best=SG.get('inb',0),old;
@@ -677,7 +734,7 @@ mount(root){
   const turn=x=>{if(state!='run')return;const l=Q.at(-1)||d;if(x!=l&&x!=OP[l]&&Q.length<3)Q.push(x)};
   const pause=()=>{if(state=='run'){state='pause';pb.textContent='Resume'}else if(state=='pause'){state='run';pb.textContent='Pause';acc=-.3}};pb.onclick=pause;
   function step(){if(Q.length)d=Q.shift();const x=(s[0][0]+V[d][0]+N)%N,y=(s[0][1]+V[d][1]+M)%M;if(gate&&gate[0]==x&&gate[1]==y){score+=100*lv;lv++;SG.tune([523,659,784,1047]);state='wait';return SG.msg(st,'Through the gate',`Next is ${G[(lv-1)%6][0].toLowerCase()}. Score ${score}.`,'Onward',field)}
-    const tail=s.at(-1);if(wall(x,y)||(on(x,y)&&!(tail[0]==x&&tail[1]==y&&!grow))){lives--;SG.beep(260,.4,'sawtooth',.07,-180);if(score>best){best=score;SG.set('inb',best)}state='wait';return lives?SG.msg(st,'Ouch',lives==1?'One life left. Mind the hedge.':`${lives} lives left.`,'Carry on',field):SG.msg(st,'Nap time',`Score ${score}, best ${best}.`,'Play again',go)}
+    const tail=s.at(-1);if(wall(x,y)||(on(x,y)&&!(tail[0]==x&&tail[1]==y&&!grow))){lives--;SG.beep(260,.4,'sawtooth',.07,-180);if(score>best){best=score;SG.set('inb',best)}state='wait';return lives?SG.msg(st,'Ouch',lives==1?'One life left. Mind the hedge.':`${lives} lives left.`,'Carry on',field):SG.finish(st,'snake',0,score,'Nap time',`Score ${score}, best ${best}.`,'Play again',go)}
     s.unshift([x,y]);if(grow)grow--;else s.pop();if(food&&x==food[0]&&y==food[1]){ate++;grow+=2;score+=10*lv;SG.beep(660+ate*30,.08);food=null;if(ate>=8){if(!gate){gate=put();SG.tune([784,988],.08)}}else food=put()}}
   function draw(dt){t+=dt;if(state=='run'){acc+=dt;const v=Math.max(.075,.17-lv*.008-ate*.002);while(acc>v&&state=='run'){acc-=v;step()}}if(!c)return;c.fillStyle='#7a9a4c';c.fillRect(0,0,W,H);c.save();c.translate(ox,oy);
     for(let y=0;y<M;y++)for(let x=0;x<N;x++){c.fillStyle=(x+y)%2?'#efd69c':'#f3dca6';c.fillRect(x*k,y*k,k+.5,k+.5);if(wall(x,y)){c.fillStyle='#2f6a3c';c.fillRect(x*k,y*k,k+.5,k+.5);c.fillStyle='#5a9a4a';c.beginPath();c.arc((x+.5)*k,(y+.42)*k,k*.42,0,7);c.fill();if((x*5+y*3)%4==0){c.fillStyle='#ff9fb4';c.fillRect((x+.4)*k,(y+.3)*k,k*.2,k*.2)}}}
@@ -754,6 +811,67 @@ mount(root){
   cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=null;keep()}};
   const ro=SG.fit(cv,(w,h,g)=>{c=g;sc=Math.min((w-10)/PW,(h-10)/PH);ox=(w-PW*sc)/2;oy=(h-PH*sc)/2;draw()});ui();document.fonts?.ready.then(draw);
   return{start:draw,end(){ro.disconnect()}}
+}});
+</script>
+<script>
+// Notepad: plain notes that save themselves as you type.
+SG.add('notepad',{name:'Notepad',w:560,h:560,
+icon:'<path fill="#2c1630" d="M2 1h12v15H2z"/><path fill="#fffaf0" d="M3 3h10v12H3z"/><path fill="#1f8a86" d="M3 2h10v2H3z"/><path fill="#ffc857" d="M4 0h1v3H4zM7 0h1v3H7zM10 0h1v3h-1z"/><path fill="#a8707a" d="M4 6h8v1H4zM4 8h8v1H4zM4 10h5v1H4z"/><path fill="#e8567c" d="M12 8h2v2h-1v1h-1v1h-1v1h-1v1H8v-2h1v-1h1v-1h1V9h1z"/>',
+mount(root){
+  root.append(el('style',{},`.np textarea{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;padding:12px 14px;background:#fffaf0;color:#251430;font:17px/1.55 "Courier New",ui-monospace,monospace;touch-action:pan-y;overflow:auto;outline-offset:-3px}.np textarea:focus{outline:2px solid #1f8a86}.nl select{flex:1 1 150px;height:44px;font-size:16px;background:#fffaf3;border:2px solid var(--edge);padding:0 6px}`));
+  const t1=el('div',{className:'tools nl'}),t2=el('div',{className:'tools'}),st=el('div',{className:'stage np'}),ta=el('textarea',{id:'nptext',placeholder:'Write something down.',spellcheck:true}),pick=el('select',{id:'nppick'}),out=el('output'),file=el('input',{type:'file',accept:'.txt,.md,text/plain',hidden:true});
+  ta.setAttribute('aria-label','Note');pick.setAttribute('aria-label','Choose a note');st.append(ta);root.append(t1,t2,st,file);
+  let D=SG.get('np',null)||{at:0,big:1,notes:['']},kt,sure=0,full=false;const SZ=[14,17,22];
+  const B=(q,t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;q.append(b);return b},title=s=>s.split('\n').find(l=>l.trim())?.trim().slice(0,28)||'Untitled note';
+  const keep=()=>{clearTimeout(kt);const ok=SG.set('np',D);if(!ok&&!full)SG.toast('This browser has no room to keep your note. Copy it somewhere safe.','I will');full=!ok};
+  const names=()=>{pick.textContent='';D.notes.forEach((s,i)=>pick.append(el('option',{value:i,textContent:title(s)})));pick.value=D.at},count=()=>{const s=ta.value,w=s.trim()?s.trim().split(/\s+/).length:0;out.textContent=`${w} ${w==1?'word':'words'}`};
+  const show=()=>{ta.value=D.notes[D.at];ta.style.fontSize=SZ[D.big]+'px';names();count();calm()},calm=()=>{sure=0;del.textContent='Delete'};
+  const put=s=>{ta.focus();ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');typed()},typed=()=>{D.notes[D.at]=ta.value;count();calm();const o=pick.options[D.at];if(o)o.textContent=title(ta.value);clearTimeout(kt);kt=setTimeout(keep,300)};
+  const make=(s='')=>{D.notes.unshift(s);D.at=0;keep();show();ta.focus()};
+  t1.append(pick);B(t1,'New',()=>make());const del=B(t1,'Delete',()=>{if(ta.value.trim()&&!sure){sure=1;del.textContent='Really?';return}D.notes.splice(D.at,1);if(!D.notes.length)D.notes=[''];D.at=Math.min(D.at,D.notes.length-1);keep();show()});
+  B(t2,'Date',()=>put(new Date().toLocaleString([],{dateStyle:'medium',timeStyle:'short'})));B(t2,'Size',()=>{D.big=(D.big+1)%3;ta.style.fontSize=SZ[D.big]+'px';keep()});
+  const cp=B(t2,'Copy',async()=>{try{await navigator.clipboard.writeText(ta.value);cp.textContent='Copied'}catch{ta.focus();ta.select();cp.textContent='Selected'}setTimeout(()=>cp.textContent='Copy',1300)});
+  B(t2,'Open',()=>file.click());file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;if(f.size>1e6)return SG.toast('That file is too long for Notepad.','Understood');make(await f.text())};
+  SG.saver().then(f=>{if(f){const b=B(t2,'Save',()=>f(new Blob([ta.value],{type:'text/plain'}),(title(ta.value).replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'note')+'.txt'));t2.insertBefore(b,out)}});t2.append(out);
+  pick.onchange=()=>{D.at=+pick.value;keep();show()};ta.oninput=typed;ta.onkeydown=e=>{e.stopPropagation();if(e.key=='Tab'&&!e.shiftKey){e.preventDefault();put('\t')}};show();
+  // keep the last lines above a phone's on-screen keyboard
+  const vv=window.visualViewport,lift=()=>{const up=vv&&document.activeElement==ta&&vv.scale<1.05&&innerHeight-vv.height>90;document.body.style.height=up?vv.height+'px':'';if(up)scrollTo(0,0)};vv?.addEventListener('resize',lift);ta.addEventListener('blur',lift);
+  return{stop:keep,end(){vv?.removeEventListener('resize',lift);document.body.style.height=''}}
+}});
+</script>
+<script>
+// Calculator: multiplies before it adds, keeps a paper tape, and remembers one number.
+SG.add('calc',{name:'Calculator',w:360,h:600,
+icon:'<path fill="#2c1630" d="M2 0h12v16H2z"/><path fill="#f4dcd2" d="M3 1h10v14H3z"/><path fill="#bfe6c4" d="M4 2h8v3H4z"/><path fill="#2c1630" d="M10 3h1v1h-1zM8 3h1v1H8z"/><path fill="#0e5a63" d="M4 6h2v2H4zM7 6h2v2H7zM4 9h2v2H4zM7 9h2v2H7zM4 12h2v2H4zM7 12h2v2H7z"/><path fill="#e8567c" d="M10 6h2v2h-2zM10 9h2v2h-2z"/><path fill="#ffc857" d="M10 12h2v2h-2z"/>',
+mount(root){
+  root.append(el('style',{},`.ca{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:3px;width:100%;max-width:460px;margin:0 auto}.ca .tape{flex:1 1 50px;min-height:0;overflow-y:auto;background:#fffaf0;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);display:flex;flex-direction:column;font-size:15px}.ca .tape button{border:0;border-bottom:1px dashed #d9b9b0;background:none;padding:6px 10px;text-align:right;min-height:34px;cursor:pointer;overflow-wrap:anywhere}.ca .tape button:first-child{margin-top:auto}.ca .tape p{margin:auto;color:#74384f}
+.ca .lcd{background:#cdeccb;border:3px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);padding:6px 12px;text-align:right;color:#17301f}.ca .lcd small{display:block;min-height:20px;font-size:15px;overflow-wrap:anywhere}.ca .lcd output{display:block;font-size:36px;line-height:1.15;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.ca .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ca .keys .b{padding:0;min-height:44px;font-size:19px}.ca .keys .op{background:#ffd98a}.ca .keys .eq{background:#1f7f7c;color:#fff}.ca .keys .cl{background:#f7a9bb}`));
+  const w=el('div',{className:'ca'}),tape=el('div',{className:'tape'}),lcd=el('div',{className:'lcd'}),ex=el('small'),out=el('output'),keys=el('div',{className:'keys'});lcd.append(ex,out);w.append(tape,lcd,keys);root.append(w);
+  let T=[],cur='0',fresh=true,mem=SG.get('cam',0),log=SG.get('cat',[]),err='',last=null; // T alternates numbers and signs; cur is what is being typed
+  const tidy=n=>Number(n.toPrecision(12)),val=()=>parseFloat(cur),show=n=>{if(typeof n=='number'){const a=Math.abs(n);return a&&(a>=1e12||a<1e-7)?n.toExponential(6).replace(/\.?0+e/,'e'):n.toLocaleString('en-US',{maximumFractionDigits:10})}const[i,d]=n.split('.');return(i=='-0'?'-0':Number(i).toLocaleString('en-US'))+(d!=null?'.'+d:'')};
+  const work=a=>{const t=[...a];for(let i=1;i<t.length;)if(t[i]=='×'||t[i]=='÷'){if(t[i]=='÷'&&t[i+1]===0)throw 'Cannot divide by zero';t.splice(i-1,3,t[i]=='×'?t[i-1]*t[i+1]:t[i-1]/t[i+1])}else i+=2;let r=t[0];for(let i=1;i<t.length;i+=2)r=t[i]=='+'?r+t[i+1]:r-t[i+1];if(!isFinite(r))throw 'That number is too large';return tidy(r)};
+  const words=a=>a.map(x=>typeof x=='number'?show(x):x).join(' '),setN=n=>{cur=String(n);num=n;fresh=true};let num=0; // num is the exact value once a result is on show
+  const read=()=>fresh?num:val();
+  const draw=()=>{const s=err||(fresh?show(num):show(cur));out.textContent=s;out.style.fontSize=(s.length>20?19:s.length>14?25:36)+'px';ex.textContent=(mem?'M   ':'')+words(T)};
+  const roll=()=>{tape.textContent='';if(!log.length)tape.append(el('p',{textContent:'Your sums will be kept here.'}));log.forEach(([a,n])=>{const b=el('button',{textContent:`${a} = ${show(n)}`});b.onclick=()=>{err='';if(typeof T.at(-1)=='number')T=[];setN(n);draw()};tape.append(b)});tape.scrollTop=tape.scrollHeight};
+  const fail=m=>{err=m;T=[];num=0;cur='0';fresh=true;last=null;SG.beep(150,.12)},wipe=()=>{T=[];num=0;cur='0';fresh=true;err='';last=null};
+  let typed=false; // whether a number has been given since the last sign
+  const one=f=>{const n=f(read());if(!isFinite(n)||Number.isNaN(n))return fail(read()<0?'No square root below zero':'Cannot divide by zero');setN(tidy(n));typed=true};
+  function press(k){if(err&&k!='C')wipe();SG.beep(/\d/.test(k)?520:400,.025,'square',.025);
+    if(/^[\d.]$/.test(k)){if(fresh){cur=k=='.'?'0.':k;fresh=false}else if(k=='.'){if(!cur.includes('.'))cur+='.'}else if(cur.replace(/\D/g,'').length<15)cur=cur=='0'?k:cur=='-0'?'-'+k:cur+k;typed=true;last=null}
+    else if('+−×÷'.includes(k)){if(T.length&&!typed)T[T.length-1]=k;else{T.push(read(),k);try{const lo='+−'.includes(k);setN(lo?work(T.slice(0,-1)):read())}catch(e){fail(e)}}typed=false;last=null}
+    else if(k=='='){let a;if(T.length)a=[...T,read()];else if(last)a=[read(),...last];else return draw();try{const r=work(a);last=a.slice(-2);log.push([words(a),r]);log=log.slice(-30);SG.set('cat',log);T=[];setN(r);typed=true;roll()}catch(e){fail(e)}}
+    else if(k=='C')wipe();else if(k=='CE'){num=0;cur='0';fresh=true;typed=T.length>0}
+    else if(k=='⌫'){if(!fresh){cur=cur.slice(0,-1);if(!cur||cur=='-')cur='0'}}
+    else if(k=='±'){if(fresh){num=-num||0;cur=String(num)}else cur=cur[0]=='-'?cur.slice(1):'-'+cur;typed=true}
+    else if(k=='%')one(n=>T.length&&'+−'.includes(T.at(-1))?work(T.slice(0,-1))*n/100:n/100);
+    else if(k=='√')one(n=>n<0?NaN:Math.sqrt(n));else if(k=='x²')one(n=>n*n);else if(k=='1/x')one(n=>1/n);
+    else if(k=='M+'||k=='M−'){mem=tidy(mem+(k=='M+'?1:-1)*read());SG.set('cam',mem);fresh||setN(val())}else if(k=='MR'){setN(mem);typed=true}else if(k=='MC'){mem=0;SG.set('cam',0)}draw()}
+  const NAME={'⌫':'Backspace','±':'Change sign','√':'Square root','x²':'Square','1/x':'One divided by','C':'Clear all','CE':'Clear entry','÷':'Divide','×':'Multiply','−':'Subtract','+':'Add','=':'Equals','%':'Percent'};
+  for(const k of['MC','MR','M−','M+','C','CE','⌫','÷','√','x²','1/x','×','7','8','9','−','4','5','6','+','1','2','3','%','±','0','.','=']){const b=el('button',{className:'b '+('÷×−+'.includes(k)?'op':k=='='?'eq':k=='C'||k=='CE'?'cl':''),textContent:k});if(NAME[k])b.setAttribute('aria-label',NAME[k]);b.onclick=()=>press(k);keys.append(b)}
+  const K={'*':'×','x':'×','/':'÷','-':'−','+':'+','=':'=','Enter':'=','Backspace':'⌫','Delete':'CE','%':'%','c':'C',',':'.'},kd=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=/^[\d.]$/.test(e.key)?e.key:K[e.key];if(k){e.preventDefault();press(k)}};roll();draw();
+  return{start(){addEventListener('keydown',kd)},stop(){removeEventListener('keydown',kd)},dbg:{press,get out(){return out.textContent}}}
 }});
 </script>
 <script>
