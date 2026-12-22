@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
-<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table and a lighthouse keeper screensaver. Pixel sunset look, made for phones and computers.">
+<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table and a lighthouse keeper screensaver. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light;--face:#f4dcd2;--hi:#fff6f0;--lo:#a8707a;--edge:#3a1836;--ink:#2c1630;--bar:#0e5a63;--bar2:#1f8a86;--sun:#ffc857;--pink:#e8567c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:#5b2a5e;color:var(--ink);font:16px/1.3 "Pixelify Sans",Verdana,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column}
+body{background:#a9d8cf;color:var(--ink);font:16px/1.3 "Pixelify Sans",Verdana,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column}
 button,select{font:inherit;color:inherit}
 .b{background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:4px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
 .b:active,.b[aria-pressed=true]{border-color:var(--edge) var(--hi) var(--hi) var(--edge);box-shadow:inset 2px 2px var(--lo);background:#fbeae3}
@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 #icons{position:absolute;inset:12px 8px;display:grid;grid-template-columns:repeat(auto-fill,96px);grid-auto-rows:104px;gap:6px;align-content:start}
 .ic{background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-size:14px;line-height:1.1;text-shadow:1px 1px 0 #2c1630,-1px 0 0 #2c1630,0 -1px 0 #2c1630;cursor:pointer;touch-action:manipulation}
 .ic svg{width:52px;height:52px;filter:drop-shadow(2px 2px 0 #2c163088)}
+.light .ic{color:var(--ink);text-shadow:none}
 .ic:active svg{transform:translate(1px,2px)}
 .win{position:absolute;display:flex;flex-direction:column;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),6px 6px 0 #2c163055;padding:3px}
 .win.max{inset:0!important;width:auto!important;height:auto!important;box-shadow:none}
@@ -52,7 +53,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 #saver{position:fixed;inset:0;z-index:9999;background:#000}#saver[hidden]{display:none}#saver canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
-<nav id="menu" hidden><header>Sawgrass</header><h3>Programs. Use the button on the right to keep one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="rewall">Original wallpaper</button></div></nav>
+<nav id="menu" hidden><header>Sawgrass</header><h3>Programs. Use the button on the right to keep one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
 <footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
 <div id="saver" hidden></div>
 <script>
@@ -115,7 +116,14 @@ SG.save=id=>{if(saver)return;const h=$('#saver');h.hidden=false;for(const k in S
   saver=SG.apps[id].mount(h);saver.start();const t0=Date.now();
   const off=()=>{if(Date.now()-t0<500)return;saver.stop();saver=null;h.textContent='';h.hidden=true;h.onclick=null;removeEventListener('keydown',off);idleAt=Date.now();SG.top()};h.onclick=off;addEventListener('keydown',off)};
 // ---- wallpaper: a pixel dusk over the marsh, or the viewer's own painting
-SG.wall=()=>{const c=$('#wall'),D=$('#desk'),own=SG.get('wall',null),k=4;
+// Light, plain backgrounds first; the shells are a small repeating tile and the marsh is the original scene.
+SG.walls=[['Seafoam','#a9d8cf'],['Sky','#b5d6ee'],['Sand','#ecdcbc'],['Shells','#b9dfd6'],['Dusk marsh',null]];
+SG.wallName=()=>SG.get('wall',null)?'my painting':SG.walls[SG.get('wallno',0)][0];
+SG.wall=()=>{const c=$('#wall'),D=$('#desk'),own=SG.get('wall',null),k=4,plain=!own&&SG.walls[SG.get('wallno',0)][1];
+  D.classList.toggle('light',!!plain);$('#rewall').textContent='Wallpaper: '+SG.wallName();
+  if(plain){const w=c.width=Math.ceil(D.clientWidth/2),h=c.height=Math.ceil(D.clientHeight/2),g=c.getContext('2d');g.fillStyle=plain;g.fillRect(0,0,w,h);
+    if(SG.wallName()=='Shells'){const S=['...###...','.##.#.##.','#.#.#.#.#','#.#.#.#.#','.#.#.#.#.','..#.#.#..','...###...','..#####..'];g.fillStyle='#9fcfc4';
+      for(let y=0,n=0;y<h;y+=26,n++)for(let x=n%2?4:24;x<w;x+=40)S.forEach((r,j)=>[...r].forEach((q,i)=>q=='#'&&g.fillRect(x+i,y+8+j,1,1)))}return}
   if(own){const i=new Image;i.onload=()=>{c.width=D.clientWidth;c.height=D.clientHeight;const s=Math.max(c.width/i.width,c.height/i.height);c.getContext('2d').drawImage(i,(c.width-i.width*s)/2,(c.height-i.height*s)/2,i.width*s,i.height*s)};i.src=own;return}
   const w=c.width=Math.ceil(D.clientWidth/k),h=c.height=Math.ceil(D.clientHeight/k),g=c.getContext('2d');let s=7;const R=()=>(s=s*16807%2147483647)/2147483647,r=(x,y,a,b,f)=>{g.fillStyle=f;g.fillRect(x|0,y|0,Math.ceil(a),Math.ceil(b))};
   const hz=h*.66|0,sky=['#3b1d54','#5b2a5e','#823562','#ad4565','#d75f66','#f08262','#f9a866','#ffd07a'];
@@ -138,7 +146,7 @@ SG.boot=()=>{SG.shortcuts();SG.wall();
   const snd=()=>$('#snd').innerHTML=SG.svg(`<path fill="#2c1630" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>`+(SG.sound?'<path fill="#e8567c" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#a8707a" d="M11 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));
   snd();$('#snd').onclick=()=>{SG.sound=!SG.sound;SG.set('sound',SG.sound);snd();SG.beep()};
   const idl=()=>$('#idle').textContent='Auto screensaver: '+(SG.get('idle',true)?'on':'off');idl();$('#idle').onclick=()=>{SG.set('idle',!SG.get('idle',true));idl()};
-  $('#rewall').onclick=()=>{SG.set('wall',null);SG.wall();SG.menu(false)};
+  $('#rewall').onclick=()=>{if(SG.get('wall',null))SG.set('wall',null);else SG.set('wallno',(SG.get('wallno',0)+1)%SG.walls.length);SG.wall()};
   const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.values(SG.wins).some(w=>w.run)&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{SG.wall();if(small())document.querySelectorAll('.win').forEach(w=>w.classList.add('max'))},150)});
@@ -250,7 +258,7 @@ mount(root){
   let tool='Brush',col=P[5],sz=2,un=[],re=[],p=null,snap,spr;const SZ=[2,6,14,28];
   const B=(t,f,q=top)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;q.append(b);return b};
   B('Undo',()=>swap(un,re));B('Redo',()=>swap(re,un));B('Clear',()=>{mark();c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);keep()});
-  B('Wallpaper',()=>{const ok=SG.set('wall',cv.toDataURL('image/png'))||SG.set('wall',cv.toDataURL('image/jpeg',.8));SG.wall();SG.msg(st,ok?'Hung on the wall':'Too large to hang',ok?'Your picture is now the desktop wallpaper. The Start menu can bring the original back.':'This browser has no room to keep it.','Fine')});
+  B('Wallpaper',()=>{const ok=SG.set('wall',cv.toDataURL('image/png'))||SG.set('wall',cv.toDataURL('image/jpeg',.8));SG.wall();SG.msg(st,ok?'Hung on the wall':'Too large to hang',ok?'Your picture is now the desktop wallpaper. The Wallpaper button in the Start menu changes it back.':'This browser has no room to keep it.','Fine')});
   window.claude?.use?.('downloads').then(d=>{if(d)B('Save',async()=>{try{await d.save({filename:'easel-picture.png',data:await new Promise(r=>cv.toBlob(r,'image/png'))})}catch{}})}).catch(()=>{});
   if(!window.claude)B('Save',()=>cv.toBlob(b=>{const u=URL.createObjectURL(b),l=el('a',{href:u,download:'easel-picture.png'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}));
   const tb={};for(const k in T){const b=el('button',{className:'b',title:k},`<svg viewBox="0 0 16 16"><path fill="#2c1630" fill-rule="evenodd" d="${T[k]}"/></svg>`);b.setAttribute('aria-label',k);b.onclick=()=>{tool=k;ui()};bot.append(b);tb[k]=b}
