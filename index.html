@@ -114,7 +114,7 @@ SG.shortcuts=()=>{const pins=SG.get('pins',SG.order);$('#icons').textContent='';
 let idleAt=Date.now(),saver=null;
 SG.save=id=>{if(saver)return;const h=$('#saver');h.hidden=false;for(const k in SG.wins)if(SG.wins[k].run){SG.wins[k].run=false;SG.wins[k].app.stop?.()}
   saver=SG.apps[id].mount(h);saver.start();const t0=Date.now();
-  const off=e=>{if(Date.now()-t0<500||e?.type=='keydown'&&(/^[mM]$|^Tab$|^Shift$/.test(e.key)||e.target.closest?.('button')))return;saver.stop();saver=null;h.textContent='';h.hidden=true;h.onclick=null;removeEventListener('keydown',off);idleAt=Date.now();SG.top()};h.onclick=off;addEventListener('keydown',off)};
+  const off=e=>{if(Date.now()-t0<500||e?.type=='keydown'&&e.key!='Escape')return;saver.stop();saver=null;h.textContent='';h.hidden=true;removeEventListener('keydown',off);idleAt=Date.now();SG.top()};h.querySelector('#kx').onclick=off;addEventListener('keydown',off)};
 // ---- wallpaper: a pixel dusk over the marsh, or the viewer's own painting
 // Light, plain backgrounds first; the shells are a small repeating tile and the marsh is the original scene.
 SG.walls=[['Seafoam','#a9d8cf'],['Sky','#b5d6ee'],['Sand','#ecdcbc'],['Shells','#b9dfd6'],['Dusk marsh',null]];
