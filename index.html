@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
-<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table and a lighthouse keeper screensaver. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
+<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table and a lighthouse keeper screensaver with seasons and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 #saver{position:fixed;inset:0;z-index:9999;background:#000}#saver[hidden]{display:none}#saver canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
-<nav id="menu" hidden><header>Sawgrass</header><h3>Programs. Use the button on the right to keep one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
+<nav id="menu" hidden><header>Sawgrass</header><h3>Programs. Use the button on the right to keep one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
 <footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
 <div id="saver" hidden></div>
 <script>
@@ -146,6 +146,7 @@ SG.boot=()=>{SG.shortcuts();SG.wall();
   const snd=()=>$('#snd').innerHTML=SG.svg(`<path fill="#2c1630" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>`+(SG.sound?'<path fill="#e8567c" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#a8707a" d="M11 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));
   snd();$('#snd').onclick=()=>{SG.sound=!SG.sound;SG.set('sound',SG.sound);snd();SG.beep()};
   const idl=()=>$('#idle').textContent='Auto screensaver: '+(SG.get('idle',true)?'on':'off');idl();$('#idle').onclick=()=>{SG.set('idle',!SG.get('idle',true));idl()};
+  const SE=['by calendar','winter','spring','summer','autumn'],ses=()=>$('#season').textContent='Island season: '+SE[SG.get('season',0)];ses();$('#season').onclick=()=>{SG.set('season',(SG.get('season',0)+1)%5);ses()};
   $('#rewall').onclick=()=>{if(SG.get('wall',null))SG.set('wall',null);else SG.set('wallno',(SG.get('wallno',0)+1)%SG.walls.length);SG.wall()};
   const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.values(SG.wins).some(w=>w.run)&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
@@ -433,7 +434,8 @@ mount(root){
   const cv=el('canvas');root.append(cv);const g=cv.getContext('2d');let W,H,sea,ix,t=0,fr=0;
   const size=()=>{const k=Math.max(2,Math.min(innerWidth/190,innerHeight/190));W=cv.width=Math.ceil(innerWidth/k);H=cv.height=Math.ceil(innerHeight/k);sea=H*.68|0;ix=W/2|0};size();addEventListener('resize',size);
   const r=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),w,h)},R=(a,b)=>a+Math.random()*(b-a),ln=(x,y,X,Y,f)=>{const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)r(x+(X-x)*i/n,y+(Y-y)*i/n,1,1,f)};
-  const now=new Date,hr=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60},mon=now.getMonth(),day=now.getDate();
+  // A season chosen in the Start menu stands in for today's date.
+  const pick=[null,[11,20],[3,12],[6,4],[9,30]][SG.get('season',0)],now=new Date,hr=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60},mon=pick?pick[0]:now.getMonth(),day=pick?pick[1]:now.getDate(),sea4=mon==11||mon<2?'winter':mon<5?'spring':mon<8?'summer':'autumn';
   const k={x:0,y:0,f:1,pose:'stand',hat:1},p={x:22,y:0,f:-1,pose:'stand'};let pr={},rain=0,line='',lamp=false;
   // Each story is a generator: every yield is one frame.
   function*wait(s){const e=t+s;while(t<e)yield}
@@ -451,8 +453,24 @@ mount(root){
     *rain(){say('A passing shower');rain=1;k.pose='umbrella';yield*wait(3);yield*walk(k,p.x-5);k.pose='umbrella';say('Room for two');yield*wait(7);rain=0;pr.bow=1;k.pose='stand';say('Worth it');yield*wait(6);pr.bow=0},
     *paint(){say('Every stripe, every spring, forever');yield*walk(k,-12);k.f=1;k.pose='paint';yield*wait(7);k.pose='shrug';say('Now the other side');yield*wait(3)},
     *tune(){say('Requests are not being taken');yield*walk(k,-22);k.f=1;k.pose='play';pr.notes=1;p.pose='dance';yield*wait(8);pr.notes=0;p.pose='stand';k.pose='stand'}};
+  const seasonal={
+    winter:{*snow(){say('Snow! In these latitudes!');pr.snow=1;k.pose='shrug';yield*wait(3);k.pose='stand';yield*walk(k,-24);k.f=-1;k.pose='write';say('Quickly, before it melts');yield*wait(4);pr.man=1;k.pose='wave';say('A distinguished likeness');yield*wait(4);pr.snow=0;pr.man=2;k.pose='shrug';say('He had to be going');yield*wait(3);pr.man=0}},
+    spring:{*butterflies(){say('Spring has reported for duty');pr.fly=1;yield*walk(k,-6);k.f=1;k.pose='wave';yield*wait(4);yield*walk(p,-26,30);yield*wait(1);yield*walk(p,30,30);say('He has not caught one yet');yield*wait(3);yield*walk(p,22);pr.fly=0}},
+    summer:{*turtles(){say('Lamp off. The hatchlings are coming');pr.dark=1;yield*walk(k,-4);k.f=-1;pr.tur=0;while(pr.tur<62){pr.tur+=.13;yield}k.pose='wave';say('Mind the waves. Write home');yield*wait(3);pr.tur=null;pr.dark=0}},
+    autumn:{*flock(){say('Southbound traffic is heavy tonight');pr.geese=-40;k.pose='wave';while(pr.geese<W+70){pr.geese+=.7;yield}pr.geese=null;k.pose='stand'}}};
+  if(mon==9)seasonal.autumn.ghost=function*(){yield*walk(p,40);p.sheet=1;yield*wait(1);yield*walk(p,-2,12);say('');k.f=1;yield*wait(1);say('Boo, presumably');k.pose='shrug';yield*wait(4);p.sheet=0;k.pose='stand';say('I would know that beak anywhere');yield*wait(3);yield*walk(p,22)};
+  // Rare visitors. The gnome, once ashore, stays, and is never seen moving.
+  const odd={
+    *gnome(){if(pr.gnome!=null){say('He was not there a minute ago');k.pose='shrug';yield*wait(4);return}say('Something is washing ashore');pr.gx=-W/2-6;while(pr.gx<-50){pr.gx+=.4;yield}yield*walk(k,-34);k.f=-1;k.pose='hold';yield*wait(1);pr.gx=null;pr.gnome=0;say('Company at last. He looks like a Reginald');k.pose='wave';yield*wait(5)},
+    *phone(){pr.booth=-W/2-14;while(pr.booth<-64){pr.booth+=.35;yield}pr.ring=1;say('It is for you, surely');SGb(900);yield*wait(1);SGb(900);yield*walk(k,-44,26);k.f=-1;k.pose='hold';pr.ring=0;yield*wait(2);say('Wrong number');k.pose='shrug';yield*wait(3);k.pose='stand';while(pr.booth>-W/2-16){pr.booth-=.5;yield}pr.booth=null},
+    *saucer(){say('');pr.sau=-30;while(pr.sau<sea-52){pr.sau+=.7;yield}pr.beam=1;say('Officer, it was the tomatoes they wanted');yield*wait(1);pr.lift=0;while(pr.lift<34){pr.lift+=.5;yield}pr.big=1;yield*wait(2);while(pr.lift>0){pr.lift-=.5;yield}pr.beam=0;while(pr.sau>-30){pr.sau-=1.4;yield}pr.sau=null;yield*walk(k,-30);k.f=-1;k.pose='shrug';say('Well. That is considerably larger');yield*wait(5)},
+    *chest(){pr.chest=[-W/2,0];say('Treasure!');while(pr.chest[0]<-28){pr.chest[0]+=.45;yield}yield*walk(k,-16);k.f=-1;for(let i=1;i<4;i++){k.pose='write';yield*wait(2);pr.chest[1]=i;SGb(500+i*150);say(['A smaller chest','A smaller chest still','A duck. A very good duck'][i-1]);k.pose='shrug';yield*wait(2.5)}pr.chest=null},
+    *twin(){say('');pr.twin=W/2+30;let s=0;while(pr.twin>-W/2-40){pr.twin-=.3;if(!s&&pr.twin<30){s=1;k.pose='wave';k.f=1;say('Some people never stay put')}yield}pr.twin=null},
+    *deep(){say('Two flashes. That is odd');pr.deep=.01;yield*wait(6);say('Something down there is answering');yield*wait(5);pr.eye=1;say('Best not to encourage it');k.pose='shrug';yield*wait(4);pr.eye=0;yield*wait(1);pr.deep=0},
+    *piano(){pr.piano=-W/2-24;say('A concert tour, evidently');while(pr.piano<W/2+24){pr.piano+=.38;p.pose=Math.abs(pr.piano)<60?'dance':'stand';if((fr%14)==0&&Math.abs(pr.piano)<70)SG.beep([262,294,330,392,440,523][R(0,6)|0],.2,'triangle',.02);yield}pr.piano=null;p.pose='stand'}};
+  Object.assign(tales,seasonal[sea4]);
   const SGb=f=>SG.beep(f,.06,'square',.025);
-  let bag=[],cur=null;function*life(){k.x=-14;yield*wait(1.5);while(true){if(!bag.length)bag=Object.keys(tales).sort(()=>Math.random()-.5);line='';k.pose='stand';yield*wait(R(1.5,3));yield*tales[bag.pop()]()}}cur=life();
+  let bag=[],obag=[],cur=null,told=0;const spots=[[-30,0],[-52,1],[12,0],[8,-83],[40,0],[-10,-83]],mix=o=>Object.keys(o).sort(()=>Math.random()-.5);function*life(){k.x=-14;yield*wait(1.5);while(true){if(!bag.length)bag=mix(tales);line='';k.pose='stand';yield*wait(R(1.5,3));told++;if(told==2||told>2&&Math.random()<.28){if(!obag.length)obag=mix(odd);yield*odd[obag.pop()]()}else yield*tales[bag.pop()]();if(pr.gnome!=null&&Math.random()<.6)pr.gnome=(pr.gnome+1+R(0,5)|0)%6}}cur=life();
   const sky=h=>h<5||h>=20?['#0a0c2b','#141a4a','#232a66','#0b2a4a']:h<7?['#3a2560','#a8506e','#ffc07a','#2f5f86']:h<17?['#3f8fd4','#7cc0ec','#cdeef4','#1f7f9a']:h<18.5?['#345a9c','#e08a6a','#ffd07a','#22708a']:['#2a1a52','#8a3a66','#f0825f','#234a70'];
   function keeper(X,Y){const o=k.pose,f=k.f,s=o=='walk'&&(fr>>2)%2,c='#f2b632',sk='#c98a62',dk='#2b2140';
     if(o=='nap'){r(X-4,Y-13,13,4,c);r(X+9,Y-14,4,4,sk);r(X+9,Y-16,5,2,'#c98d18');r(X-8,Y-12,4,3,dk);if((fr>>4)%3)g.fillStyle='#fff',g.font='7px monospace',g.fillText('z',X+15+(fr>>4)%3*3,Y-18-(fr>>4)%3*4);return}
@@ -467,7 +485,7 @@ mount(root){
     else if(o=='write'){a(4,3);r(X+f*3-2,Y-8,6,4,'#fff');r(X+f*3,Y-9-(fr>>2)%2,1,2,dk)}else if(o=='shrug'){a(6,-2);ln(X-f*4,Y-11,X-f*7,Y-13,sk)}else r(X+f*3,Y-11,2,5,'#d99c20');
     if(pr.held)item(pr.held,X+f*7,Y-19)}
   function item(q,x,y){if(q=='fish'){r(x-4,y,7,3,'#8fc7f0');r(x+3,y-1,2,5,'#5c9cd0');r(x-3,y+1,1,1,'#112')}if(q=='boot'){r(x-2,y-3,3,6,'#6b3f2b');r(x-4,y+2,5,2,'#4a2a20')}if(q=='crab'){r(x-3,y,6,3,'#e2492f');r(x-5,y-2,2,2,'#e2492f');r(x+3,y-2,2,2,'#e2492f')}if(q=='bottle'){r(x-1,y-2,3,6,'#7fd6a8');r(x,y-4,1,2,'#c98a62');r(x,y,1,3,'#fff')}}
-  function pelican(X,Y){const f=p.f,o=p.pose,b=o=='dance'?(fr>>2)%2*2:0;Y-=b;if(o=='fly'){const w=(fr>>2)%2;r(X-5,Y-9,10,5,'#8b6b52');w?r(X-9,Y-13,18,3,'#6b4f3c'):r(X-9,Y-6,18,3,'#6b4f3c')}else{r(X-2,Y-4,1,4+b,'#d98a2b');r(X+1,Y-4,1,4+b,'#d98a2b');r(X-5,Y-10,9,6,'#8b6b52');r(X-f*5-1,Y-9,3,4,'#6b4f3c');if(o=='proud')r(X-7,Y-14,4,5,'#6b4f3c')}
+  function pelican(X,Y){const f=p.f,o=p.pose,b=o=='dance'?(fr>>2)%2*2:0;Y-=b;if(p.sheet){r(X-5,Y-17,10,3,'#f6f1fa');r(X-7,Y-14,14,13,'#f6f1fa');for(let i=0;i<4;i++)r(X-7+i*4,Y-1,2,2,'#f6f1fa');r(X+f*2-1,Y-13,2,2,'#2b2140');r(X+f*5-1,Y-13,2,2,'#2b2140');r(f>0?X+7:X-12,Y-11,5,2,'#e8a03a');return}if(o=='fly'){const w=(fr>>2)%2;r(X-5,Y-9,10,5,'#8b6b52');w?r(X-9,Y-13,18,3,'#6b4f3c'):r(X-9,Y-6,18,3,'#6b4f3c')}else{r(X-2,Y-4,1,4+b,'#d98a2b');r(X+1,Y-4,1,4+b,'#d98a2b');r(X-5,Y-10,9,6,'#8b6b52');r(X-f*5-1,Y-9,3,4,'#6b4f3c');if(o=='proud')r(X-7,Y-14,4,5,'#6b4f3c')}
     r(X+f*3-1,Y-16,3,8,'#f3ead9');r(X+f*3-2,Y-18,4,3,'#ffe9a0');r(X+f*4-1,Y-17,1,1,'#112');const m=X+f*6;r(f>0?m-1:m-6,Y-16,8,1,'#e8a03a');r(f>0?m-1:m-5,Y-15,6,p.full?5:2,'#e07a4a')}
   function scene(){const h=hr(),[a,b,c,s]=sky(h),night=h<6||h>=18.5;for(let y=0;y<sea;y++){const v=y/sea*2.6+((y%2)?.18:-.18);r(0,y,W,1,v<.8?a:v<1.8?b:c)}
     if(night)for(let i=0;i<60;i++)if((i*7+(fr>>5))%9)r(i*73%W,i*41%(sea*.8),1,1,'#fff');const q=((h+18)%12)/12,sx=W*(.1+.8*q),sy=sea*(.62-.46*Math.sin(q*Math.PI));for(let y=-8;y<=8;y++){const n=Math.sqrt(70-y*y)|0;r(sx-n,sy+y,n*2,1,night?'#f4efd2':'#fff2a8')}if(night)r(sx-3,sy-2,3,3,'#d8cfa8');
@@ -480,17 +498,38 @@ mount(root){
     for(let i=0;i<15;i++){const w=56+i*1.5+Math.sin(i*1.9)*3;r(X-w+4,Y+i,w*2,1,i<2?'#7fa05a':i<7?'#8a7480':'#64505f')}for(let i=0;i<8;i++)r(X-46+i*13,Y+5+i%3*2,5,2,'#a8929c');for(let i=0;i<9;i++)r(X-52+i*13+Math.sin(t*1.2+i)*3,Y+15,11,1,'#ffffffaa');
     const tw=X+1;r(tw-13,Y-18,26,18,'#fff4ea');r(tw-13,Y-18,26,2,'#c23a63');for(let i=0;i<62;i++){const w=9-i*.05|0;r(tw-w,Y-19-i,w*2,1,(i/12|0)%2?'#e8567c':'#fff4ea');r(tw+w-3,Y-19-i,3,1,'#2c163033')}r(tw-3,Y-10,6,10,'#0e5a63');r(tw+1,Y-6,1,1,'#ffc857');r(tw-11,Y-12,5,5,night?'#ffd97a':'#8fc7f0');r(tw-2,Y-52,4,6,night?'#ffd97a':'#5c7ca0');
     r(tw-9,Y-83,18,2,'#2c1630');r(tw-5,Y-93,10,10,night?'#fff0a8':'#bfe4f0');r(tw-6,Y-93,1,10,'#2c1630');r(tw+5,Y-93,1,10,'#2c1630');r(tw-7,Y-95,14,2,'#c23a63');r(tw-4,Y-98,8,3,'#c23a63');r(tw,Y-101,1,3,'#2c1630');
-    if(night){const v=Math.cos(t*.7),L=W*v,w=Math.abs(v)*26+3;g.fillStyle='#fff0a844';g.beginPath();g.moveTo(tw,Y-89);g.lineTo(tw+L,Y-89-w);g.lineTo(tw+L,Y-89+w);g.fill()}
+    if(night&&!pr.dark){const v=Math.cos(t*.7),L=W*v,w=Math.abs(v)*26+3;g.fillStyle='#fff0a844';g.beginPath();g.moveTo(tw,Y-89);g.lineTo(tw+L,Y-89-w);g.lineTo(tw+L,Y-89+w);g.fill()}
     if(mon==11)for(let i=0;i<22;i++)r(tw-10+((i*5)%20),Y-24-i*2.6,2,2,['#ffc857','#5cf0dc','#ff5d5d','#7fe06a'][(i+(fr>>4))%4]);if(mon==9)for(const q of[-30,-24]){r(X+q,Y-4,5,4,'#f08a2b');r(X+q+1,Y-3,1,1,'#ffe08a');r(X+q+3,Y-3,1,1,'#ffe08a')}
     if(mon==11&&day==31||mon==0&&day==1||mon==6&&day==4)for(let j=0;j<3;j++){const e=(t+j*.9)%2.7,x=W*(.2+.3*j),y=sea*.3+j*9;for(let i=0;i<14;i++)if(e<1.3)r(x+Math.cos(i*.45)*e*22,y+Math.sin(i*.45)*e*22+e*e*6,1,1,['#ffc857','#ff7fc4','#5cf0dc'][j])}
-    r(X+46,Y-20,2,20,'#6b3f2b');for(let i=0;i<=32;i++)r(X+14+i,Y-15+Math.sin(i/32*Math.PI)*(k.pose=='nap'?7:4),1,2,'#5cc4bd');r(X-44,Y-7,7,7,'#b5734a');r(X-41,Y-13,1,6,'#3f7d3a');r(X-43,Y-12,2,2,'#e2492f');r(X-39,Y-10,2,2,'#e2492f');
+    r(X+46,Y-20,2,20,'#6b3f2b');for(let i=0;i<=32;i++)r(X+14+i,Y-15+Math.sin(i/32*Math.PI)*(k.pose=='nap'?7:4),1,2,'#5cc4bd');{const y=Y-(pr.lift||0),b=pr.big;r(X-44,y-7,7,7,'#b5734a');r(X-41,y-(b?20:13),1,b?13:6,'#3f7d3a');r(X-(b?49:43),y-(b?20:12),b?8:2,b?8:2,'#e2492f');r(X-39,y-(b?16:10),b?6:2,b?6:2,'#e2492f')}
+    if(pr.twin!=null){const x=X+pr.twin,y=sea;r(x-12,y-2,24,3,'#64505f');for(let i=0;i<22;i++)r(x-2,y-3-i,5,1,(i/5|0)%2?'#1f8a86':'#fff4ea');r(x-3,y-28,7,4,'#ffe9a0');r(x-2,y-30,5,2,'#0e5a63');r(x-8,y-6,2,4,'#e8567c');r(x-8,y-8,2,2,'#c98a62');r(x-6,y-8-(fr>>2)%2*2,1,2,'#c98a62')}
+    extras(X,Y);
     keeper(X+k.x,Y+(k.pose=='nap'?2:0));pelican(X+p.x,Y+p.y);
     if(pr.toss){const q=pr.toss;q.x+=q.vx/30;q.y+=q.vy/30;q.vy+=4;item(q.k,X+q.x,Y+q.y);if(q.y>12)pr.toss=null}if(pr.drift)item('bottle',X+pr.dx,Y+10+Math.sin(t*3)*1.5);
     if(pr.notes)for(let i=0;i<3;i++){const e=(t*.6+i/3)%1,x=X+k.x+8+Math.sin(e*7+i)*6,y=Y-22-e*32;r(x,y,2,2,'#fff');r(x+2,y-4,1,5,'#fff')}
     if(rain)for(let i=0;i<90;i++){const x=(i*47+fr*2)%W,y=(i*83+fr*9)%H;r(x,y,1,4,'#cfe6ff88')}
     if(line){g.font='8px "Pixelify Sans",monospace';g.textAlign='center';g.fillStyle='#000a';const w=Math.min(W-6,g.measureText(line).width+10);g.fillRect(ix-w/2,H-19,w,13);g.fillStyle='#fff';g.fillText(line,ix,H-10,W-12);g.textAlign='left'}}
+  // small visitors and seasonal dressing, in front of the rock
+  const gnome=(x,y)=>{r(x-1,y-12,2,2,'#1c6fc0');r(x-2,y-10,4,3,'#1c6fc0');r(x-2,y-7,4,2,'#e8b08a');r(x-2,y-5,4,2,'#fff');r(x-3,y-4,6,4,'#5da04a');r(x-1,y-3,2,1,'#fff')};
+  const box=(x,y,s,open)=>{r(x-s,y-s,s*2,s,'#7a4a2a');r(x-s,y-s-(open?s*.8:s*.4),s*2,s*.4+1,'#9a6236');r(x-1,y-s,2,2,'#ffc857')};
+  function extras(X,Y){const T=pr;
+    if(sea4=='winter'){r(X-13,Y-18,28,1,'#fff');for(let i=0;i<9;i++)r(X-12+i*3,Y-17,1,1+(i*5)%4,'#dff1ff')}
+    if(sea4=='spring')for(let i=0;i<15;i++){const x=X-50+i*7;r(x,Y-3-(i%2),1,3,'#4f8a3c');r(x-1,Y-5-(i%2),3,2,['#ff7fc4','#ffc857','#fff','#b79cf0'][i%4])}
+    if(sea4=='summer')for(let i=0;i<9;i++)if(Math.sin(t*2+i*1.7)>0)r(X-54+i*13+Math.sin(t*.7+i*3)*7,Y-9-(i*7)%26+Math.cos(t*.9+i)*4,1,1,'#f7ff8a');
+    if(sea4=='autumn')for(let i=0;i<12;i++){r(X-50+i*9,Y-1,3,1,['#d9652b','#e8a03a','#a83a2a'][i%3]);if(i<6)r((X-60+i*31+t*14+Math.sin(t*2+i)*6)%W,(i*29+t*11)%Y,2,1,['#d9652b','#e8a03a'][i%2])}
+    if(T.snow)for(let i=0;i<70;i++)r((i*47+Math.sin(t+i)*6+W)%W,(i*83+t*22)%H,1+i%2,1+i%2,'#fff');
+    if(T.man==1){r(X-38,Y-8,9,8,'#fff');r(X-37,Y-14,7,6,'#fff');r(X-36,Y-12,1,1,'#223');r(X-33,Y-12,1,1,'#223');r(X-35,Y-11,2,1,'#f08a2b');r(X-37,Y-15,7,1,'#0e5a63');r(X-36,Y-18,5,3,'#0e5a63')}if(T.man==2){r(X-40,Y-1,13,1,'#cfe8fa');r(X-37,Y-3,6,2,'#0e5a63')}
+    if(T.fly)for(let i=0;i<5;i++){const x=X-20+Math.sin(t*.9+i*2)*36,y=Y-24+Math.cos(t*1.3+i)*11,o=(fr>>2)%2;r(x-1-o,y,1+o,2,['#ff7fc4','#ffc857','#8fc7f0'][i%3]);r(x+1,y,1+o,2,['#ff7fc4','#ffc857','#8fc7f0'][i%3])}
+    if(T.tur!=null)for(let i=0;i<7;i++){const x=X-8-T.tur+i*5;if(x<X-10&&x>X-62){r(x-1,Y-2+i%2*2,3,2,'#2f5638');r(x-2,Y-1+i%2*2,1,1,'#7ba65a');if((fr>>3)%2)r(x,Y+i%2*2,1,1,'#7ba65a')}}
+    if(T.geese!=null)for(let i=0;i<9;i++){const q=i-4,x=T.geese-Math.abs(q)*8,y=sea*.32+q*6,o=(fr+i*3>>3)%2;r(x-2,y,5,1,'#1d2036');r(x-1,y+(o?-2:1),2,2,'#1d2036')}
+    if(T.gx!=null)gnome(X+T.gx,Y+9+Math.sin(t*3)*1.5);if(T.gnome!=null)gnome(X+spots[T.gnome][0],Y+spots[T.gnome][1]);
+    if(T.booth!=null){const x=X+T.booth,y=Y+9+Math.sin(t*2)*1.5;r(x-11,y,22,3,'#7a4a2a');r(x-6,y-26,12,26,'#d99c20');r(x-4,y-22,8,14,'#cfeee6');r(x-1,y-19,3,6,'#2b2140');r(x-7,y-28,14,2,'#a86f10');if(T.ring&&(fr>>2)%2){r(x-11,y-26,2,5,'#fff');r(x+9,y-26,2,5,'#fff')}}
+    if(T.sau!=null){const x=X-41+Math.sin(t*2)*1.5,y=T.sau;if(T.beam){g.fillStyle='#b6ffcf55';g.beginPath();g.moveTo(x-5,y+5);g.lineTo(x+5,y+5);g.lineTo(x+13,Y);g.lineTo(x-13,Y);g.fill()}r(x-5,y-5,10,5,'#bff5ff');r(x-15,y,30,3,'#a9a3c9');r(x-10,y+3,20,2,'#6d668f');for(let i=0;i<5;i++)r(x-12+i*6,y+1,2,1,(fr>>3)%5==i?'#ffc857':'#ff7fc4')}
+    if(T.chest){const[a,n]=T.chest,x=X+a,y=Y+(a<-52?9:0);if(n<3)box(x,y,9-n*2,n>0);if(n==1)box(x+15,y,7,1);if(n==2)box(x+13,y,4,1);if(n==3){r(x-4,y-5,8,4,'#ffc857');r(x+2,y-9,5,5,'#ffc857');r(x+7,y-7,2,1,'#f08a2b');r(x+4,y-8,1,1,'#223')}}
+    if(T.piano!=null){const x=X+T.piano,y=Y+22+Math.sin(t*2)*2;r(x-18,y,36,3,'#7a4a2a');r(x-10,y-8,2,8,'#17101f');r(x+12,y-8,2,8,'#17101f');r(x-12,y-13,28,5,'#241a30');for(let i=0;i<8;i++)r(x-1+i*2,y-22-i,1,9+i,'#17101f');r(x-14,y-10,6,1,'#fff');r(x-18,y-8,5,8,'#e8903a');r(x-17,y-13,5,5,'#e8903a');r(x-17,y-15,1,2,'#e8903a');r(x-13,y-15,1,2,'#e8903a');r(x-14,y-7-(fr>>2)%2,4,1,'#e8903a')}
+    if(T.deep){const x=X+W*.16,y=sea+(H-sea)*.55,on=(t%2.4)<.25||(t%2.4>.5&&t%2.4<.75);for(let i=0;i<12;i++)r(x-34+Math.abs(i-6)*4,y-6+i,68-Math.abs(i-6)*8,1,'#04142c88');if(T.eye){r(x-9,y-3,18,6,'#ffe08a');r(x-6,y-5,12,10,'#ffe08a');r(x-1,y-5,3,10,'#17101f')}else if(on)for(const q of[-12,10])r(x+q,y-1,3,3,'#c8ffe8')}}
   let acc=0;const tick=dt=>{acc+=dt;if(acc<1/30)return;acc=Math.min(acc-1/30,1/30);t+=1/30;fr++;cur.next();scene()},lp=SG.loop(tick);
-  return{start:lp.start,stop(){lp.stop();removeEventListener('resize',size)},dbg:{tales,set(n){cur=(function*(){yield*tales[n]()})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next()}scene()}}}
+  return{start:lp.start,stop(){lp.stop();removeEventListener('resize',size)},dbg:{tales,odd,pr,set(n){cur=(function*(){yield*(tales[n]||odd[n])();while(true)yield})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next()}scene()}}}
 }});
 </script>
 
