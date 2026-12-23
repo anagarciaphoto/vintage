@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261222-234907">
+<meta name="sg-build" content="20261222-235538">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -915,7 +915,7 @@ mount(root){
 <script>
 // Coquina Keep: Ringo the raccoon climbs out of an old coral-stone fort while the tide comes in behind him.
 {const LV=[
-['The cellar','Run, hop, and hold toward a ledge to catch it.',70,`
+['The cellar','Run, hop, and hold toward a ledge to catch it.',100,`
 ##############################
 #............................#
 #............................#
@@ -927,57 +927,56 @@ mount(root){
 #.....##..##...##...#########
 ########..##^^^##^^^#########
 ########^^###################`],
-['The cistern','Loose planks hold for a moment and no longer.',70,`
+['The cistern','Loose planks hold for a moment and no longer.',100,`
 ##################################
 #................................#
 #................................#
 #................................#
 #.@............................L.#
-#####........==................###
-#####...==........==....##.....###
+#####.......===................###
+#####..===.......====...##.....###
 #####................#..##..==.###
 #####................#..##.....###
 #####^^^^^^^^^^^^^^^^####^^^^^^###
 ##################################`],
-['The powder room','A pressure stone lifts the gate, but not for long.',80,`
+['The powder room','A pressure stone lifts the gate, but not for long.',120,`
 ##################################
 #...............#................#
 #...............#................#
 #...............#................#
 #...............G................#
 #..............###...............#
-#.@.......##..####....==......L..#
+#.@.......##.#####..==..===...L..#
 #####..P.###..####...........#####
 #####.######..####^^^^^^^^^^^#####
 ###########^^^####################
 ##################################`],
-['The stair','Up is the only way that stays dry.',90,`
+['The stair','Up is the only way that stays dry. Take it one step at a time.',150,`
 ########################
-#...................L..#
-#................#######
 #......................#
-#..........##..........#
-#....##................#
-#.##...................#
-#......##....==........#
+#.......L..............#
+#......#####...........#
+#............###.......#
+#................###...#
+#....................###
+#...................####
+#.................######
 #..............##......#
-#...................##.#
-#...............==.....#
-#..........##..........#
-#.@...##.............^^#
-########^^^#############
+#...........##.........#
+#.......###............#
+#.@.###................#
 ########################`],
-['The gate house','Everything at once. Good luck, Ringo.',100,`
+['The gate house','Everything at once. Good luck, Ringo.',150,`
 ########################################
 #..............................#.......#
 #..............................#.......#
 #..............................G.....L.#
-#.........................##..##########
-#....................##........#########
-#...............==.............#########
-#.@....##................P....##########
+#.............................##########
+#............................###########
+#..........................#############
+#.@...###.............P..###############
 ####.............##...##################
-####.........##..##...##################
+####........###..##...##################
 ####^^^^^^^^^##^^##^^^##################
 ########################################`]];
 const Z=16,parse=t=>{const r=t.trim().split('\n'),w=Math.max(...r.map(q=>q.length));return r.map(q=>q.padEnd(w,'#'))};
@@ -987,17 +986,17 @@ const maps=LV.map(l=>parse(l[3])),BW=10,BH=14;
 const solid=(s,i,j)=>{const q=maps[s.n][j]?.[i];return q===undefined||q=='#'||(q=='G'&&s.gate<=0)};
 const plank=(s,i,j)=>maps[s.n][j]?.[i]=='='&&!(s.pl[i+','+j]>.45);
 const flood=s=>{const h=maps[s.n].length*Z,T=LV[s.n][2];return h-Math.max(0,s.t-6)/(T-6)*(h-20)};
-const step=(o,k)=>{const s={...o,pl:{...o.pl},ev:''},d=1/60;s.t+=d;s.gate=Math.max(0,s.gate-d);s.cy-=d;s.buf=k.j&&!o.held?.12:s.buf-d;s.held=k.j;for(const q in s.pl){s.pl[q]+=d;if(s.pl[q]>2.6)delete s.pl[q]}
+const step=(o,k)=>{const s={...o,pl:{...o.pl},ev:''},d=1/60;s.t+=d;s.gate=Math.max(0,s.gate-d);s.cy-=d;s.buf=k.j&&!o.held?.16:s.buf-d;s.held=k.j;for(const q in s.pl){s.pl[q]+=d;if(s.pl[q]>2.6)delete s.pl[q]}
   const dir=(k.r?1:0)-(k.l?1:0);
   if(s.hang){if(s.buf>0||k.u){s.hang=0;s.vy=-205;s.buf=0;s.vx=s.f*40;s.lift=.2;s.ev='jump'}else if(k.d||dir==-s.f){s.hang=0;s.cool=.25;s.vy=20}else return done(s)}
   s.cool=(s.cool||0)-d;s.lift=(s.lift||0)-d;if(dir)s.f=dir;const goal=dir*98;s.vx+=(goal-s.vx)*Math.min(1,d*(s.on?14:7));if(s.lift>0)s.vx=s.f*45;
-  if(s.on)s.cy=.09;if(s.buf>0&&s.cy>0){s.vy=-222;s.cy=0;s.buf=0;s.on=false;s.ev='jump'}if(!k.j&&s.vy<-90&&!(s.lift>0))s.vy=-90;s.vy=Math.min(300,s.vy+640*d);
+  if(s.on)s.cy=.14;if(s.buf>0&&s.cy>0){s.vy=-222;s.cy=0;s.buf=0;s.on=false;s.ev='jump'}if(!k.j&&s.vy<-90&&!(s.lift>0))s.vy=-90;s.vy=Math.min(300,s.vy+640*d);
   s.x+=s.vx*d;let j0=Math.floor(s.y/Z),j1=Math.floor((s.y+BH-.01)/Z),i=Math.floor((s.vx>0?s.x+BW:s.x)/Z),wall=0;for(let j=j0;j<=j1;j++)if(solid(s,i,j)){wall=s.vx>0?1:-1;s.x=wall>0?i*Z-BW-.01:(i+1)*Z+.01;s.vx=0;break}
   const y0=s.y;s.y+=s.vy*d;s.on=false;const a=Math.floor(s.x/Z),b=Math.floor((s.x+BW)/Z);if(s.vy>=0){const j=Math.floor((s.y+BH)/Z);for(let q=a;q<=b;q++){const p=plank(s,q,j)&&y0+BH<=j*Z+.5;if(solid(s,q,j)||p){s.y=j*Z-BH-.001;if(s.vy>150)s.ev=s.ev||'land';s.vy=0;s.on=true;if(p){const z=q+','+j;if(s.pl[z]==null){s.pl[z]=0;s.ev='crack'}}}}}else{const j=Math.floor(s.y/Z);for(let q=a;q<=b;q++)if(solid(s,q,j)){s.y=(j+1)*Z+.01;s.vy=0}}
   // catch a ledge: a wall ahead with open air above its top edge
   if(!s.on&&s.vy>0&&dir&&!(s.cool>0)){const w=Math.floor((dir>0?s.x+BW+2:s.x-2)/Z),j=Math.floor((s.y+3)/Z);if(maps[s.n][j]?.[w]=='#'&&!solid(s,w,j-1)&&!solid(s,Math.floor((s.x+BW/2)/Z),j-1)&&y0<=j*Z&&s.y>j*Z-3){s.y=j*Z;s.x=dir>0?w*Z-BW-.01:(w+1)*Z+.01;s.vx=s.vy=0;s.hang=1;s.f=dir;s.ev='grab'}}
   return done(s)};
-const done=s=>{const i=Math.floor((s.x+BW/2)/Z),j=Math.floor((s.y+BH-3)/Z),q=maps[s.n][j]?.[i];if(q=='P'){if(s.gate<3.2)s.ev='gate';s.gate=3.4}if(q=='L')s.won=true;if(q=='^'&&s.y+BH>j*Z+7)s.dead='urchin';if(s.y+4>flood(s))s.dead='tide';return s};
+const done=s=>{const i=Math.floor((s.x+BW/2)/Z),j=Math.floor((s.y+BH-3)/Z),q=maps[s.n][j]?.[i];if(q=='P'){if(s.gate<5.3)s.ev='gate';s.gate=5.5}if(q=='L')s.won=true;if(q=='^'&&s.y+BH>j*Z+7)s.dead='urchin';if(s.y+4>flood(s))s.dead='tide';return s};
 SG.fort={LV,spawn,step,maps,flood};
 SG.add('fort',{name:'Coquina Keep',w:640,h:640,
 icon:'<path fill="#2a3560" d="M0 0h16v16H0z"/><path fill="#d8b790" d="M0 4h3v2h2V4h3v2h2V4h3v2h3v10H0z"/><path fill="#b08e6c" d="M0 9h16v1H0zM4 6h1v3H4zM11 6h1v3h-1zM7 10h1v3H7z"/><path fill="#2c1630" d="M6 11h5v5H6z"/><path fill="#ffc857" d="M8 12h2v2H8z"/><path fill="#1f8a86" d="M0 14h6v2H0zM11 14h5v2h-5z"/>',
@@ -1020,7 +1019,7 @@ mount(root){
     m.forEach((r,j)=>[...r].forEach((q,i)=>{const x=i*Z,y=j*Z;if(q=='#'){R('#c9a57c',x,y,Z+.3,Z+.3);R('#b08e6c',x,y+Z-1.5,Z,1.5);R('#b08e6c',x+((j%2)*8),y,1.3,Z);R('#e6cba6',x+(i*7+j*3)%11,y+(i*5+j*9)%11,2.4,1.7);R('#a07c5c',x+(i*3+j*7)%12,y+(i*11+j*5)%12,1.6,1.6);if(m[j-1]&&m[j-1][i]!='#')R('#f0dcbc',x,y,Z,2.4)}
       if(q=='='){const v=s.pl[i+','+j];if(!(v>.45)){const w=v!=null?Math.sin(t*70)*.8:0;R('#8a5a3a',x+w,y,Z,4.5);R('#b07a4e',x+w,y,Z,1.6);R('#5a3a26',x+7+w,y,1,4.5)}else if(v<1.1)R('#8a5a3a',x+2,y+(v-.45)**2*260,12,4)}
       if(q=='^'){c.fillStyle='#4a2a5e';c.beginPath();c.arc(x+8,y+13,5,0,7);c.fill();c.strokeStyle='#7d4a94';c.lineWidth=1.3;for(let a=0;a<9;a++){const n=Math.PI+a*Math.PI/8;c.beginPath();c.moveTo(x+8,y+13);c.lineTo(x+8+Math.cos(n)*8,y+13+Math.sin(n)*9);c.stroke()}}
-      if(q=='G'){const u=Math.min(1,s.gate*3)*(s.gate>.5?1:Math.max(0,(s.gate-.1)*2));for(let b=0;b<3;b++)R('#ffc857',x+2+b*5,y,2.4,Z*(1-u)+1)}if(q=='P'){R('#e8567c',x+1,y+(s.gate>3.3?14.5:12.5),14,3.5);if(s.gate>0)R('#ffc857',x+1,y+9,14*s.gate/3.4,1.6)}
+      if(q=='G'){const u=Math.min(1,s.gate*3)*(s.gate>.5?1:Math.max(0,(s.gate-.1)*2));for(let b=0;b<3;b++)R('#ffc857',x+2+b*5,y,2.4,Z*(1-u)+1)}if(q=='P'){R('#e8567c',x+1,y+(s.gate>5.4?14.5:12.5),14,3.5);if(s.gate>0)R('#ffc857',x+1,y+9,14*s.gate/5.5,1.6)}
       if(q=='L'){c.fillStyle='#ffe08a44';c.beginPath();c.arc(x+8,y+7,15+Math.sin(t*4)*2,0,7);c.fill();R('#5a3a26',x+4,y+13,8,3);R('#ffc857',x+4.5,y+4,7,9);R('#fff6c8',x+6.5,y+6,3,5);R('#5a3a26',x+4,y+2,8,2)}}));ringo();
     const f=flood(s);if(f<mh+4){c.fillStyle='#1f8aa0aa';c.beginPath();c.moveTo(0,mh+40);for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.lineTo(mw,mh+40);c.fill();c.strokeStyle='#bdeef2';c.lineWidth=1.3;c.beginPath();for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.stroke()}c.restore();out.textContent=state=='ready'?'':`${(total+(state=='run'?s.t:0)).toFixed(0)}s  tide in ${Math.max(0,LV[s.n][2]-s.t).toFixed(0)}`}
   SG.hold(root,{set(k,v){K[k]=v}},[['l','◀','Left'],['r','▶','Right'],['d','▼','Let go'],['j','Jump','Jump']]);
