@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261223-220737">
+<meta name="sg-build" content="20261223-222558">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -109,6 +109,8 @@ SG.watch=()=>{const was=SG.get('build',null),now=SG.build();if(was!==now){SG.set
   let told='',last=0;const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{const r=await fetch(location.pathname+'?check='+last,{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).match(/name="sg-build" content="([^"]+)"/)?.[1];
     if(v&&v!=now&&v!=told){told=v;SG.toast('A new version of Sawgrass is ready.','Refresh',async()=>{try{await fetch(location.href,{cache:'reload'})}catch{}location.reload()})}}catch{}};SG.look=()=>{last=0;return look()};
   look();setInterval(look,300000);document.addEventListener('visibilitychange',look);addEventListener('online',look)};
+// a game's opening card, or an offer to carry on from the last saved level
+SG.begin=(st,key,where,cont,go,...card)=>{const v=SG.get(key,null);if(!v)return SG.msg(st,...card,go);const m=SG.msg(st,'Welcome back',where(v),'Carry on',()=>cont(v)),b=el('button',{className:'b',textContent:'Start over'});b.style.marginLeft='6px';b.onclick=()=>{m.remove();SG.set(key,null);go()};m.append(b);return m};
 // ---- windows
 const small=()=>innerWidth<760;
 SG.focus=id=>{for(const k in SG.wins){const w=SG.wins[k],on=k==id&&!w.el.hidden;w.el.classList.toggle('act',on);if(on)w.el.style.zIndex=++SG.z;if(on!==w.run){w.run=on;on?w.app.start?.():w.app.stop?.()}}SG.tasks()};
@@ -188,19 +190,19 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
 // How to play: one page per program, opened from the Help button in its title bar.
 SG.HELP={
 klondike:['Build all four suits from ace to king in the top right corner.',['Tap a card to send it to its best place, or drag it yourself.','In the lower piles, build downward in alternating colors.','Tap the deck for more cards. Tap the empty space to go through it again.','Only a king may start an empty pile.'],'Turn over the face-down cards early. Hint shows a move, and Undo takes one back.'],
-marsh:['Clear all the sawgrass without waking a gator.',['Tap a tile to wade in. The number tells you how many gators touch it.','Press and hold a tile to mark a gator with a buoy, or tap Wade to switch to Buoy.','Tap a number whose gators are all marked to clear the tiles around it.','Tap Creek to change the size of the field.'],'The first step is always safe.'],
+marsh:['Clear all the sawgrass without waking a gator.',['Tap a tile to wade in. The number tells you how many gators touch it.','Press and hold a tile to mark a gator with a buoy, or tap Wade to switch to Buoy.','Tap a number whose gators are all marked to clear the tiles around it.','Tap Creek to change the size of the field.'],'There are five sizes, from Pond to Big Cypress. The first step is always safe.'],
 ski:['Ski as far as you can before the avalanche catches you.',['Hold a finger on the snow and slide it to where you want to go.','Press Hop, at the bottom, to jump over rocks and stumps.','Pass between the flags for 50 points, and take ramps for 20.','Orange slices give 25 points and a burst of speed.'],'Trees are too tall for an ordinary hop. After 150 meters the avalanche is on its way, and every tumble brings it closer.'],
 pinball:['Keep the ball in play and raise the moon.',['Hold the right side of the table to pull the plunger, then let go.','Tap the left or right side to work that flipper.','Hit all six side targets to raise the moon, which doubles your score for 30 seconds.','Light T, I, D and E at the top for a higher multiplier.'],'You have three balls. Nudge helps when the ball is headed somewhere regrettable.'],
-burrow:['Gather every firefly, then step into the burrow.',['Swipe or use the arrows. Nothing moves until you do.','Push coconuts into water to make stepping stones.','A shell opens one gate of the same color.','Breezes carry you along their arrows. Crabs take one step each time you do.'],'Wait lets a crab pass. Fewest steps wins the high score.'],
-canal:['Lead the spring past enough flower beds to make them bloom.',['Tap an empty square to lay the highlighted piece. The next few are shown beside it.','Water flows when the countdown ends. Any bed beside a filled canal blooms.','You may replace a dry piece, for a cost of 20 points.','Open the sluice hurries the water along.'],'The water must always have a next piece to run into, or the round ends.'],
+burrow:['Gather every firefly, then step into the burrow.',['Swipe or use the arrows. Nothing moves until you do.','Push coconuts into water to make stepping stones.','A shell opens one gate of the same color.','Breezes carry you along their arrows. Crabs take one step each time you do.'],'There are 20 levels, and every one you reach stays open. Wait lets a crab pass. Fewest steps wins the high score.'],
+canal:['Lead the spring past enough flower beds to make them bloom.',['Tap an empty square to lay the highlighted piece. The next few are shown beside it.','Water flows when the countdown ends. Any bed beside a filled canal blooms.','You may replace a dry piece, for a cost of 20 points.','Open the sluice hurries the water along.'],'Your place is saved after each garden. A leak ends the run, so the water must always have a next piece to run into.'],
 tiles:['Remove every tile by matching pairs.',['Tap two tiles with the same picture.','A tile is free when nothing lies on top and its left or right side is open.','Shaded tiles are not free yet.','Tap the layout name to change the arrangement.'],'Clear the tallest stacks and longest rows first. Shuffle rescues you when you are stuck.'],
-snake:['Eat eight mangos to open the gate, then go through it.',['Swipe or use the arrows to steer.','Avoid the hedges and your own tail.','The edges of the grove wrap around to the other side.'],'You have three lives. Your score is saved when the last one is gone.'],
-tide:['Fit timber together to complete full rows, called decks.',['Slide a finger sideways to move a piece, and tap to turn it.','Slide down to lower it, or press Drop to send it all the way.','A full row launches and floats away. Several at once score far more.','Stow sets one piece aside for later.','When the "Tide in" count runs out, everything rises one row.'],'Most pieces are squares, lines, angles and L shapes. A pair turns up now and then to fill a gap, and a U shape joins in at level 3.'],
-citrus:['Pick the branches clean.',['Slide a finger to aim, and let go to toss.','Three or more matching fruits come down.','Anything left hanging from nothing falls too, for more points.','Swap trades your fruit for the next one.'],'Tosses that match nothing make the branch sag. Bounce off the sides to reach awkward places.'],
+snake:['Eat eight mangos to open the gate, then go through it.',['Swipe or use the arrows to steer.','Avoid the hedges and your own tail.','The edges of the grove wrap around to the other side.'],'There are 12 groves, and then they come around again, faster. You have three lives, and your place is saved after each grove.'],
+tide:['Fit timber together to complete full rows, called decks.',['Slide a finger sideways to move a piece, and tap to turn it.','Slide down to lower it, or press Drop to send it all the way.','A full row launches and floats away. Several at once score far more.','Stow sets one piece aside for later.','When the "Tide in" count runs out, everything rises one row.'],'Most pieces are squares, lines, angles and L shapes. A pair turns up now and then to fill a gap, and a U shape joins in at level 3. Close the game whenever you like, and your timber will be waiting.'],
+citrus:['Pick the branches clean.',['Slide a finger to aim, and let go to toss.','Three or more matching fruits come down.','Anything left hanging from nothing falls too, for more points.','Swap trades your fruit for the next one.'],'Tosses that match nothing make the branch sag. Bounce off the sides to reach awkward places. Your place is saved after each tree.'],
 town:['Have as many residents as you can after 120 days.',['Choose a building at the bottom, then tap the grass.','People need homes, water and power before they will come.','Shops and docks give jobs, and jobs bring money.','Gardens next to cottages make people happier.','Improve doubles a building. Slow and Fast set the pace of time.'],'The line under the island tells you what the town needs. Plant mangroves on the shore before a storm.'],
 fort:['Light the lantern in all 25 rooms, five to a level, before the tide reaches Ringo.',['Hold the arrows to run, and press Jump to leap. Hold Jump to go higher.','Jump toward a ledge to catch it, then press Jump to climb up.','Loose planks fall shortly after you land on them.','Step on the pink stone to open the gate for a few seconds.','Hop over crabs. Barrels sink slowly while you stand on them.','On the long wall, jump when the wind rests.'],'Your place is saved, so you can stop and carry on later. The clock counts every try, and the board lists the fastest full escapes.'],
 mail:['Walk the mail 68 miles down the beach to Miami.',['Choose four things to carry, then tap your decisions.','Watch your strength, water, feet and mail. If strength or mail runs out, the walk ends.','Rest, eat and sleep to recover. Noon is hot, and nights are slow.','Arriving quickly, with dry mail and good deeds, scores best.'],'Few carriers skip the oilcloth twice. And some say the sun over this beach likes attention.'],
-skeeter:['Find the brass key, open the violet door, and reach the porch.',['Hold the arrows to turn and walk. You can also slide a finger on the picture to turn.','Press Spray, or tap the picture, when a bug is in front of you.','Wooden doors open as you walk up to them.','Iced tea restores comfort. Yellow cans hold more spray.'],'Map shows where you have been. Big green bugs take more spray.'],
+skeeter:['Find the brass key, open the violet door, and reach the porch.',['Hold the arrows to turn and walk. You can also slide a finger on the picture to turn.','Press Spray, or tap the picture, when a bug is in front of you.','Wooden doors open as you walk up to them.','Iced tea restores comfort. Yellow cans hold more spray.'],'There are eight mazes, and your place is saved after each one. Map shows where you have been. Big green bugs take more spray.'],
 easel:['Paint whatever you like.',['Choose a tool, then a color. The round button changes the brush size.','Fill colors in an area, and Palm stamps a tree.','Wallpaper puts your picture on the desktop.'],'Your picture is kept for next time.'],
 comic:['Make a comic, one panel at a time.',['Tap a panel, then choose a scene and add characters or balloons.','Drag things to move them. Tap one to change its size, mood or words.','Panels changes the layout, and New page adds another page.','Save page keeps it as a picture.'],'Swipe the button rows sideways to see the rest.'],
 notepad:['Keep plain notes.',['Just type. Notes save themselves.','Use the list at the top to switch between notes.','Save makes a text file, and Open reads one.'],'Notes stay in this browser, so save important ones as files.'],
@@ -211,8 +213,8 @@ SG.help=id=>{const w=SG.wins[id],H=SG.HELP[id],b=w.el.querySelector('.body');if(
 <script>
 // High score boards: a top ten for each game, and for each level or layout where that is fairer.
 {const time=s=>(s/60|0)+':'+String(s%60).padStart(2,'0'),pts=v=>v.toLocaleString()+' pts';
-const DEF={klondike:{b:['Draw 1','Draw 3'],low:1,f:time,by:'Fastest time'},marsh:{b:['Creek','Marsh','Glades'],low:1,f:time,by:'Fastest time'},
-  tiles:{b:['Sandbar','Atoll','Twin keys'],low:1,f:time,by:'Fastest time'},burrow:{b:[1,2,3,4,5,6,7,8].map(n=>'Level '+n),low:1,f:v=>v+' steps',by:'Fewest steps'},
+const DEF={klondike:{b:['Draw 1','Draw 3'],low:1,f:time,by:'Fastest time'},marsh:{b:['Creek','Marsh','Glades','Pond','Big Cypress'],low:1,f:time,by:'Fastest time'},
+  tiles:{b:['Sandbar','Atoll','Twin keys','Starfish','Lighthouse','Three docks'],low:1,f:time,by:'Fastest time'},burrow:{b:Array.from({length:20},(_,i)=>'Level '+(i+1)),low:1,f:v=>v+' steps',by:'Fewest steps'},
   ski:{b:['All runs'],f:pts,by:'Highest score'},pinball:{b:['All games'],f:pts,by:'Highest score'},canal:{b:['All games'],f:pts,by:'Highest score'},snake:{b:['All games'],f:pts,by:'Highest score'},
   tide:{b:['All games'],f:pts,by:'Highest score'},citrus:{b:['All games'],f:pts,by:'Highest score'},town:{b:['All games'],f:v=>v+' people',by:'Most residents after 120 days'},mail:{b:['All games'],f:pts,by:'Highest score'},skeeter:{b:['All games'],f:pts,by:'Highest score'},fort:{v:1,b:['All 25 rooms'],low:1,f:time,by:'Fastest escape'}};
 const all=()=>SG.get('hs',{}),key0=(id,b)=>b+(DEF[id].v||0),list=(id,b)=>all()[id]?.[key0(id,b)]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
@@ -321,7 +323,7 @@ mount(root){
 SG.add('marsh',{name:'Gator Flats',w:460,h:640,
 icon:'<path fill="#2b6f5e" d="M0 9h16v7H0z"/><path fill="#5da04a" d="M1 4h1v6H1zM3 6h1v4H3zM13 3h1v7h-1zM11 6h1v4h-1z"/><path fill="#1d3b24" d="M3 11h11v3H3zM5 9h3v2H5z"/><path fill="#7fc25c" d="M4 11h9v2H4zM5 10h2v1H5z"/><path fill="#ffc857" d="M6 10h1v1H6z"/><path fill="#fff" d="M10 13h1v1h-1zM12 13h1v1h-1z"/>',
 mount(root){
-  const L=[['Creek',8,10,11],['Marsh',10,14,24],['Glades',12,18,44]];
+  const L=[['Creek',8,10,11],['Marsh',10,14,24],['Glades',12,18,44],['Pond',6,8,7],['Big Cypress',12,20,56]];
   root.append(el('style',{},`.gf{background:#174b48;display:grid;place-content:center;gap:1px}.gf>button{border:0;padding:0;margin:0;touch-action:none;display:grid;place-items:center;font-weight:600;cursor:pointer}
 .gf .g{background:#5d9a48;box-shadow:inset 2px 2px #93c766,inset -2px -2px #2f6233}.gf .g svg,.gf .o svg{width:88%;height:88%;pointer-events:none}.gf .o{background:#cfeee6;box-shadow:inset 1px 1px #9ed3c8}.gf .x{background:#e8567c}`));
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage gf'});root.append(tools,st);
@@ -331,23 +333,24 @@ mount(root){
   let lv=SG.get('gfl',0),w,h,n,cell,on=false,over,t,mode=0,tm,els;
   const m=el('button',{className:'b'}),l=el('button',{className:'b'}),nb=el('button',{className:'b',textContent:'New'}),out=el('output');tools.append(nb,l,m,out);SG.scoreBtn('marsh',tools,st,()=>lv);
   const ml=()=>{m.innerHTML=(mode?BUOY:TUFT)+(mode?'Buoy':'Wade');m.querySelector('svg').style.width='24px';m.setAttribute('aria-pressed',!!mode)};
-  m.onclick=()=>{mode^=1;ml()};nb.onclick=()=>init();l.onclick=()=>{lv=(lv+1)%3;SG.set('gfl',lv);init()};
+  m.onclick=()=>{mode^=1;ml()};nb.onclick=()=>init();l.onclick=()=>{lv=(lv+1)%L.length;SG.set('gfl',lv);init()};
   const nb8=i=>{const r=[],x=i%w,y=i/w|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&x+a>=0&&x+a<w&&y+b>=0&&y+b<h)r.push(i+a+b*w);return r};
   function init(){[,w,h,n]=L[lv];l.textContent=L[lv][0];cell=Array.from({length:w*h},()=>({m:0,o:0,f:0,c:0}));on=over=false;t=0;st.textContent='';els=cell.map((_,i)=>{const b=el('button',{className:'g'},TUFT);b.dataset.i=i;b.setAttribute('aria-label',`Row ${(i/w|0)+1}, column ${i%w+1}`);st.append(b);return b});size();stat()}
   function size(){if(!st.clientWidth)return;const s=Math.min(46,Math.floor(Math.min((st.clientWidth-4)/w,(st.clientHeight-4)/h))-1);st.style.gridTemplateColumns=`repeat(${w},${s}px)`;st.style.gridAutoRows=s+'px';st.style.fontSize=s*.72+'px'}
-  const stat=()=>{const b=SG.get('gfb'+lv,null);out.textContent=`${n-cell.filter(c=>c.f).length} left  ${t}s`+(b?`  best ${b}s`:'')};
+  const keep=()=>SG.set('gfs',on&&!over?{lv,t,c:cell.map(c=>c.m|c.o<<1|c.f<<2)}:null);
+  const stat=()=>{keep();const b=SG.get('gfb'+lv,null);out.textContent=`${n-cell.filter(c=>c.f).length} left  ${t}s`+(b?`  best ${b}s`:'')};
   function plant(i){const no=new Set([i,...nb8(i)]);let k=n;while(k){const j=Math.random()*w*h|0;if(!cell[j].m&&!no.has(j)){cell[j].m=1;k--}}cell.forEach((c,j)=>c.c=nb8(j).filter(q=>cell[q].m).length);on=true}
   const show=i=>{const c=cell[i],e=els[i];e.className=c.o?'o':'g';e.innerHTML=c.o?(c.m?GATOR:c.c||''):c.f?BUOY:TUFT;e.style.color=C[c.c]};
   function wade(i){if(over||cell[i].f)return;if(!on)plant(i);if(cell[i].o){const q=nb8(i);if(cell[i].c&&q.filter(j=>cell[j].f).length==cell[i].c)q.forEach(j=>!cell[j].o&&!cell[j].f&&wade(j));return}
     const Q=[i];while(Q.length){const j=Q.pop(),c=cell[j];if(c.o||c.f)continue;c.o=1;show(j);if(c.m)return lose(j);if(!c.c)Q.push(...nb8(j))}SG.beep(500,.03);
     if(cell.every(c=>c.m||c.o)){over=true;SG.tune([523,659,784,1047]);const b=SG.get('gfb'+lv,null);if(!b||t<b)SG.set('gfb'+lv,t);stat();SG.finish(st,'marsh',lv,Math.max(1,t),'Dry boots',`You crossed ${L[lv][0]} in ${t} seconds and every gator slept through it.`,'Cross again',init)}}
-  function lose(j){over=true;SG.beep(200,.5,'sawtooth',.08,-140);cell.forEach((c,i)=>{if(c.m){c.o=1;show(i)}});els[j].classList.add('x');setTimeout(()=>over&&st.isConnected&&SG.msg(st,'Chomp','That was not a log.','Try again',init),700)}
+  function lose(j){over=true;keep();SG.beep(200,.5,'sawtooth',.08,-140);cell.forEach((c,i)=>{if(c.m){c.o=1;show(i)}});els[j].classList.add('x');setTimeout(()=>over&&st.isConnected&&SG.msg(st,'Chomp','That was not a log.','Try again',init),700)}
   const buoy=i=>{if(over||cell[i].o)return;cell[i].f^=1;show(i);SG.beep(cell[i].f?800:350,.04);stat()};
   let hold,d=null;st.onpointerdown=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(e.button==2)return buoy(i);d={i,x:e.clientX,y:e.clientY};hold=setTimeout(()=>{if(d){d=null;mode?wade(i):buoy(i);navigator.vibrate?.(15)}},380)};
-  st.onpointerup=e=>{clearTimeout(hold);if(!d)return;const i=d.i;d=null;mode&&!cell[i].o?buoy(i):wade(i)};
+  st.onpointerup=e=>{clearTimeout(hold);if(!d)return;const i=d.i;d=null;mode&&!cell[i].o?buoy(i):wade(i);keep()};
   st.onpointermove=e=>{if(d&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>18){d=null;clearTimeout(hold)}};st.onpointercancel=()=>{d=null;clearTimeout(hold)};
   st.onkeydown=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-w,ArrowDown:w}[e.key];if(k){els[i+k]?.focus();e.preventDefault()}else if(e.key=='Enter'||e.key==' '){wade(i);e.preventDefault()}else if(e.key=='f')buoy(i)};
-  ml();init();const ro=new ResizeObserver(size);ro.observe(st);
+  const sv=SG.get('gfs',null);ml();if(sv&&L[sv.lv])lv=sv.lv;init();if(sv&&sv.c?.length==cell.length){cell.forEach((c,i)=>{const b=sv.c[i];c.m=b&1;c.o=b>>1&1;c.f=b>>2&1});cell.forEach((c,j)=>c.c=nb8(j).filter(q=>cell[q].m).length);on=true;t=sv.t;cell.forEach((_,i)=>show(i));stat()}const ro=new ResizeObserver(size);ro.observe(st);
   return{start(){clearInterval(tm);tm=setInterval(()=>{if(on&&!over){t++;stat()}},1000)},stop(){clearInterval(tm)},end(){ro.disconnect()}}
 }});
 </script>
@@ -617,6 +620,140 @@ mount(root){
 #  #  c  #
 # *#~~~~A#
 #### oo E#
+##########`],
+['The breezeway','The wind does not ask where you were going.',`##########
+#    a   #
+#  #     #
+#  # >@> #
+#  ####* #
+# <<< #* #
+#A########
+#    E   #
+#       *#
+#        #
+##########`],
+['Low bridge','One coconut, one creek. Mind the crab.',`##########
+#   * *  #
+#  @  o  #
+#    ###d#
+#~~~~~~~~#
+# ####   #
+#    *   #
+#        #
+# ###    #
+#E       #
+##########`],
+['Crab weather','Line the coconut up before you push.',`##########
+#   c    #
+#        #
+#  >>>o#*#
+#   *o@# #
+##~~~##~~#
+# >*#### #
+#     #  #
+#        #
+# E      #
+##########`],
+['Two creeks','Save a coconut for the second crossing.',`##########
+#        #
+# o  #o*@#
+#~~~~~~~~#
+#  ###   #
+#  *  oo #
+#~~###~~~#
+#    #   #
+#    ### #
+#  *  E  #
+##########`],
+['Shell traffic','One shell for each gate, and in the right order.',`##########
+#@     * #
+#       a#
+#A########
+#    b   #
+# ####   #
+# #    * #
+########B#
+#  *     #
+#     E  #
+##########`],
+['The ferry landing','A creek first, then a gate.',`##########
+# *      #
+#        #
+# @  o o #
+#~~~~~#~##
+#a* #    #
+#####A####
+# ###    #
+# E   ####
+#  *     #
+##########`],
+['The mangrove walk','Unlock, then bridge, and watch for claws.',`##########
+#c       #
+#*  a<#  #
+#  #@ #  #
+####A#####
+#      o #
+#     *  #
+#~~~~~~~~#
+#   *    #
+#        #
+#    E   #
+##########`],
+['Moon tide','The key is on this side. Look twice.',`##########
+#  #* ~E #
+# d#  ~ *#
+# *#  ~  #
+# ##o ~  #
+# ## #~  #
+#a # ##  #
+#  # o~  #
+#  A  ~  #
+# @#  #  #
+##########`],
+['Windward','Let the breeze carry you, not the coconut.',`##########
+#   *  @ #
+#        #
+#   o>>o #
+#~~#~##~~#
+#  o  #  #
+#     # *#
+#~#~~~##~#
+# #>>    #
+#   E   *#
+##########`],
+['Night garden','Everything grows at once in here.',`##########
+#   ~ #  #
+#  o~<## #
+#*  ~d#  #
+#   ~ # *#
+#   ~*#  #
+# ^@# #  #
+# ^#~ #  #
+#a o# #  #
+#   # A  #
+#   ~ # E#
+##########`],
+['The two gates','A crab keeps the middle garden.',`##########
+#   *b @ #
+#a  #    #
+#######A##
+#*       #
+#  #     #
+#######B##
+#   c    #
+# # ##   #
+#E#     *#
+##########`],
+['Last light','The longest night, and the brightest burrow.',`##########
+# *   @  #
+#      a #
+#    ^ # #
+#A########
+#   o^ o*#
+#        #
+#~~~~~~~~#
+# *>>>####
+#       E#
 ##########`]];
 const DIR={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},WIND={'>':'r','<':'l','^':'u','v':'d'};
 const parse=t=>{const g=t.split('\n').map(r=>[...r]),s={g,k:{a:0,b:0},c:[],left:0,n:0,face:'d'};g.forEach((r,y)=>r.forEach((q,x)=>{if(q=='@'){s.x=x;s.y=y;r[x]=' '}if(q=='*')s.left++;if(q=='c'||q=='d'){s.c.push(q=='c'?[x,y,1,0]:[x,y,0,1]);r[x]=' '}}));return s};
@@ -665,7 +802,7 @@ mount(root){
     c.save();c.translate(px*32+16,py*32+16);O('#0003',1,13,10,3);const L=s.face=='l'?-2:s.face=='r'?2:0,V=s.face=='u';F('#e8a03a',-6,10,4,4);F('#e8a03a',2,10,4,4);O('#a9794f',0,2,10,11);O('#8a5f3b',-9,3,3,7);O('#8a5f3b',9,3,3,7);if(!V)O('#f3e4c8',0,5,6,7);O('#a9794f',0,-7,11,9);if(!V){for(const q of[-5,5]){O('#fff6df',q+L,-7,5.2);O('#ffc857',q+L,-7,3.6);O('#2c1630',q+L*1.3,-7,(t%4<.12)?.5:2)}c.fillStyle='#d98a2b';c.beginPath();c.moveTo(L-2.5,-4);c.lineTo(L+2.5,-4);c.lineTo(L,1);c.fill()}c.restore();c.restore();
     let i=0;for(const q of['a','b'])for(let j=0;j<s.k[q];j++)O(q=='a'?'#e8567c':'#1f8a86',14+i++*20,14,8)}
   const ro=SG.fit(cv,(w,h,g)=>{W=w;H=h;c=g}),lp=SG.loop(draw);load(Math.min(n,far));
-  return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{move,load:i=>{far=9;load(i)},get s(){return s}}}
+  return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{move,load:i=>{far=99;load(i)},get s(){return s}}}
 }})}
 </script>
 <script>
@@ -675,7 +812,7 @@ icon:'<path fill="#8fbf5a" d="M0 0h16v16H0z"/><path fill="#6b4a2f" d="M0 5h9v6H0
 mount(root){
   const CW=7,CR=8,PC=['lr','ud','ru','rd','lu','ld','lrud'],OP={l:'r',r:'l',u:'d',d:'u'},V={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),out=el('output');st.append(cv);root.append(tools,st);
-  const nb=el('button',{className:'b',textContent:'New'}),fb=el('button',{className:'b',textContent:'Open the sluice'});nb.onclick=()=>{score=0;lvl=1;setup()};fb.onclick=()=>{if(state=='run')fast=true};tools.append(nb,fb,out);SG.scoreBtn('canal',tools,st);
+  const nb=el('button',{className:'b',textContent:'New'}),fb=el('button',{className:'b',textContent:'Open the sluice'});nb.onclick=()=>{SG.set('cns',null);score=0;lvl=1;setup()};fb.onclick=()=>{if(state=='run')fast=true};tools.append(nb,fb,out);SG.scoreBtn('canal',tools,st);
   let g,q,cur,ent,pr,wait,fast,state='ready',lvl=1,score=0,goal,best=SG.get('bcb',0),c,W=300,H=300,k,ox,oy,t=0,hov=-1;
   const R=n=>Math.random()*n|0,at=(x,y)=>x>=0&&y>=0&&x<CW&&y<CR?g[y*CW+x]:null,draw1=()=>PC[[0,0,1,1,2,3,4,5,2,3,4,5,6][R(13)]];
   function setup(){st.querySelector('.msg')?.remove();g=Array.from({length:CW*CR},()=>({p:null,bed:0,w:0,rock:0}));const sx=1+R(CW-2),sy=1+R(CR-3),d='lrud'[R(4)];const s=g[sy*CW+sx];s.src=d;s.w=1;
@@ -687,7 +824,7 @@ mount(root){
   const exit=()=>{const a=g[cur];if(a.src)return a.src;return a.p.length==4?OP[ent]:[...a.p].find(x=>x!=ent)};
   function flow(dt){if(wait>0){wait-=fast?dt*40:dt;return}pr+=dt*(fast?7:1)/Math.max(1.5,4-lvl*.25);if(pr<1)return;const e=exit(),x=cur%CW+V[e][0],y=(cur/CW|0)+V[e][1],n=at(x,y),j=y*CW+x;
     if(!n||!n.p||!n.p.includes(OP[e])||(n.w&&n.p.length<4))return end();cur=j;ent=OP[e];pr=0;n.w=(n.w||0)+1;(n.in=n.in||[]).push(ent);score+=n.w>1?50:10;bloom(j)}
-  function end(){state='over';const b=blooms(),win=b>=goal;if(score>best){best=score;SG.set('bcb',best)}if(win){SG.tune([523,659,784,1047]);SG.msg(st,'In full bloom',`${b} beds watered, and only ${goal} were needed. Score ${score}.`,'Next garden',()=>{lvl++;setup()})}else{SG.beep(300,.5,'sine',.08,-220);SG.finish(st,'canal',0,score,'A leak',`${b} of ${goal} beds watered. Score ${score}, best ${best}.`,'Try again',()=>{score=0;setup()})}}
+  function end(){state='over';const b=blooms(),win=b>=goal;if(score>best){best=score;SG.set('bcb',best)}SG.set('cns',win?{lvl:lvl+1,score}:null);if(win){SG.tune([523,659,784,1047]);SG.msg(st,'In full bloom',`${b} beds watered, and only ${goal} were needed. Score ${score}. Your place is saved.`,'Next garden',()=>{lvl++;setup()})}else{SG.beep(300,.5,'sine',.08,-220);SG.finish(st,'canal',0,score,'A leak',`${b} of ${goal} beds watered. Score ${score}, best ${best}.`,'Try again',()=>{score=0;setup()})}}
   const PT={l:[0,.5],r:[1,.5],u:[.5,0],d:[.5,1]};
   function chan(a,b,x,y,s,w,f,p=1){c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';c.beginPath();const A=a?PT[a]:[.5,.5],Z=PT[b],n=Math.ceil(16*p);for(let i=0;i<=n;i++){const u=i/16>p?p:i/16,m=1-u,X=m*m*A[0]+2*m*u*.5+u*u*Z[0],Y=m*m*A[1]+2*m*u*.5+u*u*Z[1];i?c.lineTo(x+X*s,y+Y*s):c.moveTo(x+X*s,y+Y*s)}c.stroke()}
   function piece(p,x,y,s){for(const[w,f]of[[.5,'#6b4a2f'],[.34,'#b98d5e']])if(p.length==4){chan('l','r',x,y,s,s*w,f);chan('u','d',x,y,s,s*w,f)}else chan(p[0],p[1],x,y,s,s*w,f)}
@@ -701,7 +838,7 @@ mount(root){
   const cell=e=>{const b=cv.getBoundingClientRect(),x=Math.floor((e.clientX-b.left-ox)/k),y=Math.floor((e.clientY-b.top-oy)/k);return x>=0&&y>=0&&x<CW&&y<CR?y*CW+x:-1};
   cv.onpointerdown=e=>{const i=cell(e);if(i>=0)place(i)};cv.onpointermove=e=>hov=e.pointerType=='mouse'?cell(e):-1;cv.onpointerleave=()=>hov=-1;
   const ro=SG.fit(cv,(w,h,x)=>{W=w;H=h;c=x;k=Math.min((w-10)/CW,(h-72)/CR);ox=(w-CW*k)/2;oy=66+(h-72-CR*k)/2}),lp=SG.loop(draw);setup();state='ready';
-  SG.msg(st,'Bloom Canal','Tap a square to lay the highlighted piece. When the count runs out, the spring lets go. Every flower bed beside flowing water blooms, so plan a route past enough of them.','Dig in',()=>{setup()});
+  SG.begin(st,'cns',v=>`Garden ${v.lvl} is ready to dig, and you have ${v.score.toLocaleString()} points.`,v=>{({lvl,score}=v);setup()},()=>{lvl=1;score=0;setup()},'Bloom Canal','Tap a square to lay the highlighted piece. When the count runs out, the spring lets go. Every flower bed beside flowing water blooms, so plan a route past enough of them.','Dig in');
   return{start:lp.start,stop:lp.stop,end(){ro.disconnect()},dbg:{setup,flow,place,get v(){return{g,q,cur,state,score,goal,wait}},set(f){f(g);wait=0}}}
 }});
 </script>
@@ -712,7 +849,11 @@ icon:'<path fill="#2c1630" d="M1 4h9v11H1zM6 1h9v11H6z"/><path fill="#5cc4bd" d=
 mount(root){
   const LAY={Sandbar:()=>[...grid(8,6,0,0,0),...grid(5,4,1.5,1,1),...grid(2,2,3,2,2)],
     Atoll:()=>[...grid(8,7,0,0,0).filter(([x,y])=>x<2||x>5||y<2||y>4),...grid(7,6,.5,.5,1).filter(([x,y])=>x<1||x>6||y<1||y>5),...[2,3,4].flatMap(x=>[[x+.5,.5,2],[x+.5,5.5,2]])],
+    Starfish:()=>[...plan(['...##...','..####..','########','########','..####..','.##..##.','##....##'],0),...grid(4,2,2,2,1),...grid(2,1,3,1,1),...grid(1,2,0,2,1),...grid(1,2,7,2,1),...grid(2,1,3,2.5,2)],
+    Lighthouse:()=>[...plan(['..####..','...##...','...##...','..####..','..####..','.######.','########'],0),...grid(2,7,3,0,1),...grid(1,2,2,5,1),...grid(1,2,5,5,1),...grid(2,5,3,1,2),...grid(2,3,3,2,3)],
+    'Three docks':()=>[...grid(2,7,0,0,0),...grid(2,7,3,0,0),...grid(2,7,6,0,0),...grid(1,5,.5,1,1),...grid(1,5,3.5,1,1),...grid(1,5,6.5,1,1),...grid(1,3,3.5,2,2)],
     'Twin keys':()=>[...grid(4,7,0,0,0),...grid(4,7,5,0,0),...grid(2,4,1,1.5,1),...grid(2,4,6,1.5,1)]};
+  function plan(r,z){return r.flatMap((q,y)=>[...q].flatMap((c,x)=>c=='#'?[[x,y,z]]:[]))}
   function grid(w,h,x,y,z){const r=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)r.push([x+i,y+j,z]);return r}
   root.append(el('style',{},`.tp{background:#1a6f78}.tp>button{position:absolute;padding:0;border:1px solid #2c1630;border-radius:4px;background:#fffaf0;box-shadow:inset -2px -3px #e3cdb4;cursor:pointer;touch-action:manipulation}.tp>button svg{width:100%;height:100%;display:block;pointer-events:none}
 .tp>button.no{background:#d9cfc6}.tp>button.no svg{opacity:.62}.tp>button.on{background:#ffd98a}.tp>button.hi{background:#a9efd9}`));
@@ -720,7 +861,7 @@ mount(root){
   const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b},out=el('output');
   let T=[],sel=null,un=[],lay=SG.get('tpl','Sandbar'),tm,sec=0;
   B('New',()=>deal());B('Undo',()=>{const u=un.pop();if(u){u.forEach(t=>t.out=false);sel=null;draw()}});B('Hint',()=>{const p=pair();if(p)p.forEach(t=>{t.e.classList.add('hi');setTimeout(()=>t.e.classList.remove('hi'),1200)});else stuck()});B('Shuffle',()=>mix());
-  const lb=B('',()=>{const k=Object.keys(LAY);lay=k[(k.indexOf(lay)+1)%k.length];SG.set('tpl',lay);deal()});tools.append(out);SG.scoreBtn('tiles',tools,st,()=>Object.keys(LAY).indexOf(lay));
+  const lb=B('',()=>{const k=Object.keys(LAY);lay=k[(k.indexOf(lay)+1)%k.length];SG.set('tpl',lay);deal()});tools.append(out);SG.scoreBtn('tiles',tools,st,()=>SG.scores.DEF.tiles.b.indexOf(lay));
   // faces: suns 1-6, tides 1-6, and six keepsakes
   const spot=[[[12,16]],[[12,9],[12,23]],[[7,8],[12,16],[17,24]],[[7,9],[17,9],[7,23],[17,23]],[[7,8],[17,8],[12,16],[7,24],[17,24]],[[7,8],[17,8],[7,16],[17,16],[7,24],[17,24]]];
   const face=n=>`<svg viewBox="0 0 24 32">${n<6?spot[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n?3.7:7}" fill="#e8567c"/><circle cx="${x}" cy="${y}" r="${n?1.5:3}" fill="#ffc857"/>`).join(''):n<12?Array.from({length:n-5},(_,i)=>`<path d="M3 ${16+(i-(n-6)/2)*4.6}q4.5-4 9 0t9 0" fill="none" stroke="${i%2?'#1f8a86':'#1c4e9c'}" stroke-width="2.4"/>`).join(''):[
@@ -736,7 +877,7 @@ mount(root){
   const faces=()=>T.forEach(t=>{t.e.innerHTML=face(t.n);t.e.setAttribute('aria-label',NAME(t.n))});
   function mix(){const L=live(),c={};L.forEach(t=>c[t.n]=(c[t.n]||0)+1);const ns=[];for(const n in c)for(let i=0;i<c[n]/2;i++)ns.push(+n);sel=null;un=[];st.querySelector('.msg')?.remove();if(!give(L,ns)){SG.msg(st,'High and dry','These last tiles cannot be freed in any order.','New deal',deal);return}faces();draw();SG.beep(380,.1)}
   const stuck=()=>SG.msg(st,'No pairs left','Every open tile is a stranger to the others. Shuffle what remains?','Shuffle',mix);
-  function pick(t){const L=live();if(!free(t,L))return SG.beep(150,.05);if(sel==t)sel=null;else if(sel&&sel.n==t.n){sel.out=t.out=true;un.push([sel,t]);sel=null;SG.beep(760,.07);if(!live().length){SG.tune([523,659,784,1047]);const k='tpb'+lay,b=SG.get(k,null);if(b==null||sec<b)SG.set(k,sec);draw();return SG.finish(st,'tiles',Object.keys(LAY).indexOf(lay),Math.max(1,sec),'Clear water',`Solved in ${fmt(sec)}. Best time ${fmt(SG.get(k,sec))}.`,'Deal again',deal)}if(!pair())setTimeout(stuck,300)}else{sel=t;SG.beep(480,.04)}draw()}
+  function pick(t){const L=live();if(!free(t,L))return SG.beep(150,.05);if(sel==t)sel=null;else if(sel&&sel.n==t.n){sel.out=t.out=true;un.push([sel,t]);sel=null;SG.beep(760,.07);if(!live().length){SG.tune([523,659,784,1047]);const k='tpb'+lay,b=SG.get(k,null);if(b==null||sec<b)SG.set(k,sec);draw();return SG.finish(st,'tiles',SG.scores.DEF.tiles.b.indexOf(lay),Math.max(1,sec),'Clear water',`Solved in ${fmt(sec)}. Best time ${fmt(SG.get(k,sec))}.`,'Deal again',deal)}if(!pair())setTimeout(stuck,300)}else{sel=t;SG.beep(480,.04)}draw()}
   const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0'),stat=()=>out.textContent=`${live().length} tiles  ${fmt(sec)}`;
   function draw(){const W=st.clientWidth,H=st.clientHeight;if(!W||!T.length)return;const mx=Math.max(...T.map(t=>t.x))+1,my=Math.max(...T.map(t=>t.y))+1,w=Math.min((W-14)/(mx+.3),(H-16)/(my+.3)/1.28,62),h=w*1.28,d=w*.1,ox=(W-w*mx)/2,oy=(H-h*my)/2+d,L=live();
     T.forEach(t=>{const s=t.e.style;s.display=t.out?'none':'';s.width=w-1+'px';s.height=h-1+'px';s.left=ox+t.x*w-t.z*d+'px';s.top=oy+t.y*h-t.z*d*1.3+'px';s.boxShadow=`inset -2px -3px #e3cdb4,${d}px ${d*1.2}px 0 #0a3b4577`;t.e.className=(free(t,L)?'':'no')+(t==sel?' on':'')});lb.textContent=lay;stat();SG.set('tp',{lay,sec,t:T.map(t=>[t.x,t.y,t.z,t.n,t.out?1:0])})}
@@ -752,16 +893,17 @@ icon:'<path fill="#f3dca6" d="M0 0h16v16H0z"/><path fill="#2b2a6e" d="M2 3h9v3H5
 mount(root){
   const N=17,M=19,tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),out=el('output'),pb=el('button',{className:'b',textContent:'Pause'});st.append(cv);tools.append(pb,out);root.append(tools,st);SG.scoreBtn('snake',tools,st);
   // six groves, each a rule for where the hedges stand
-  const G=[['Open grove',()=>0],['Two hedges',(x,y)=>(x==4||x==12)&&y>3&&y<15],['Crossroads',(x,y)=>(x==8&&(y<6||y>12))||(y==9&&(x<4||x>12))],['Orchard rows',(x,y)=>(x%4==2)&&(y%6>2)&&y>2&&y<17],['Courtyard',(x,y)=>((y==5||y==13)&&x>3&&x<13&&x!=8)||((x==4||x==12)&&y>5&&y<13&&y!=9)],['The maze',(x,y)=>(y%4==3&&y<17&&(y%8==3?x<12:x>4))]],V={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},OP={l:'r',r:'l',u:'d',d:'u'};
+  const G=[['Open grove',()=>0],['Two hedges',(x,y)=>(x==4||x==12)&&y>3&&y<15],['Crossroads',(x,y)=>(x==8&&(y<6||y>12))||(y==9&&(x<4||x>12))],['Orchard rows',(x,y)=>(x%4==2)&&(y%6>2)&&y>2&&y<17],['Courtyard',(x,y)=>((y==5||y==13)&&x>3&&x<13&&x!=8)||((x==4||x==12)&&y>5&&y<13&&y!=9)],['The maze',(x,y)=>(y%4==3&&y<17&&(y%8==3?x<12:x>4))],
+    ['The pinwheel',(x,y)=>(x==8&&((y>2&&y<8)||(y>10&&y<16)))||(y==9&&((x>1&&x<7)||(x>9&&x<15)))],['Four beds',(x,y)=>((x>2&&x<6)||(x>10&&x<14))&&((y>3&&y<8)||(y>10&&y<15))],['Stepping hedges',(x,y)=>x%4==2&&y%3==0&&y>2],['The long rows',(x,y)=>y%3==0&&y>2&&x>1&&x<15&&x!=8],['Twin gates',(x,y)=>(y==6||y==12)&&x!=4&&x!=12],['The labyrinth',(x,y)=>x%4==2&&y>2&&(x%8==2?y<15:y>5&&y<18)]],V={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},OP={l:'r',r:'l',u:'d',d:'u'};
   let c,W,H,k,ox,oy,s,d,Q,food,ate,lv,lives,score,state='ready',acc=0,t=0,grow,gate,best=SG.get('inb',0),old;
-  const wall=(x,y)=>!!G[(lv-1)%6][1](x,y),on=(x,y)=>s.some(q=>q[0]==x&&q[1]==y);
+  const wall=(x,y)=>!!G[(lv-1)%G.length][1](x,y),on=(x,y)=>s.some(q=>q[0]==x&&q[1]==y);
   function put(){let x,y,z=0;do{x=Math.random()*N|0;y=Math.random()*M|0}while((wall(x,y)||on(x,y)||(gate&&gate[0]==x&&gate[1]==y))&&z++<2000);return[x,y]}
   function field(){st.querySelector('.msg')?.remove();s=[[3,1],[2,1],[1,1]];d='r';Q=[];ate=0;grow=1;gate=null;food=put();state='run';acc=-.6}
-  const go=()=>{lv=1;lives=3;score=0;field()};
+  const go=()=>{SG.set('sns',null);lv=1;lives=3;score=0;field()};
   const turn=x=>{if(state!='run')return;const l=Q.at(-1)||d;if(x!=l&&x!=OP[l]&&Q.length<3)Q.push(x)};
   const pause=()=>{if(state=='run'){state='pause';pb.textContent='Resume'}else if(state=='pause'){state='run';pb.textContent='Pause';acc=-.3}};pb.onclick=pause;
-  function step(){if(Q.length)d=Q.shift();const x=(s[0][0]+V[d][0]+N)%N,y=(s[0][1]+V[d][1]+M)%M;if(gate&&gate[0]==x&&gate[1]==y){score+=100*lv;lv++;SG.tune([523,659,784,1047]);state='wait';return SG.msg(st,'Through the gate',`Next is ${G[(lv-1)%6][0].toLowerCase()}. Score ${score}.`,'Onward',field)}
-    const tail=s.at(-1);if(wall(x,y)||(on(x,y)&&!(tail[0]==x&&tail[1]==y&&!grow))){lives--;SG.beep(260,.4,'sawtooth',.07,-180);if(score>best){best=score;SG.set('inb',best)}state='wait';return lives?SG.msg(st,'Ouch',lives==1?'One life left. Mind the hedge.':`${lives} lives left.`,'Carry on',field):SG.finish(st,'snake',0,score,'Nap time',`Score ${score}, best ${best}.`,'Play again',go)}
+  function step(){if(Q.length)d=Q.shift();const x=(s[0][0]+V[d][0]+N)%N,y=(s[0][1]+V[d][1]+M)%M;if(gate&&gate[0]==x&&gate[1]==y){score+=100*lv;lv++;SG.set('sns',{lv,score,lives});SG.tune([523,659,784,1047]);state='wait';return SG.msg(st,'Through the gate',`Next is ${G[(lv-1)%G.length][0].toLowerCase()}. Score ${score}.`,'Onward',field)}
+    const tail=s.at(-1);if(wall(x,y)||(on(x,y)&&!(tail[0]==x&&tail[1]==y&&!grow))){lives--;SG.beep(260,.4,'sawtooth',.07,-180);if(score>best){best=score;SG.set('inb',best)}SG.set('sns',lives?{lv,score,lives}:null);state='wait';return lives?SG.msg(st,'Ouch',lives==1?'One life left. Mind the hedge.':`${lives} lives left.`,'Carry on',field):SG.finish(st,'snake',0,score,'Nap time',`Score ${score}, best ${best}.`,'Play again',go)}
     s.unshift([x,y]);if(grow)grow--;else s.pop();if(food&&x==food[0]&&y==food[1]){ate++;grow+=2;score+=10*lv;SG.beep(660+ate*30,.08);food=null;if(ate>=8){if(!gate){gate=put();SG.tune([784,988],.08)}}else food=put()}}
   function draw(dt){t+=dt;if(state=='run'){acc+=dt;const v=Math.max(.075,.17-lv*.008-ate*.002);while(acc>v&&state=='run'){acc-=v;step()}}if(!c)return;c.fillStyle='#7a9a4c';c.fillRect(0,0,W,H);c.save();c.translate(ox,oy);
     for(let y=0;y<M;y++)for(let x=0;x<N;x++){c.fillStyle=(x+y)%2?'#efd69c':'#f3dca6';c.fillRect(x*k,y*k,k+.5,k+.5);if(wall(x,y)){c.fillStyle='#2f6a3c';c.fillRect(x*k,y*k,k+.5,k+.5);c.fillStyle='#5a9a4a';c.beginPath();c.arc((x+.5)*k,(y+.42)*k,k*.42,0,7);c.fill();if((x*5+y*3)%4==0){c.fillStyle='#ff9fb4';c.fillRect((x+.4)*k,(y+.3)*k,k*.2,k*.2)}}}
@@ -773,7 +915,7 @@ mount(root){
     out.textContent=state=='ready'?`best ${best}`:`${gate?'Find the gate':`Mango ${ate}/8`}  Lives ${lives}  ${score}`}
   SG.pad(root,turn);SG.swipe(cv,turn);const kd=e=>{const x=SG.arrows[e.key];if(x){turn(x);e.preventDefault()}else if(e.key=='p')pause()};
   const ro=SG.fit(cv,(w,h,g)=>{W=w;H=h;c=g;k=Math.min((w-6)/N,(h-6)/M);ox=(w-N*k)/2;oy=(h-M*k)/2}),lp=SG.loop(draw);lv=1;lives=3;score=0;field();state='ready';
-  SG.msg(st,'Indigo','Swipe or use the arrows to steer. Eat eight mangos to open the gate, then slither through. The edges of the grove wrap around.','Slither',go);
+  SG.begin(st,'sns',v=>`You are at grove ${v.lv}, ${G[(v.lv-1)%G.length][0].toLowerCase()}, with ${v.score.toLocaleString()} points and ${v.lives} ${v.lives==1?'life':'lives'} left.`,v=>{({lv,score,lives}=v);field()},go,'Indigo','Swipe or use the arrows to steer. Eat eight mangos to open the gate, then slither through. The edges of the grove wrap around.','Slither');
   return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();if(state=='run')pause();removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{turn,G,get v(){return{s,d,food,gate,state,lv,ate,lives,score}},wall:(l,x,y)=>!!G[l][1](x,y)}}
 }});
 </script>
@@ -790,9 +932,10 @@ mount(root){
   B('Pause',()=>{if(state=='run')state='pause';else if(state=='pause')state='run'});B('Stow',swap);tools.append(out);SG.scoreBtn('tide',tools,st);
   const FROM=[1,1,1,3,1,1],pick=()=>{const b=bag.filter(i=>FROM[i]<=lvl);return b[Math.random()*b.length|0]},make=i=>({i,x:4,y:1,s:P[i][0].map(q=>[...q])}),hit=(p,dx=0,dy=0,s=p.s)=>s.some(([a,b])=>{const x=p.x+a+dx,y=p.y+b+dy;return x<0||x>=N||y>=M||(y>=0&&g[y][x])});
   const gap=()=>Math.max(5,11-lvl);
-  function go(){st.querySelector('.msg')?.remove();g=Array.from({length:M},()=>Array(N).fill(0));score=0;lvl=1;rows=0;stow=null;used=false;until=gap();cur=make(pick());nx=pick();state='run';acc=0;lock=0;fx=[]}
-  function next(){cur=make(nx);nx=pick();used=false;acc=0;lock=0;if(hit(cur))over()}
-  function over(){state='over';SG.beep(200,.6,'sine',.1,-140);if(score>best){best=score;SG.set('tdb',best)}SG.finish(st,'tide',0,score,'Over the rail',`${rows} decks launched. Score ${score.toLocaleString()}.`,'Salvage again',go)}
+  function go(){SG.set('tds',null);st.querySelector('.msg')?.remove();g=Array.from({length:M},()=>Array(N).fill(0));score=0;lvl=1;rows=0;stow=null;used=false;until=gap();cur=make(pick());nx=pick();state='run';acc=0;lock=0;fx=[]}
+  const keep=()=>SG.set('tds',{g,cur,nx,stow,used,score,lvl,rows,until});
+  function next(){cur=make(nx);nx=pick();used=false;acc=0;lock=0;if(hit(cur))over();else keep()}
+  function over(){state='over';SG.set('tds',null);SG.beep(200,.6,'sine',.1,-140);if(score>best){best=score;SG.set('tdb',best)}SG.finish(st,'tide',0,score,'Over the rail',`${rows} decks launched. Score ${score.toLocaleString()}.`,'Salvage again',go)}
   const run=()=>state=='run';
   function move(d){if(run()&&!hit(cur,d)){cur.x+=d;lock=0;SG.beep(300,.02,'triangle',.03)}}
   function turn(){if(!run()||cur.i==4)return;const s=cur.s.map(([a,b])=>[-b,a]);for(const[a,b]of[[0,0],[1,0],[-1,0],[0,-1],[2,0],[-2,0]])if(!hit(cur,a,b,s)){cur.s=s;cur.x+=a;cur.y+=b;lock=0;SG.beep(440,.03,'triangle',.04);return}}
@@ -817,8 +960,8 @@ mount(root){
   let o=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);o={x:e.clientX,y:e.clientY,m:0}};cv.onpointermove=e=>{if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;if(Math.abs(dx)>=k*.9){move(Math.sign(dx));o.x=e.clientX;o.m=1}if(dy>=k*.9){down();o.y=e.clientY;o.m=1}};cv.onpointerup=()=>{if(o&&!o.m)turn();o=null};cv.onpointercancel=()=>o=null;
   const kd=e=>{const d=SG.arrows[e.key];if(d){d=='l'?move(-1):d=='r'?move(1):d=='u'?turn():down();e.preventDefault()}else if(e.key==' '){e.preventDefault();e.repeat||drop()}else if(e.key=='c')swap()};
   const ro=SG.fit(cv,(w,h,x)=>{W=w;H=h;c=x;k=Math.floor(Math.min((h-18)/M,(w-88)/N));ox=Math.max(9,(w-N*k-70)/2);oy=(h-M*k)/2}),lp=SG.loop(draw);
-  SG.msg(st,'High Tide','Fit the salvaged timber together. A full deck launches and floats away. Every few pieces the tide comes in and lifts everything one row. Tap to turn, slide to move. Squares, lines, angles and L shapes all fit together.','Start stacking',go);
-  return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();if(state=='run')state='pause';removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{go,move,turn,drop,get v(){return{g,cur,state,score,rows,lvl}}}}
+  SG.begin(st,'tds',v=>`Your timber is just as you left it: level ${v.lvl}, ${v.rows} decks and ${v.score.toLocaleString()} points.`,v=>{({g,cur,nx,stow,used,score,lvl,rows,until}=v);acc=lock=0;state='run'},go,'High Tide','Fit the salvaged timber together. A full deck launches and floats away. Every few pieces the tide comes in and lifts everything one row. Tap to turn, slide to move. Squares, lines, angles and L shapes all fit together.','Start stacking');
+  return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();if(state=='run'){keep();state='pause'}removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{go,move,turn,drop,get v(){return{g,cur,state,score,rows,lvl}}}}
 }});
 </script>
 <script>
@@ -834,16 +977,16 @@ mount(root){
   const kinds=()=>[...new Set(g.flat().filter(q=>q!=null))],any=()=>{const k=kinds();return k.length?k[Math.random()*k.length|0]:0},patience=()=>Math.max(4,8-(lvl>>1));
   function level(){st.querySelector('.msg')?.remove();const n=Math.min(6,2+lvl),rows=Math.min(8,4+(lvl>>1));sag=0;fall=[];ball=null;left=patience();g=Array.from({length:RW},(_,y)=>Array(wide(y)).fill(null));for(let y=0;y<rows;y++)for(let x=0;x<wide(y);x++){const q=near(x,y).map(([a,b])=>at(a,b)).filter(v=>v!=null);g[y][x]=q.length&&Math.random()<.5?q[Math.random()*q.length|0]:Math.random()*n|0}
     if(lvl>2)for(let i=0;i<lvl;i++){const y=1+Math.random()*(rows-1)|0;g[y][Math.random()*wide(y)|0]=null}loose(true);cur=any();nx=any();state='run'}
-  const go=()=>{lvl=1;score=0;level()};
+  const go=()=>{SG.set('cts',null);lvl=1;score=0;level()};
   function loose(quiet){const ok=new Set,Q=g[0].map((v,x)=>v!=null?[x,0]:0).filter(Boolean);Q.forEach(q=>ok.add(q+''));while(Q.length){const q=Q.pop();for(const m of near(...q))if(at(...m)!=null&&!ok.has(m+'')){ok.add(m+'');Q.push(m)}}let n=0;g.forEach((row,y)=>row.forEach((v,x)=>{if(v!=null&&!ok.has([x,y]+'')){if(!quiet)let_go(x,y);else g[y][x]=null;n++}}));return n}
   function let_go(x,y){const[a,b]=px(x,y);fall.push({x:a,y:b,v:g[y][x],vx:Math.random()*80-40,vy:-60-Math.random()*60});g[y][x]=null}
   function toss(){if(ball||state!='run')return;ball={x:W/2,y:H-r-10,vx:Math.cos(ang)*620,vy:Math.sin(ang)*620,v:cur};cur=nx;nx=any();SG.beep(360,.08,'triangle',.06,240)}
   function land(){let b=null,bd=1e9;for(let y=0;y<RW;y++)for(let x=0;x<wide(y);x++)if(g[y][x]==null&&(y==0||near(x,y).some(q=>at(...q)!=null))){const[a,d]=px(x,y),e=Math.hypot(a-ball.x,d-ball.y);if(e<bd){bd=e;b=[x,y]}}const v=ball.v;ball=null;if(!b)return end();g[b[1]][b[0]]=v;
     const S=new Set([b+'']),Q=[b];while(Q.length)for(const q of near(...Q.pop()))if(at(...q)==v&&!S.has(q+'')){S.add(q+'');Q.push(q)}
     if(S.size>=3){for(const s of S)let_go(...s.split(',').map(Number));const n=loose();score+=S.size*10+n*25;SG.tune([660,784,988].slice(0,n?3:2),.06)}else{SG.beep(220,.05);if(--left<=0){left=patience();sag++;SG.beep(160,.25,'sawtooth',.05,-50)}}
-    if(!g.flat().some(q=>q!=null)){state='wait';score+=250*lvl;SG.tune([523,659,784,1047]);return SG.msg(st,'Clean picked',`Row ${lvl} is bare. Score ${score.toLocaleString()}.`,'Next tree',()=>{lvl++;level()})}
+    if(!g.flat().some(q=>q!=null)){state='wait';score+=250*lvl;SG.set('cts',{lvl:lvl+1,score});SG.tune([523,659,784,1047]);return SG.msg(st,'Clean picked',`Row ${lvl} is bare. Score ${score.toLocaleString()}. Your place is saved.`,'Next tree',()=>{lvl++;level()})}
     const K=kinds();if(!K.includes(cur))cur=any();if(!K.includes(nx))nx=any();if(g.some((row,y)=>row.some(q=>q!=null)&&px(0,y)[1]+r>H-r*4))end()}
-  function end(){state='over';SG.beep(220,.5,'sine',.1,-140);if(score>best){best=score;SG.set('ctb',best)}SG.finish(st,'citrus',0,score,'The branch gave way',`You reached tree ${lvl} with ${score.toLocaleString()} points.`,'Pick again',go)}
+  function end(){state='over';SG.set('cts',null);SG.beep(220,.5,'sine',.1,-140);if(score>best){best=score;SG.set('ctb',best)}SG.finish(st,'citrus',0,score,'The branch gave way',`You reached tree ${lvl} with ${score.toLocaleString()} points.`,'Pick again',go)}
   function fruit(x,y,v,q=r){const[a,b]=F[v];c.fillStyle=a;c.beginPath();if(v==1||v==2)c.ellipse(x,y,q*.95,q*.8,v==2?-.5:.4,0,7);else if(v==5)for(let i=0;i<5;i++){const z=i*1.257-1.57;c.moveTo(x+Math.cos(z)*q*.5+q*.46,y+Math.sin(z)*q*.5);c.arc(x+Math.cos(z)*q*.5,y+Math.sin(z)*q*.5,q*.46,0,7)}else if(v==4)for(const[m,n]of[[-.4,-.35],[.4,-.35],[0,-.05],[-.3,.35],[.35,.3]]){c.moveTo(x+m*q+q*.45,y+n*q);c.arc(x+m*q,y+n*q,q*.45,0,7)}else c.arc(x,y,q*.93,0,7);c.fill();c.strokeStyle='#2c163055';c.lineWidth=1;if(v!=4&&v!=5)c.stroke();
     if(v==3){c.fillStyle=b;c.beginPath();c.arc(x,y,q*.72,0,7);c.fill();c.strokeStyle='#e2566a';c.lineWidth=q*.09;for(let i=0;i<4;i++){const z=i*.785;c.beginPath();c.moveTo(x-Math.cos(z)*q*.68,y-Math.sin(z)*q*.68);c.lineTo(x+Math.cos(z)*q*.68,y+Math.sin(z)*q*.68);c.stroke()}}else if(v==5){c.fillStyle='#e8a020';c.beginPath();c.arc(x,y,q*.3,0,7);c.fill()}else{c.fillStyle=b;c.beginPath();c.ellipse(x-q*.3,y-q*.34,q*.24,q*.15,-.6,0,7);c.fill()}
     if(v==0){c.fillStyle='#3f8a48';c.beginPath();c.ellipse(x+q*.25,y-q*.72,q*.32,q*.15,-.4,0,7);c.fill()}}
@@ -859,7 +1002,7 @@ mount(root){
   cv.onpointerdown=e=>{aim=true;cv.setPointerCapture(e.pointerId);look(e)};cv.onpointermove=e=>{if(aim||e.pointerType=='mouse')look(e)};cv.onpointerup=e=>{if(aim){look(e);toss()}aim=false};cv.onpointercancel=()=>aim=false;
   const kd=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){ang=Math.max(-3,Math.min(-.14,ang+(e.key=='ArrowLeft'?-.05:.05)));e.preventDefault()}else if((e.key==' '||e.key=='ArrowUp')&&!e.target.closest('button')){toss();e.preventDefault()}};
   const ro=SG.fit(cv,(w,h,x)=>{W=w;H=h;c=x;r=Math.min((w-6)/(CO*2),(h-40)/26);ox=(w-CO*2*r)/2}),lp=SG.loop(draw);
-  SG.msg(st,'Citrus Grove','Slide a finger to aim and let go to toss. Three or more alike come down, along with anything left hanging. Tosses that miss make the branch sag.','Start picking',go);
+  SG.begin(st,'cts',v=>`Tree ${v.lvl} is waiting, and you have ${v.score.toLocaleString()} points.`,v=>{({lvl,score}=v);level()},go,'Citrus Grove','Slide a finger to aim and let go to toss. Three or more alike come down, along with anything left hanging. Tosses that miss make the branch sag.','Start picking');
   return{start(){lp.start();addEventListener('keydown',kd)},stop(){lp.stop();removeEventListener('keydown',kd)},end(){ro.disconnect()},dbg:{go,shoot(a){ang=a;toss();for(let i=0;i<400&&ball;i++)step(1/60)},get v(){return{g,cur,state,score,lvl,sag,W,H,r,px}}}}
 }});
 </script>
@@ -1435,7 +1578,107 @@ mount(root){
 ####B#########.....#
 #.......#....#..b..#
 #...m......E.#.....#
-####################`]];
+####################`],
+['The net loft',`
+################
+#@...D....#...E#
+#....#...m#....#
+#....#....#....#
+#....#....#....#
+######....#B####
+#..m.#....#m...#
+#t...#..#.#....#
+#.K..#c...#m...#
+#..b.#....#t...#
+#D#######D####D#
+#..c.#....#....#
+#.#..#....D....#
+#....#..#m#.m..#
+#m...D....#....#
+################`],
+['The ice house',`
+#####################
+#@...#....#.c..D...m#
+#....D....#..c.#b.#.#
+#....#....#.K..#..m.#
+#....#.c..#....#....#
+######D############D#
+#...E#.m.......#.m..#
+#....#.........#....#
+#....#..m.....t#b..m#
+#....#.........D....#
+##B########D####....#
+#....#....D.........#
+#....#....#.......#.#
+#..#mD....#.t......m#
+#....#....#.m....t..#
+#####################`],
+['The mangrove tunnel',`
+################
+#@...#....#....#
+#....D....B....#
+#....#....#....#
+#....#....#...E#
+####D#D#########
+#....#....#..b.#
+#....#....#t..m#
+#....D..#.D....#
+#..c.#.m..#....#
+##D###D####....#
+#m.m.#....#...m#
+#..m.Dt...#cm..#
+#....#.m..#....#
+#.mc.#..t.D....#
+##############D#
+#.c..D....#....#
+#bm..#....#....#
+#.K..#....#..b.#
+#....#....D..m.#
+################`],
+['The old cannery',`
+#####################
+#@...D....#....#....#
+#....#..m.#....#....#
+#....#....#....Dtm..#
+#....#....#.t..#....#
+########D##D#######D#
+#....#mb..#....#....#
+#....#....#bb..#....#
+#....#....#..K.#....#
+#E...#....#....#....#
+####B#D###########D##
+#....#......mt.#..mb#
+#....#......cm.#cm#.#
+#m...#.........#t.c.#
+#....#.........D....#
+#....####D########D##
+#....#....D.........#
+#....#....#.........#
+#...cD....#.m.......#
+#...m#..c.#m.......m#
+#####################`],
+['The weather station',`
+#####################
+#@...D....#..c.#....#
+#....#..c.#..#.#...t#
+#....#...m#....Dm...#
+#....#....#..b.#....#
+#######D#####B#####D#
+#....#....#....#....#
+#.K.m#..b.#....#..m.#
+#..b.#.m#.#....#.m..#
+#..m.#....#...E#....#
+##D#####D########D###
+#....#b...#m...#...c#
+#....#m...#...t#..#.#
+#..#.#..#.D....D...m#
+#....#b...#cm..#..c.#
+#D###########D##D####
+#.........#..t.#....#
+#.#.......#....D....#
+#.mt......#.m..#..m.#
+#.........D.c..#m...#
+#####################`]];
 const parse=t=>t.trim().split('\n').map(r=>[...r]);SG.skeeter={LV,parse};
 SG.add('skeeter',{name:'Skeeter Hollow',w:640,h:660,
 icon:'<path fill="#1b2a3a" d="M0 0h16v16H0z"/><path fill="#5a7a4a" d="M0 9h16v7H0z"/><path fill="#b9d6e8" d="M2 2h4v3H2zM10 2h4v3h-4z"/><path fill="#6b4f5c" d="M6 4h4v7H6zM5 6h1v3H5zM10 6h1v3h-1z"/><path fill="#ffc857" d="M6 5h1v1H6zM9 5h1v1H9z"/><path fill="#2c1630" d="M7 11h1v4H7zM4 10h1v3H4zM11 10h1v3h-1z"/>',
@@ -1444,11 +1687,11 @@ mount(root){
   const nb=el('button',{className:'b',textContent:'New'}),mb=el('button',{className:'b',textContent:'Map'});tools.append(nb,mb,out);SG.scoreBtn('skeeter',tools,st);nb.onclick=()=>go();let map=false;mb.onclick=()=>{map=!map;mb.setAttribute('aria-pressed',map)};
   let n=0,m,px0=1.5,py0=1.5,a=0,hp=100,am=40,key=0,E=[],pf=[],doors={},score=0,pop=0,state='ready',t=0,lt=0,K={},cool=0,hurt=0,bob=0,seen=new Set,best=SG.get('skh',0);
   // 32 x 32 textures: planks, coral stone, door, locked door, porch door
-  const rgb=(r,g,b)=>(255<<24|b<<16|g<<8|r)>>>0,tex=f=>{const o=[];for(let y=0;y<32;y++)for(let x=0;x<32;x++)o.push(f(x,y,(Math.sin(x*12.9+y*78.2)*43758.5%1+1)%1));return o};
+  const rgb=(r,g,b)=>(255<<24|Math.min(255,b)<<16|Math.min(255,g)<<8|Math.min(255,r))>>>0,TINT=[[1,1,1],[.9,1,1.1],[1.05,.95,.8],[.8,.95,1.25],[.8,1.1,.85],[1.2,.85,.75],[.95,.88,1.2],[1.15,1.05,.85]],tex=f=>{const o=[];for(let y=0;y<32;y++)for(let x=0;x<32;x++)o.push(f(x,y,(Math.sin(x*12.9+y*78.2)*43758.5%1+1)%1));return o};
   const TX={wood:tex((x,y,r)=>{const e=x%8==0?-46:0,k=e+r*16+((x>>3)*13%4)*7+(y%16<1?-26:0);return[118+k,82+k*.8,54+k*.6]}),stone:tex((x,y,r)=>{const o=(y>>3)%2*8,e=(y%8==0||(x+o)%16==0)?-40:0,k=e+r*26;return[176+k,150+k,118+k]}),door:tex((x,y,r)=>x<2||x>29||y<2?[70,44,30]:y%10<1?[84,56,36]:x>24&&x<28&&y>14&&y<18?[255,200,87]:[158+r*14,96+r*10,56]),lock:tex((x,y,r)=>x<2||x>29||y<2?[60,40,70]:Math.hypot(x-16,y-15)<4||(Math.abs(x-16)<2&&y>15&&y<23)?[255,200,87]:[110+r*12,78+r*10,150]),exit:tex((x,y,r)=>x<3||x>28||y<3?[250,240,225]:Math.abs(x-16)<1||y%12<1?[240,225,200]:[255,214-y*2,120])};
   const kind=(x,y)=>m[y]?.[x]??'#',wall=(x,y)=>{const q=kind(x,y);return q=='#'||q=='E'||((q=='D'||q=='B')&&(doors[x+','+y]||0)<.85)};
-  const go=()=>{score=0;pop=0;hp=100;am=40;load(0)};
-  function load(i){st.querySelector('.msg')?.remove();n=i;m=parse(LV[n][1]);E=[];pf=[];doors={};key=0;lt=0;seen=new Set;K={};m.forEach((r,y)=>r.forEach((q,x)=>{if(q=='@'){px0=x+.5;py0=y+.5;a=.3;r[x]='.'}if('mbtcK'.includes(q)){E.push({k:q,x:x+.5,y:y+.5,h:q=='m'?2:q=='b'?5:1,z:Math.random()*6,c:0,f:0});r[x]='.'}}));state='run';info.textContent=`${LV[n][0]}. Find the brass key, then the porch door.`}
+  const go=()=>{SG.set('sks',null);score=0;pop=0;hp=100;am=40;load(0)};
+  function load(i){st.querySelector('.msg')?.remove();n=i;m=parse(LV[n][1]);E=[];pf=[];doors={};key=0;lt=0;seen=new Set;K={};m.forEach((r,y)=>r.forEach((q,x)=>{if(q=='@'){px0=x+.5;py0=y+.5;a=.3;r[x]='.'}if('mbtcK'.includes(q)){E.push({k:q,x:x+.5,y:y+.5,h:q=='m'?2:q=='b'?5:1,z:Math.random()*6,c:0,f:0});r[x]='.'}}));state='run';info.textContent=`Maze ${n+1} of ${LV.length}: ${LV[n][0]}. Find the brass key, then the porch door.`}
   const free=(x,y,r=.22)=>!wall(x-r|0,y-r|0)&&!wall(x+r|0,y-r|0)&&!wall(x-r|0,y+r|0)&&!wall(x+r|0,y+r|0),see=(x,y,X,Y)=>{const d=Math.hypot(X-x,Y-y),k=Math.ceil(d*6);for(let i=1;i<k;i++)if(wall(x+(X-x)*i/k|0,y+(Y-y)*i/k|0))return false;return true};
   function spray(){if(state!='run'||cool>0)return;cool=.28;if(am<=0){SG.beep(120,.05);info.textContent='The can is empty. Look for a yellow one.';return}am--;for(let i=0;i<6;i++)pf.push({x:px0+Math.cos(a)*.4,y:py0+Math.sin(a)*.4,a:a+(Math.random()-.5)*.35,t:0,s:4+Math.random()*2});SG.beep(1800,.13,'sawtooth',.018,-900);
     for(const e of E)if(e.h>0&&(e.k=='m'||e.k=='b')){const d=Math.hypot(e.x-px0,e.y-py0);let q=Math.atan2(e.y-py0,e.x-px0)-a;q=Math.atan2(Math.sin(q),Math.cos(q));if(d<4.6&&Math.abs(q)<.13+.3/d&&see(px0,py0,e.x,e.y)){e.h-=d<2.4?2:1;e.f=.18;e.c=Math.max(e.c,.35);e.x+=free(e.x+Math.cos(a)*.25,e.y)?Math.cos(a)*.25:0;if(e.h<=0){pop++;score+=e.k=='b'?250:100;SG.beep(500,.2,'triangle',.08,-380);e.go=0}}}}
@@ -1461,12 +1704,12 @@ mount(root){
     for(const e of E){e.f-=dt;e.c-=dt;e.z+=dt;if(e.h<=0){if(e.go!=null)e.go+=dt;continue}const d=Math.hypot(e.x-px0,e.y-py0);if(e.k=='t'||e.k=='c'||e.k=='K'){if(d<.55){e.h=0;if(e.k=='t'){hp=Math.min(100,hp+35);info.textContent='Iced tea. Instantly better.'}if(e.k=='c'){am+=20;info.textContent='A fresh can of bug spray.'}if(e.k=='K'){key=1;score+=200;info.textContent='The brass key! Now find the violet door.'}SG.tune([660,880],.07)}continue}
       if(!e.up&&d<7&&see(e.x,e.y,px0,py0)){e.up=1;SG.beep(e.k=='b'?180:720,.3,'sawtooth',.03,60)}if(!e.up||e.c>0)continue;const big=e.k=='b',v=(big?1.15:1.55)*dt,q=Math.atan2(py0-e.y,px0-e.x)+(big?0:Math.sin(e.z*3)*.9);if(d>.7){if(free(e.x+Math.cos(q)*v,e.y))e.x+=Math.cos(q)*v;if(free(e.x,e.y+Math.sin(q)*v))e.y+=Math.sin(q)*v}else{hp-=big?16:9;hurt=1;e.c=1.1;SG.beep(900,.12,'sawtooth',.05,-500);if(hp<=0)return itchy()}}
     pf=pf.filter(p=>(p.t+=dt)<.5);for(const p of pf){p.x+=Math.cos(p.a)*p.s*dt*(1-p.t);p.y+=Math.sin(p.a)*p.s*dt*(1-p.t)}}
-  function home(){const b=Math.max(0,Math.round(600-lt*4)),q=Math.round(hp)*3;score+=b+q;SG.tune([523,659,784,1047]);if(n<LV.length-1){state='wait';SG.msg(st,'A screened porch!',`${b} for speed and ${q} for comfort. ${LV[n+1][0]} is next.`,'Onward',()=>{hp=Math.min(100,hp+30);am+=12;load(n+1)})}else end('Home, and barely scratched','The rocking chair is right where you left it.')}
+  function home(){const b=Math.max(0,Math.round(600-lt*4)),q=Math.round(hp)*3;score+=b+q;SG.tune([523,659,784,1047]);if(n<LV.length-1){state='wait';SG.set('sks',{n:n+1,score,pop,hp:Math.min(100,hp+30),am:am+12});SG.msg(st,'A screened porch!',`${b} for speed and ${q} for comfort. ${LV[n+1][0]} is next. Your place is saved.`,'Onward',()=>{hp=Math.min(100,hp+30);am+=12;load(n+1)})}else end('Home, and barely scratched','The rocking chair is right where you left it.')}
   function itchy(){hp=0;end('Too itchy to go on','You retreat to the calamine lotion.')}
-  function end(h,x){state='over';if(score>best){best=score;SG.set('skh',best)}SG.finish(st,'skeeter',0,Math.max(1,score),h,`${x} ${pop} bugs shooed, ${score.toLocaleString()} points.`,'Back into the hollow',go)}
-  function view(){const fov=.62,dx=Math.cos(a),dy=Math.sin(a),qx=-dy*fov,qy=dx*fov,hz=VH/2+Math.sin(bob)*1.5|0;for(let y=0;y<VH;y++){const up=y<hz,k=Math.min(1,Math.abs(y-hz)/(VH/2)),col=up?rgb(24+k*18,28+k*20,44+k*26):0;if(up){px.fill(col,y*VW,y*VW+VW);continue}const d=VH*.5/(y-hz+.5),sh=Math.max(.16,1-d*.13);let fx=px0+d*(dx-qx),fy=py0+d*(dy-qy);const sx=d*2*qx/VW,sy=d*2*qy/VW;for(let x=0;x<VW;x++){const e=((fx*4|0)+(fy|0))%2,w=(fx*4%1)<.08?-24:0;px[y*VW+x]=rgb((96+e*10+w)*sh,(78+e*8+w)*sh,(58+e*6+w)*sh);fx+=sx;fy+=sy}}
+  function end(h,x){state='over';SG.set('sks',null);if(score>best){best=score;SG.set('skh',best)}SG.finish(st,'skeeter',0,Math.max(1,score),h,`${x} ${pop} bugs shooed, ${score.toLocaleString()} points.`,'Back into the hollow',go)}
+  function view(){const[t1,t2,t3]=TINT[n%8];const fov=.62,dx=Math.cos(a),dy=Math.sin(a),qx=-dy*fov,qy=dx*fov,hz=VH/2+Math.sin(bob)*1.5|0;for(let y=0;y<VH;y++){const up=y<hz,k=Math.min(1,Math.abs(y-hz)/(VH/2)),col=up?rgb(24+k*18,28+k*20,44+k*26):0;if(up){px.fill(col,y*VW,y*VW+VW);continue}const d=VH*.5/(y-hz+.5),sh=Math.max(.16,1-d*.13);let fx=px0+d*(dx-qx),fy=py0+d*(dy-qy);const sx=d*2*qx/VW,sy=d*2*qy/VW;for(let x=0;x<VW;x++){const e=((fx*4|0)+(fy|0))%2,w=(fx*4%1)<.08?-24:0;px[y*VW+x]=rgb((96+e*10+w)*sh*t1,(78+e*8+w)*sh*t2,(58+e*6+w)*sh*t3);fx+=sx;fy+=sy}}
     for(let x=0;x<VW;x++){const k=2*x/VW-1,rx=dx+qx*k,ry=dy+qy*k;let mx=px0|0,my=py0|0;const ex=Math.abs(1/rx),ey=Math.abs(1/ry),ix=rx<0?-1:1,iy=ry<0?-1:1;let tx=(rx<0?px0-mx:mx+1-px0)*ex,ty=(ry<0?py0-my:my+1-py0)*ey,side=0,d=0,q='#',u=0,op=0;for(let g=0;g<40;g++){if(tx<ty){tx+=ex;mx+=ix;side=0}else{ty+=ey;my+=iy;side=1}q=kind(mx,my);if(q=='.')continue;d=side?ty-ey:tx-ex;u=side?px0+d*rx:py0+d*ry;u-=Math.floor(u);if(q=='D'||q=='B'){op=doors[mx+','+my]||0;if(u<op)continue;u-=op}break}
-      zb[x]=d;const h=VH/Math.max(.05,d),y0=hz-h/2,T=q=='D'?TX.door:q=='B'?TX.lock:q=='E'?TX.exit:(mx*7+my*3)%5<2||n==1?TX.stone:TX.wood,U=Math.min(31,u*32|0),sh=(q=='E'?1:Math.max(.14,1-d*.12))*(side?.8:1);for(let y=Math.max(0,Math.ceil(y0)),z=Math.min(VH,y0+h);y<z;y++){const o=T[Math.max(0,Math.min(31,(y-y0)/h*32|0))*32+Math.max(0,U)];px[y*VW+x]=rgb(o[0]*sh,o[1]*sh,o[2]*sh)}}
+      zb[x]=d;const h=VH/Math.max(.05,d),y0=hz-h/2,T=q=='D'?TX.door:q=='B'?TX.lock:q=='E'?TX.exit:(mx*7+my*3)%5<2||n%3==1?TX.stone:TX.wood,U=Math.min(31,u*32|0),sh=(q=='E'?1:Math.max(.14,1-d*.12))*(side?.8:1);for(let y=Math.max(0,Math.ceil(y0)),z=Math.min(VH,y0+h);y<z;y++){const o=T[Math.max(0,Math.min(31,(y-y0)/h*32|0))*32+Math.max(0,U)];px[y*VW+x]=rgb(o[0]*sh*t1,o[1]*sh*t2,o[2]*sh*t3)}}
     c.putImageData(im,0,0);const L=[...E.filter(e=>e.h>0||e.go<.6),...pf.map(p=>({...p,k:'p'}))].map(e=>({e,d:(e.x-px0)*dx+(e.y-py0)*dy,s:((e.x-px0)*-dy+(e.y-py0)*dx)/fov})).filter(q=>q.d>.25).sort((p,q)=>q.d-p.d);
     for(const{e,d,s}of L){const X=VW/2*(1+s/d),h=VH/d;let vis=false;const w=h*(e.k=='p'?.06:.3);for(let x=Math.max(0,X-w|0);x<Math.min(VW,X+w);x++)if(zb[x]>d){vis=true;break}if(!vis)continue;c.save();c.beginPath();let run=-1;const A=Math.max(0,X-h*.6|0),B=Math.min(VW,X+h*.6|0);for(let x=A;x<=B;x++){const ok=x<B&&zb[x]>d;if(ok&&run<0)run=x;if(!ok&&run>=0){c.rect(run,0,x-run,VH);run=-1}}c.clip();sprite(e,X,hz,h);c.restore()}}
   const O=(f,x,y,p,q,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,Math.max(.1,p),Math.max(.1,q),r,0,7);c.fill()},Q=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
@@ -1481,7 +1724,7 @@ mount(root){
     out.textContent=state=='ready'?`best ${best.toLocaleString()}`:`Comfort ${Math.max(0,Math.ceil(hp))}  Spray ${am}${key?'  Key':''}  ${score.toLocaleString()}`}
   SG.hold(root,{set(k,v){K[k]=v}},[['l','◀','Turn left'],['u','▲','Walk forward'],['d','▼','Step back'],['r','▶','Turn right'],['s','Spray','Spray']]);let o=null;cv.onpointerdown=e=>{o=e.clientX;cv.setPointerCapture(e.pointerId);spray()};cv.onpointermove=e=>{if(o!=null&&state=='run'){a+=(e.clientX-o)*.008;o=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>o=null;
   const M={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d',' ':'s'},kd=e=>{const q=M[e.key];if(q&&!(e.key==' '&&e.target.closest('button'))){K[q]=1;e.preventDefault()}},ku=e=>{const q=M[e.key];if(q)K[q]=0};
-  const lp=SG.loop(draw);load(0);state='ready';info.textContent='Turn, walk, and spray. Doors open as you reach them.';SG.msg(st,'Skeeter Hollow','The mosquitoes have grown enormous and the porch is three mazes away. Find the brass key in each, open the violet door, and get to the porch. Iced tea restores comfort.','Shake the can',go);
+  const lp=SG.loop(draw);load(0);state='ready';info.textContent='Turn, walk, and spray. Doors open as you reach them.';SG.begin(st,'sks',v=>`You are at maze ${v.n+1} of ${LV.length}, ${LV[v.n][0].toLowerCase()}, with ${v.score.toLocaleString()} points.`,v=>{score=v.score;pop=v.pop;hp=v.hp;am=v.am;load(v.n)},go,'Skeeter Hollow','The mosquitoes have grown enormous and home is eight mazes away. Find the brass key in each, open the violet door, and get to the porch. Iced tea restores comfort.','Shake the can');
   return{start(){lp.start();addEventListener('keydown',kd);addEventListener('keyup',ku)},stop(){lp.stop();K={};removeEventListener('keydown',kd);removeEventListener('keyup',ku)},dbg:{go,load,step,view:()=>draw(0),doors:v=>m.forEach((r,y)=>r.forEach((q,x)=>{if(q=='D'||q=='B')doors[x+','+y]=v})),put(x,y,z){px0=x;py0=y;a=z},at:()=>[px0,py0],givekey(){key=1},get v(){return{m,E,state,score,hp,key,n}},key(k){K=k}}}
 }})}
 </script>
