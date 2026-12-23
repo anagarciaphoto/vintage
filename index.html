@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261223-005036">
+<meta name="sg-build" content="20261223-220737">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -198,7 +198,7 @@ snake:['Eat eight mangos to open the gate, then go through it.',['Swipe or use t
 tide:['Fit timber together to complete full rows, called decks.',['Slide a finger sideways to move a piece, and tap to turn it.','Slide down to lower it, or press Drop to send it all the way.','A full row launches and floats away. Several at once score far more.','Stow sets one piece aside for later.','When the "Tide in" count runs out, everything rises one row.'],'Most pieces are squares, lines, angles and L shapes. A pair turns up now and then to fill a gap, and a U shape joins in at level 3.'],
 citrus:['Pick the branches clean.',['Slide a finger to aim, and let go to toss.','Three or more matching fruits come down.','Anything left hanging from nothing falls too, for more points.','Swap trades your fruit for the next one.'],'Tosses that match nothing make the branch sag. Bounce off the sides to reach awkward places.'],
 town:['Have as many residents as you can after 120 days.',['Choose a building at the bottom, then tap the grass.','People need homes, water and power before they will come.','Shops and docks give jobs, and jobs bring money.','Gardens next to cottages make people happier.','Improve doubles a building. Slow and Fast set the pace of time.'],'The line under the island tells you what the town needs. Plant mangroves on the shore before a storm.'],
-fort:['Light the lantern in each of five rooms before the tide reaches Ringo.',['Hold the arrows to run, and press Jump to leap. Hold Jump to go higher.','Jump toward a ledge to catch it, then press Jump to climb up.','Loose planks fall shortly after you land on them.','Step on the pink stone to open the gate for a few seconds.'],'Purple sea urchins end the attempt. The clock keeps running between tries.'],
+fort:['Light the lantern in all 25 rooms, five to a level, before the tide reaches Ringo.',['Hold the arrows to run, and press Jump to leap. Hold Jump to go higher.','Jump toward a ledge to catch it, then press Jump to climb up.','Loose planks fall shortly after you land on them.','Step on the pink stone to open the gate for a few seconds.','Hop over crabs. Barrels sink slowly while you stand on them.','On the long wall, jump when the wind rests.'],'Your place is saved, so you can stop and carry on later. The clock counts every try, and the board lists the fastest full escapes.'],
 mail:['Walk the mail 68 miles down the beach to Miami.',['Choose four things to carry, then tap your decisions.','Watch your strength, water, feet and mail. If strength or mail runs out, the walk ends.','Rest, eat and sleep to recover. Noon is hot, and nights are slow.','Arriving quickly, with dry mail and good deeds, scores best.'],'Few carriers skip the oilcloth twice. And some say the sun over this beach likes attention.'],
 skeeter:['Find the brass key, open the violet door, and reach the porch.',['Hold the arrows to turn and walk. You can also slide a finger on the picture to turn.','Press Spray, or tap the picture, when a bug is in front of you.','Wooden doors open as you walk up to them.','Iced tea restores comfort. Yellow cans hold more spray.'],'Map shows where you have been. Big green bugs take more spray.'],
 easel:['Paint whatever you like.',['Choose a tool, then a color. The round button changes the brush size.','Fill colors in an area, and Palm stamps a tree.','Wallpaper puts your picture on the desktop.'],'Your picture is kept for next time.'],
@@ -214,15 +214,15 @@ SG.help=id=>{const w=SG.wins[id],H=SG.HELP[id],b=w.el.querySelector('.body');if(
 const DEF={klondike:{b:['Draw 1','Draw 3'],low:1,f:time,by:'Fastest time'},marsh:{b:['Creek','Marsh','Glades'],low:1,f:time,by:'Fastest time'},
   tiles:{b:['Sandbar','Atoll','Twin keys'],low:1,f:time,by:'Fastest time'},burrow:{b:[1,2,3,4,5,6,7,8].map(n=>'Level '+n),low:1,f:v=>v+' steps',by:'Fewest steps'},
   ski:{b:['All runs'],f:pts,by:'Highest score'},pinball:{b:['All games'],f:pts,by:'Highest score'},canal:{b:['All games'],f:pts,by:'Highest score'},snake:{b:['All games'],f:pts,by:'Highest score'},
-  tide:{b:['All games'],f:pts,by:'Highest score'},citrus:{b:['All games'],f:pts,by:'Highest score'},town:{b:['All games'],f:v=>v+' people',by:'Most residents after 120 days'},mail:{b:['All games'],f:pts,by:'Highest score'},skeeter:{b:['All games'],f:pts,by:'Highest score'},fort:{b:['Full escape'],low:1,f:time,by:'Fastest escape'}};
-const all=()=>SG.get('hs',{}),list=(id,b)=>all()[id]?.[b]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
+  tide:{b:['All games'],f:pts,by:'Highest score'},citrus:{b:['All games'],f:pts,by:'Highest score'},town:{b:['All games'],f:v=>v+' people',by:'Most residents after 120 days'},mail:{b:['All games'],f:pts,by:'Highest score'},skeeter:{b:['All games'],f:pts,by:'Highest score'},fort:{v:1,b:['All 25 rooms'],low:1,f:time,by:'Fastest escape'}};
+const all=()=>SG.get('hs',{}),key0=(id,b)=>b+(DEF[id].v||0),list=(id,b)=>all()[id]?.[key0(id,b)]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
 // bests saved before the boards existed keep their place
 if(!SG.get('hs',null)){const H={},put=(id,b,k)=>{const v=SG.get(k,null);if(v)(H[id]=H[id]||{})[b]=[{n:'Earlier best',v,d:0}]};
   put('klondike',SG.get('kl3',false)?1:0,'klb');[0,1,2].forEach(i=>put('marsh',i,'gfb'+i));DEF.tiles.b.forEach((n,i)=>put('tiles',i,'tpb'+n));put('ski',0,'skb');put('pinball',0,'pbb');put('canal',0,'bcb');put('snake',0,'inb');SG.set('hs',H)}
-SG.scores={DEF,list,
+SG.scores={DEF,list,key0,
   rank(id,b,v){if(!(v>0))return 0;const r=list(id,b).filter(e=>DEF[id].low?e.v<=v:e.v>=v).length+1;return r<=10?r:0},
-  add(id,b,v,n){const r=this.rank(id,b,v);if(!r)return 0;const H=all(),L=[...list(id,b)];L.splice(r-1,0,{n,v,d:Date.now()});(H[id]=H[id]||{})[b]=L.slice(0,10);SG.set('hs',H);return r},
-  clear(id,b){const H=all();if(H[id])delete H[id][b];SG.set('hs',H)}};
+  add(id,b,v,n){const r=this.rank(id,b,v);if(!r)return 0;const H=all(),L=[...list(id,b)];L.splice(r-1,0,{n,v,d:Date.now()});(H[id]=H[id]||{})[key0(id,b)]=L.slice(0,10);SG.set('hs',H);return r},
+  clear(id,b){const H=all();if(H[id])delete H[id][key0(id,b)];SG.set('hs',H)}};
 // show a board over a game; done runs when it is closed
 SG.board=(st,id,b=0,mark=0,btn='Close',done,key='',note='')=>{let pub=SG.world.on&&!note&&SG.get('hsw',true),turn=0;st.querySelector('.board')?.remove();const D=DEF[id],m=el('div',{className:'msg board'}),head=el('h2',{textContent:'High scores'}),sub=el('p'),tb=el('ol'),row=el('div',{className:'brow'});
   m.setAttribute('role','dialog');m.setAttribute('aria-label',SG.apps[id].name+' high scores');m.append(head,sub);const tabs=[];if(SG.world.on){const r=el('div',{className:'tabs'});for(const[t,p]of[['Everyone',true],['This device',false]]){const q=el('button',{className:'b',textContent:t});q.onclick=()=>{pub=p;note='';SG.set('hsw',p);draw()};tabs.push([q,p]);r.append(q)}m.append(r)}
@@ -249,10 +249,10 @@ SG.scoreBtn=(id,tools,st,which=()=>0)=>{const b=el('button',{className:'b',textC
 {const PID=(window.SG_BOARD_PROJECT||'').trim(),URL0=`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PID)}/databases/(default)/documents/boards/`;
 const call=async(path,body)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(URL0+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Object.assign(new Error('board '+r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}};
 SG.world={on:!!PID&&!window.claude, // claude.ai does not let a page call other sites
-  async list(id,b){const low=SG.scores.DEF[id].low,r=await call(`${id}_${b}:runQuery`,{structuredQuery:{from:[{collectionId:'entries'}],orderBy:[{field:{fieldPath:'v'},direction:low?'ASCENDING':'DESCENDING'}],limit:10}});
+  async list(id,b){const low=SG.scores.DEF[id].low,r=await call(`${id}_${SG.scores.key0(id,b)}:runQuery`,{structuredQuery:{from:[{collectionId:'entries'}],orderBy:[{field:{fieldPath:'v'},direction:low?'ASCENDING':'DESCENDING'}],limit:10}});
     return r.filter(x=>x.document).map(({document:d})=>({n:String(d.fields?.n?.stringValue||'?').slice(0,14),v:Number(d.fields?.v?.integerValue)||0,d:Date.parse(d.createTime)||0,key:d.name}))},
   // sends a score only when it would reach the public top ten; gives back the new entry's key, or '' when it falls short
-  async post(id,b,v,n){const L=await this.list(id,b),low=SG.scores.DEF[id].low;if(L.length>=10&&(low?v>=L[9].v:v<=L[9].v))return'';return(await call(`${id}_${b}/entries`,{fields:{n:{stringValue:n},v:{integerValue:String(v)}}})).name},
+  async post(id,b,v,n){const L=await this.list(id,b),low=SG.scores.DEF[id].low;if(L.length>=10&&(low?v>=L[9].v:v<=L[9].v))return'';return(await call(`${id}_${SG.scores.key0(id,b)}/entries`,{fields:{n:{stringValue:n},v:{integerValue:String(v)}}})).name},
   // scores made while offline wait here for the next visit
   hold(e){SG.set('hsq',[...SG.get('hsq',[]),e].slice(-12))},
   async flush(){if(!this.on)return;const Q=SG.get('hsq',[]);if(!Q.length)return;SG.set('hsq',[]);for(const e of Q)try{await this.post(...e)}catch(x){if(!x.status||x.status>=500||x.status==429)this.hold(e)}}};
@@ -913,9 +913,11 @@ mount(root){
 }})}
 </script>
 <script>
-// Coquina Keep: Ringo the raccoon climbs out of an old coral-stone fort while the tide comes in behind him.
-{const LV=[
-['The cellar','Run, hop, and hold toward a ledge to catch it.',100,`
+// The 25 rooms of Coquina Keep, five to a level: [name, hint, seconds until the tide, map, wind]
+// # stone  = loose plank  ^ urchin  ~ water  o barrel  c crab  P pressure stone  G gate  L lantern  @ start
+SG.fortLevels=['The cellars','The kitchens','The flooded gallery','The long wall','The lighthouse'];
+SG.fortRooms=[
+["The cellar","Run, hop, and hold toward a ledge to catch it.",100,`
 ##############################
 #............................#
 #............................#
@@ -926,8 +928,8 @@ mount(root){
 #.@.......##...##...#########
 #.....##..##...##...#########
 ########..##^^^##^^^#########
-########^^###################`],
-['The cistern','Loose planks hold for a moment and no longer.',100,`
+########^^###################`,0],
+["The cistern","Loose planks hold for a moment and no longer.",100,`
 ##################################
 #................................#
 #................................#
@@ -938,20 +940,20 @@ mount(root){
 #####................#..##..==.###
 #####................#..##.....###
 #####^^^^^^^^^^^^^^^^####^^^^^^###
-##################################`],
-['The powder room','A pressure stone lifts the gate, but not for long.',120,`
+##################################`,0],
+["The powder room","A pressure stone lifts the gate, but not for long.",120,`
 ##################################
 #...............#................#
 #...............#................#
 #...............#................#
 #...............G................#
-#..............###...............#
+#..............####..............#
 #.@.......##.#####..==..===...L..#
 #####..P.###..####...........#####
 #####.######..####^^^^^^^^^^^#####
 ###########^^^####################
-##################################`],
-['The stair','Up is the only way that stays dry. Take it one step at a time.',150,`
+##################################`,0],
+["The stair","Up is the only way that stays dry. Take it one step at a time.",150,`
 ########################
 #......................#
 #.......L..............#
@@ -965,8 +967,8 @@ mount(root){
 #...........##.........#
 #.......###............#
 #.@.###................#
-########################`],
-['The gate house','Everything at once. Good luck, Ringo.',150,`
+########################`,0],
+["The gate house","Everything at once. Good luck, Ringo.",150,`
 ########################################
 #..............................#.......#
 #..............................#.......#
@@ -978,54 +980,334 @@ mount(root){
 ####.............##...##################
 ####........###..##...##################
 ####^^^^^^^^^##^^##^^^##################
-########################################`]];
+########################################`,0],
+["The scullery","Crabs keep to their own patch of floor. Hop over them.",110,`
+##################################
+#................................#
+#................................#
+#................................#
+#................................#
+#................................#
+#......................###.....L.#
+#.@.....c..###...c...#####.c..####
+##################################
+##################################`,0],
+["The larder","Land on the shelf when the crab is walking away.",120,`
+###################################
+#.................................#
+#.................................#
+#.................................#
+#.................................#
+#..................c....###.....L.#
+#..........c....######......==.####
+#.@.....######.................####
+######.........................####
+######^^^^^^^^^^^^^^^^^^^^^^^^^####
+###################################`,0],
+["The bread oven","Still warm. Climb one shelf at a time.",150,`
+########################
+#......................#
+#......................#
+#......................#
+#...L..................#
+#..####................#
+#........###....c......#
+#.............#####....#
+#....................###
+#...................####
+#...........c....##....#
+#.........#####........#
+#.@...###..............#
+########################`,0],
+["The dumbwaiter","Step on the stone, then mind the crab on the way to the gate.",130,`
+####################################
+#.......................#..........#
+#.......................#..........#
+#.......................#..........#
+#.......................#..........#
+#.......................#..........#
+#.......................#........L.#
+#.......................#......#####
+#.@.....c.....P....c....G...########
+####################################
+####################################`,0],
+["The cook's table","Supper is served, and it has claws.",150,`
+##########################################
+#........................................#
+#........................................#
+#........................................#
+#........................................#
+#........................................#
+#......................................L.#
+#....................................#####
+#.@....c................c...###...########
+###########..==..==..#####################
+###########^^^^^^^^^^#####################
+##########################################`,0],
+["The first barrels","Barrels float, but not for long with a raccoon aboard.",110,`
+##################################
+#................................#
+#................................#
+#................................#
+#................................#
+#................................#
+#.@...........................L..#
+#######..oo..oo..oo..oo..#########
+#######~~~~~~~~~~~~~~~~~~#########
+##################################`,0],
+["The sunken hall","A dry island, though not an empty one.",120,`
+####################################
+#..................................#
+#..................................#
+#..................................#
+#..................................#
+#..................................#
+#...............................L..#
+#.@............c............########
+######..oo..######..oo..oo..########
+######~~~~~~######~~~~~~~~~~########
+####################################`,0],
+["The sluice gate","Stone, barrel, barrel, gate. Do not dawdle.",130,`
+######################################
+#.......................#............#
+#.......................#............#
+#.......................#............#
+#.......................#............#
+#.......................#............#
+#.......................#..........L.#
+#.@.....P...............G........#####
+##########..oo..oo..#######..oo..#####
+##########~~~~~~~~~~#######~~~~~~#####
+######################################`,0],
+["The wine cellar","Loose planks and loose barrels. A poor vintage.",140,`
+######################################
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#..................................L.#
+#..................c.............#####
+#.@.........===..#####......===..#####
+######..oo.......#####..oo.......#####
+######~~~~~~~~~~~#####~~~~~~~~~~~#####
+######################################`,0],
+["The drowned chapel","Keep moving, and the barrels will hold.",150,`
+############################################
+#..........................................#
+#..........................................#
+#..........................................#
+#..........................................#
+#........................................L.#
+#......................................#####
+#.................c.................########
+#.@............######..........===..########
+#####..oo..oo..######..oo..oo.......########
+#####~~~~~~~~~~######~~~~~~~~~~~~~~~########
+############################################`,0],
+["The parapet","The wind gusts and rests. Watch the streaks, and jump in the lull.",110,`
+####################################
+#..................................#
+#..................................#
+#..................................#
+#..................................#
+#..................................#
+#..................................#
+#.@..............####...........L..#
+########..#####..####..####..#######
+########^^#####^^####^^####^^#######
+####################################`,-24],
+["The flag stair","The wind is at your back, then in your face.",150,`
+########################
+#......................#
+#......................#
+#....................L.#
+#...................####
+#...............###....#
+#..........###.........#
+#.....###..............#
+####...................#
+######.................#
+#.......###............#
+#...........###........#
+#...............###..@.#
+########################`,26],
+["The broken wall","Loose planks and a stiff breeze. Wait, then go.",130,`
+########################################
+#......................................#
+#......................................#
+#......................................#
+#......................................#
+#......................................#
+#....................................L.#
+#.@................===..####..===..#####
+######..===..####.......####.......#####
+######^^^^^^^####^^^^^^^####^^^^^^^#####
+########################################`,-24],
+["The signal gate","The gate waits for no raccoon.",140,`
+######################################
+#........................#...........#
+#........................#...........#
+#........................#...........#
+#........................#...........#
+#........................#...........#
+#........................#........L..#
+#.@........P........c....G....########
+#############..#############..########
+#############^^#############^^########
+######################################`,26],
+["The flagstaff","A long climb along the battlements.",160,`
+######################################
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#..................................L.#
+#...............................######
+#..........................###.......#
+#.................c...###............#
+#...............####.................#
+#..........###.......................#
+#.@...###............................#
+######################################`,-24],
+["The boat landing","Barrels in a breeze.",130,`
+######################################
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#....................................#
+#..................................L.#
+#.@...............c........###..######
+######..oo..oo..#####..oo..###..######
+######~~~~~~~~~~#####~~~~~~###~~######
+######################################`,30],
+["The oil room","Stone, planks, crab, gate.",140,`
+########################################
+#...........................#..........#
+#...........................#..........#
+#...........................#..........#
+#...........................#..........#
+#...........................#..........#
+#...........................#.......L..#
+#.@.....P................c..G.....######
+##########..===..===..##########..######
+##########^^^^^^^^^^^^##########^^######
+########################################`,0],
+["The spiral stair","Round and round, and always up.",190,`
+######################
+#....................#
+#....................#
+#....................#
+#....................#
+#....................#
+#.................L..#
+#...............######
+#..........###.......#
+#.....###............#
+####.................#
+######...............#
+#.......###...c......#
+#............####....#
+#..................###
+#................#####
+#...........###......#
+#.......###..........#
+#.@.###..............#
+######################`,0],
+["The gallery rail","High, narrow and windy.",150,`
+##########################################
+#........................................#
+#........................................#
+#........................................#
+#........................................#
+#......................................L.#
+#...................................######
+#...............c.........===..###..######
+#.@..........######..===.......###..######
+######..===..######............###..######
+######^^^^^^^######^^^^^^^^^^^^###^^######
+##########################################`,-24],
+["The great lamp","One last lantern, and the whole coast will see it.",200,`
+################################################
+#....................................#.........#
+#....................................#.........#
+#....................................#.........#
+#....................................#.........#
+#....................................#.........#
+#....................................#.......L.#
+#....................................#......####
+#.................................c..G...#######
+#...............................################
+#.@.................c..P...###..################
+########..oo..oo..#######..###..################
+########~~~~~~~~~~#######~~###~~################
+################################################`,26]];
+</script>
+<script>
+// Coquina Keep: Ringo the raccoon climbs out of an old coral-stone fort while the tide comes in behind him.
+{const LV=SG.fortRooms,NL=5;
 const Z=16,parse=t=>{const r=t.trim().split('\n'),w=Math.max(...r.map(q=>q.length));return r.map(q=>q.padEnd(w,'#'))};
 // one sixtieth of a second; pure, so that a solver can walk every level
-const spawn=n=>{const m=parse(LV[n][3]);let x=0,y=0;m.forEach((r,j)=>{const i=r.indexOf('@');if(i>=0){x=i*Z+3;y=j*Z+2}});return{n,x,y,vx:0,vy:0,on:false,hang:0,f:1,gate:0,pl:{},t:0,cy:0,buf:0,ev:''}};
+const spawn=n=>{const m=parse(LV[n][3]);let x=0,y=0;m.forEach((r,j)=>{const i=r.indexOf('@');if(i>=0){x=i*Z+3;y=j*Z+2}});return{n,x,y,vx:0,vy:0,on:false,hang:0,f:1,gate:0,pl:{},t:0,cy:0,buf:0,ev:'',bs:bars[n].map(()=>0),rb:-1}};
 const maps=LV.map(l=>parse(l[3])),BW=10,BH=14;
+// barrels sit in groups; crabs walk up to three squares either way along open floor
+const bars=maps.map(m=>{const o=[];m.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]=='o'){let b=i;while(r[b+1]=='o')b++;o.push([j,i,b]);i=b}});return o});
+const crabs=maps.map(m=>{const o=[];m.forEach((r,j)=>[...r].forEach((q,i)=>{if(q!='c')return;const ok=x=>'.cP'.includes(m[j][x])&&m[j+1][x]=='#';let a=i,b=i;while(i-a<3&&ok(a-1))a--;while(b-i<3&&ok(b+1))b++;o.push([j,a,b])}));return o});
+const crabAt=([,a,b],t)=>{const L=Math.max(1,(b-a)*Z),p=(t*26+L*.5)%(2*L);return[a*Z+8+(p<L?p:2*L-p),p<L?1:-1]};
+// the wind rests for three and a half seconds, then blows for two and a half
+const gust=(n,t)=>{const w=LV[n][4],p=t%6;return!w||p<3.5?0:w*Math.min(1,(p-3.5)*4,(6-p)*4)};
 const solid=(s,i,j)=>{const q=maps[s.n][j]?.[i];return q===undefined||q=='#'||(q=='G'&&s.gate<=0)};
 const plank=(s,i,j)=>maps[s.n][j]?.[i]=='='&&!(s.pl[i+','+j]>.45);
 const flood=s=>{const h=maps[s.n].length*Z,T=LV[s.n][2];return h-Math.max(0,s.t-6)/(T-6)*(h-20)};
-const step=(o,k)=>{const s={...o,pl:{...o.pl},ev:''},d=1/60;s.t+=d;s.gate=Math.max(0,s.gate-d);s.cy-=d;s.buf=k.j&&!o.held?.16:s.buf-d;s.held=k.j;for(const q in s.pl){s.pl[q]+=d;if(s.pl[q]>2.6)delete s.pl[q]}
+const step=(o,k)=>{const s={...o,pl:{...o.pl},bs:o.bs.map((v,i)=>i==o.rb?Math.min(30,v+14/60):Math.max(0,v-.5)),ev:''},d=1/60;s.t+=d;s.gate=Math.max(0,s.gate-d);s.cy-=d;s.buf=k.j&&!o.held?.16:s.buf-d;s.held=k.j;for(const q in s.pl){s.pl[q]+=d;if(s.pl[q]>2.6)delete s.pl[q]}
   const dir=(k.r?1:0)-(k.l?1:0);
   if(s.hang){if(s.buf>0||k.u){s.hang=0;s.vy=-205;s.buf=0;s.vx=s.f*40;s.lift=.2;s.ev='jump'}else if(k.d||dir==-s.f){s.hang=0;s.cool=.25;s.vy=20}else return done(s)}
-  s.cool=(s.cool||0)-d;s.lift=(s.lift||0)-d;if(dir)s.f=dir;const goal=dir*98;s.vx+=(goal-s.vx)*Math.min(1,d*(s.on?14:7));if(s.lift>0)s.vx=s.f*45;
+  s.cool=(s.cool||0)-d;s.lift=(s.lift||0)-d;if(dir)s.f=dir;const w=gust(s.n,s.t),goal=dir*98+(s.on?dir?w*.35:0:w);s.vx+=(goal-s.vx)*Math.min(1,d*(s.on?14:7));if(s.lift>0)s.vx=s.f*45;
   if(s.on)s.cy=.14;if(s.buf>0&&s.cy>0){s.vy=-222;s.cy=0;s.buf=0;s.on=false;s.ev='jump'}if(!k.j&&s.vy<-90&&!(s.lift>0))s.vy=-90;s.vy=Math.min(300,s.vy+640*d);
   s.x+=s.vx*d;let j0=Math.floor(s.y/Z),j1=Math.floor((s.y+BH-.01)/Z),i=Math.floor((s.vx>0?s.x+BW:s.x)/Z),wall=0;for(let j=j0;j<=j1;j++)if(solid(s,i,j)){wall=s.vx>0?1:-1;s.x=wall>0?i*Z-BW-.01:(i+1)*Z+.01;s.vx=0;break}
   const y0=s.y;s.y+=s.vy*d;s.on=false;const a=Math.floor(s.x/Z),b=Math.floor((s.x+BW)/Z);if(s.vy>=0){const j=Math.floor((s.y+BH)/Z);for(let q=a;q<=b;q++){const p=plank(s,q,j)&&y0+BH<=j*Z+.5;if(solid(s,q,j)||p){s.y=j*Z-BH-.001;if(s.vy>150)s.ev=s.ev||'land';s.vy=0;s.on=true;if(p){const z=q+','+j;if(s.pl[z]==null){s.pl[z]=0;s.ev='crack'}}}}}else{const j=Math.floor(s.y/Z);for(let q=a;q<=b;q++)if(solid(s,q,j)){s.y=(j+1)*Z+.01;s.vy=0}}
+  // stand on a barrel, and sink with it
+  const rb=o.rb;s.rb=-1;if(s.vy>=0&&!s.on)bars[s.n].forEach(([j,p,q],i)=>{const yb=j*Z+s.bs[i];if(s.x+BW>p*Z+1&&s.x<(q+1)*Z-1&&(rb==i||y0+BH<=yb+.8)&&(rb==i||s.y+BH>=yb)){s.y=yb-BH;if(s.vy>150)s.ev=s.ev||'land';s.vy=0;s.on=true;s.rb=i}});
   // catch a ledge: a wall ahead with open air above its top edge
   if(!s.on&&s.vy>0&&dir&&!(s.cool>0)){const w=Math.floor((dir>0?s.x+BW+2:s.x-2)/Z),j=Math.floor((s.y+3)/Z);if(maps[s.n][j]?.[w]=='#'&&!solid(s,w,j-1)&&!solid(s,Math.floor((s.x+BW/2)/Z),j-1)&&y0<=j*Z&&s.y>j*Z-3){s.y=j*Z;s.x=dir>0?w*Z-BW-.01:(w+1)*Z+.01;s.vx=s.vy=0;s.hang=1;s.f=dir;s.ev='grab'}}
   return done(s)};
-const done=s=>{const i=Math.floor((s.x+BW/2)/Z),j=Math.floor((s.y+BH-3)/Z),q=maps[s.n][j]?.[i];if(q=='P'){if(s.gate<5.3)s.ev='gate';s.gate=5.5}if(q=='L')s.won=true;if(q=='^'&&s.y+BH>j*Z+7)s.dead='urchin';if(s.y+4>flood(s))s.dead='tide';return s};
-SG.fort={LV,spawn,step,maps,flood};
+const done=s=>{const i=Math.floor((s.x+BW/2)/Z),j=Math.floor((s.y+BH-3)/Z),q=maps[s.n][j]?.[i];if(q=='P'){if(s.gate<5.3)s.ev='gate';s.gate=5.5}if(q=='L')s.won=true;if(q=='^'&&s.y+BH>j*Z+7)s.dead='urchin';if(q=='~'&&s.y+BH>j*Z+7)s.dead='water';if(!s.ghost)for(const k of crabs[s.n])if(Math.abs(s.x+BW/2-crabAt(k,s.t)[0])<10&&s.y+BH>k[0]*Z+8.5&&s.y<k[0]*Z+Z)s.dead='crab';if(s.y+4>flood(s))s.dead='tide';return s};
+SG.fort={LV,spawn,step,maps,flood,crabs,bars,gust};
 SG.add('fort',{name:'Coquina Keep',w:640,h:640,
 icon:'<path fill="#2a3560" d="M0 0h16v16H0z"/><path fill="#d8b790" d="M0 4h3v2h2V4h3v2h2V4h3v2h3v10H0z"/><path fill="#b08e6c" d="M0 9h16v1H0zM4 6h1v3H4zM11 6h1v3h-1zM7 10h1v3H7z"/><path fill="#2c1630" d="M6 11h5v5H6z"/><path fill="#ffc857" d="M8 12h2v2H8z"/><path fill="#1f8a86" d="M0 14h6v2H0zM11 14h5v2h-5z"/>',
 mount(root){
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas'),info=el('div'),out=el('output');info.style.cssText='padding:4px 8px 0;min-height:26px';st.append(cv);root.append(tools,st,info);
   let s=spawn(0),total=0,falls=0,c,W=300,H=300,z=2,cam=[0,0],K={},acc=0,t=0,state='ready',tries=0;
-  const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b)};B('New run',()=>go());B('Retry',()=>{if(state=='run'){total+=s.t;falls++;load(s.n)}});tools.append(out);SG.scoreBtn('fort',tools,st);
-  function load(n){st.querySelector('.msg')?.remove();s=spawn(n);info.textContent=`${n+1}. ${LV[n][0]}. ${LV[n][1]}`;state='run';acc=0;K={};cam=null}
-  const go=()=>{total=0;falls=0;load(0)};
-  function tick(){s=step(s,K);const e={jump:()=>SG.beep(300,.09,'triangle',.05,200),land:()=>SG.beep(120,.04),crack:()=>SG.beep(180,.12,'sawtooth',.04,-60),grab:()=>SG.beep(240,.05),gate:()=>SG.beep(140,.35,'square',.04,80)}[s.ev];e?.();
-    if(s.dead){state='wait';total+=s.t;falls++;SG.beep(260,.4,'sine',.1,-180);SG.msg(st,s.dead=='tide'?'Washed out':'Sea urchin!',s.dead=='tide'?'The tide caught Ringo. He is a fine swimmer, but not a proud one.':'Ringo will be picking spines for a week.','Try again',()=>load(s.n))}
-    else if(s.won){state='wait';total+=s.t;SG.tune([523,659,784,1047]);if(s.n<LV.length-1)SG.msg(st,'The lantern is lit',`${LV[s.n][0]} cleared in ${s.t.toFixed(1)} seconds.`,'Climb on',()=>load(s.n+1));else{const v=Math.max(1,Math.round(total));state='over';SG.finish(st,'fort',0,v,'Out and dry',`Ringo escaped in ${v} seconds with ${falls} ${falls==1?'mishap':'mishaps'}.`,'Run it again',go)}}}
+  const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b};let sure=0;const nb=B('New run',()=>{if(s.n&&state!='over'&&!sure){sure=1;nb.textContent='Sure?';setTimeout(()=>{sure=0;nb.textContent='New run'},2500);return}go()});B('Retry',()=>{if(state=='run'){total+=s.t;falls++;load(s.n)}});tools.append(out);SG.scoreBtn('fort',tools,st);
+  const at=n=>`Level ${1+(n/NL|0)}, room ${1+n%NL}`,save=(n,x=0)=>SG.set('ftp',n==null?null:{n,total:total+x,falls});
+  function load(n){save(n);st.querySelector('.msg')?.remove();s=spawn(n);info.textContent=`${at(n)}: ${LV[n][0]}. ${LV[n][1]}`;state='run';acc=0;K={};cam=null}
+  const go=()=>{total=0;falls=0;sure=0;nb.textContent='New run';load(0)};
+  function tick(){s=step(s,K);if(++tries%120==0)save(s.n,s.t);const e={jump:()=>SG.beep(300,.09,'triangle',.05,200),land:()=>SG.beep(120,.04),crack:()=>SG.beep(180,.12,'sawtooth',.04,-60),grab:()=>SG.beep(240,.05),gate:()=>SG.beep(140,.35,'square',.04,80)}[s.ev];e?.();
+    if(s.dead){state='wait';total+=s.t;falls++;SG.beep(260,.4,'sine',.1,-180);const D={tide:['Washed out','The tide caught Ringo. He is a fine swimmer, but not a proud one.'],urchin:['Sea urchin!','Ringo will be picking spines for a week.'],crab:['Pinched!','The crab was only defending his kitchen. Ringo limps back to the door.'],water:['Splash!','The water is deep, and Ringo has just had his fur done.']}[s.dead];save(s.n);SG.msg(st,D[0],D[1],'Try again',()=>load(s.n))}
+    else if(s.won){state='wait';total+=s.t;SG.tune([523,659,784,1047]);if(s.n<LV.length-1){const e=s.n%NL==NL-1,n=s.n+1;save(n);SG.msg(st,e?`Level ${n/NL} complete`:'The lantern is lit',e?`${SG.fortLevels[n/NL-1]} are behind you.`.replace(/(gallery|wall) are/,'$1 is')+` Next: ${SG.fortLevels[n/NL].toLowerCase()}. Your place is saved.`:`${LV[s.n][0]} cleared in ${s.t.toFixed(1)} seconds.`,e?'Onward':'Climb on',()=>load(n))}else{save(null);const v=Math.max(1,Math.round(total));state='over';SG.finish(st,'fort',0,v,'Out and dry',`Ringo escaped in ${v} seconds with ${falls} ${falls==1?'mishap':'mishaps'}.`,'Run it again',go)}}}
   function ringo(){c.save();c.translate(s.x+BW/2,s.y+BH);c.scale(s.f,1);const run=s.on&&Math.abs(s.vx)>15,q=t*16,R=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
     if(s.hang){c.translate(1,0);R('#4a4658',2,-16,3,5)}const l=run?Math.sin(q)*3:0;R('#2f2b3c',-3+l,-3,2.5,3);R('#2f2b3c',1-l,-3,2.5,3);
     c.save();c.translate(-4,-6);c.rotate(-.5+Math.sin(t*5)*.15+(s.on?0:.4));for(let i=0;i<5;i++)R(i%2?'#2f2b3c':'#a7a2b8',-3-i*2,-2+i*.1,2.2,3.6-i*.25);c.restore();
     R('#8a859c',-4,-9,8,7);R('#d6d2e0',0,-8,3.5,5);R('#e8567c',-4,-9.5,8.5,1.8);R('#8a859c',-3.5,-15,8.5,6.5);R('#8a859c',-3,-17,2.4,2.4);R('#8a859c',2,-17,2.4,2.4);R('#efedf5',1.5,-11.5,4.8,2.6);R('#2f2b3c',-.5,-13.6,6,2.1);R('#fff',2.4,-13.4,1.4,1.4);R('#1a1626',5.6,-11.6,1.4,1.3);c.restore()}
   function draw(dt){t+=dt;if(state=='run'){acc+=dt;while(acc>=1/60&&state=='run'){acc-=1/60;tick()}}if(!c)return;const m=maps[s.n],mw=m[0].length*Z,mh=m.length*Z;const vw=W/z,vh=H/z,want=[mw<vw?(mw-vw)/2:Math.max(0,Math.min(mw-vw,s.x-vw*.45+s.f*20)),mh<vh?(mh-vh)/2:Math.max(0,Math.min(mh-vh,s.y-vh*.5))];cam=cam?[cam[0]+(want[0]-cam[0])*Math.min(1,dt*6),cam[1]+(want[1]-cam[1])*Math.min(1,dt*6)]:want;
     c.fillStyle='#1b2348';c.fillRect(0,0,W,H);c.save();c.scale(z,z);c.translate(-cam[0],-cam[1]);const R=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
-    R('#3a3358',0,0,mw,mh);for(let y=0;y<mh;y+=12)for(let x=(y/12%2)*14-14;x<mw;x+=28)R('#443c66',x+1,y+1,26,10);for(let x=70;x<mw-30;x+=150){R('#5b7fb8',x,34,16,24);R('#9cc4e8',x,34,16,8);R('#3a3358',x+7,34,2,24);c.fillStyle='#5b7fb8';c.beginPath();c.arc(x+8,34,8,Math.PI,0);c.fill()}
-    m.forEach((r,j)=>[...r].forEach((q,i)=>{const x=i*Z,y=j*Z;if(q=='#'){R('#c9a57c',x,y,Z+.3,Z+.3);R('#b08e6c',x,y+Z-1.5,Z,1.5);R('#b08e6c',x+((j%2)*8),y,1.3,Z);R('#e6cba6',x+(i*7+j*3)%11,y+(i*5+j*9)%11,2.4,1.7);R('#a07c5c',x+(i*3+j*7)%12,y+(i*11+j*5)%12,1.6,1.6);if(m[j-1]&&m[j-1][i]!='#')R('#f0dcbc',x,y,Z,2.4)}
+    const lv=s.n/NL|0,[bg,bk,st1,st2,st3,st4,st5]=[['#3a3358','#443c66','#c9a57c','#b08e6c','#e6cba6','#a07c5c','#f0dcbc'],['#5a3440','#683e4a','#c98a6c','#ab6f54','#e6b08e','#96583f','#f6d3b4'],['#1f4a58','#275766','#8fb0a4','#74978c','#b9d3c4','#5f8278','#d8ece0'],['','','#d8c3a0','#bda583','#efe0c0','#a8906e','#fff3d8'],['#2b2f5e','#353a70','#e3dcd6','#c4bbb8','#fffaf4','#aaa0a2','#ffffff']][lv];if(lv==3){const q=c.createLinearGradient(0,0,0,mh);q.addColorStop(0,'#f08a6a');q.addColorStop(1,'#ffe0a0');c.fillStyle=q;c.fillRect(0,0,mw,mh);c.fillStyle='#fff2c0';c.beginPath();c.arc(mw*.6,mh*.55,22,0,7);c.fill();for(let i=0;i<mw/90+2;i++){const x=(i*90+t*(8+Math.abs(gust(s.n,s.t))*.6)*Math.sign(LV[s.n][4]||1))%(mw+80);R('#fff6e0',(x+mw+80)%(mw+80)-40,24+i*37%60,34,5);R('#fff6e0',(x+mw+80)%(mw+80)-32,20+i*37%60,18,5)}R('#c96f6a',0,mh*.72,mw,mh)}else{R(bg,0,0,mw,mh);for(let y=0;y<mh;y+=12)for(let x=(y/12%2)*14-14;x<mw;x+=28)R(bk,x+1,y+1,26,10)}if(lv!=3)for(let x=70;x<mw-30;x+=150){R('#5b7fb8',x,34,16,24);R('#9cc4e8',x,34,16,8);R(bg,x+7,34,2,24);c.fillStyle='#5b7fb8';c.beginPath();c.arc(x+8,34,8,Math.PI,0);c.fill()}
+    m.forEach((r,j)=>[...r].forEach((q,i)=>{const x=i*Z,y=j*Z;if(q=='#'){R(st1,x,y,Z+.3,Z+.3);R(st2,x,y+Z-1.5,Z,1.5);R(st2,x+((j%2)*8),y,1.3,Z);R(st3,x+(i*7+j*3)%11,y+(i*5+j*9)%11,2.4,1.7);R(st4,x+(i*3+j*7)%12,y+(i*11+j*5)%12,1.6,1.6);if(m[j-1]&&m[j-1][i]!='#')R(st5,x,y,Z,2.4)}
       if(q=='='){const v=s.pl[i+','+j];if(!(v>.45)){const w=v!=null?Math.sin(t*70)*.8:0;R('#8a5a3a',x+w,y,Z,4.5);R('#b07a4e',x+w,y,Z,1.6);R('#5a3a26',x+7+w,y,1,4.5)}else if(v<1.1)R('#8a5a3a',x+2,y+(v-.45)**2*260,12,4)}
       if(q=='^'){c.fillStyle='#4a2a5e';c.beginPath();c.arc(x+8,y+13,5,0,7);c.fill();c.strokeStyle='#7d4a94';c.lineWidth=1.3;for(let a=0;a<9;a++){const n=Math.PI+a*Math.PI/8;c.beginPath();c.moveTo(x+8,y+13);c.lineTo(x+8+Math.cos(n)*8,y+13+Math.sin(n)*9);c.stroke()}}
-      if(q=='G'){const u=Math.min(1,s.gate*3)*(s.gate>.5?1:Math.max(0,(s.gate-.1)*2));for(let b=0;b<3;b++)R('#ffc857',x+2+b*5,y,2.4,Z*(1-u)+1)}if(q=='P'){R('#e8567c',x+1,y+(s.gate>5.4?14.5:12.5),14,3.5);if(s.gate>0)R('#ffc857',x+1,y+9,14*s.gate/5.5,1.6)}
-      if(q=='L'){c.fillStyle='#ffe08a44';c.beginPath();c.arc(x+8,y+7,15+Math.sin(t*4)*2,0,7);c.fill();R('#5a3a26',x+4,y+13,8,3);R('#ffc857',x+4.5,y+4,7,9);R('#fff6c8',x+6.5,y+6,3,5);R('#5a3a26',x+4,y+2,8,2)}}));ringo();
-    const f=flood(s);if(f<mh+4){c.fillStyle='#1f8aa0aa';c.beginPath();c.moveTo(0,mh+40);for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.lineTo(mw,mh+40);c.fill();c.strokeStyle='#bdeef2';c.lineWidth=1.3;c.beginPath();for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.stroke()}c.restore();out.textContent=state=='ready'?'':`${(total+(state=='run'?s.t:0)).toFixed(0)}s  tide in ${Math.max(0,LV[s.n][2]-s.t).toFixed(0)}`}
+      if(q=='~'){R('#1f7f96',x,y+(m[j-1][i]=='~'?0:4),Z+.3,Z);if(m[j-1][i]!='~')R('#8fe0e6',x,y+3.4+Math.sin(t*3+i)*.8,Z+.3,1.4)}if(q=='G'){const u=Math.min(1,s.gate*3)*(s.gate>.5?1:Math.max(0,(s.gate-.1)*2));for(let b=0;b<3;b++)R('#ffc857',x+2+b*5,y,2.4,Z*(1-u)+1)}if(q=='P'){R('#e8567c',x+1,y+(s.gate>5.4?14.5:12.5),14,3.5);if(s.gate>0)R('#ffc857',x+1,y+9,14*s.gate/5.5,1.6)}
+      if(q=='L'){c.fillStyle='#ffe08a44';c.beginPath();c.arc(x+8,y+7,15+Math.sin(t*4)*2,0,7);c.fill();R('#5a3a26',x+4,y+13,8,3);R('#ffc857',x+4.5,y+4,7,9);R('#fff6c8',x+6.5,y+6,3,5);R('#5a3a26',x+4,y+2,8,2)}}));
+    bars[s.n].forEach(([j,a,b],i)=>{const x=a*Z,y=j*Z+s.bs[i],w=(b-a+1)*Z;R('#8a5a3a',x+1,y,w-2,15);R('#b07a4e',x+1,y,w-2,4);R('#6b4028',x+1,y+10,w-2,5);R('#e0b04a',x+5,y,2.4,15);R('#e0b04a',x+w-7.4,y,2.4,15);R('#1f7f96aa',x-1,j*Z+Z+4-3,w+2,14)});
+    for(const k of crabs[s.n]){const[x,d]=crabAt(k,s.t),y=k[0]*Z+Z,l=Math.sin(t*20);c.strokeStyle='#8c2b1a';c.lineWidth=1.2;for(const e of[-1,1])for(const u of[0,2.5]){c.beginPath();c.moveTo(x+e*4,y-4);c.lineTo(x+e*(7+u*.5),y-.2-Math.abs(l*(u?1:-1)>0?1.4:0));c.stroke()}c.fillStyle='#e2492f';c.beginPath();c.ellipse(x,y-5,6,3.8,0,0,7);c.fill();for(const e of[-1,1]){c.beginPath();c.arc(x+e*7,y-8-(d==e?1:0),2.4,0,7);c.fill()}R('#fff',x-3,y-10,2,2.4);R('#fff',x+1,y-10,2,2.4);R('#1a1626',x-2.6+d*.4,y-9.6,1,1.4);R('#1a1626',x+1.4+d*.4,y-9.6,1,1.4)}ringo();
+    const gu=gust(s.n,s.t+.35);if(LV[s.n][4]){const g0=Math.abs(gu)/Math.abs(LV[s.n][4]);if(g0>.05){c.strokeStyle=`rgba(255,255,255,${.75*g0})`;c.lineWidth=1.3;for(let i=0;i<22;i++){const u=((i*61+t*260*Math.sign(gu))%(vw+60)+vw+60)%(vw+60)-30+cam[0],v=cam[1]+(i*43)%vh;c.beginPath();c.moveTo(u,v);c.lineTo(u-Math.sign(gu)*22,v+1);c.stroke()}}}
+    const f=flood(s);if(f<mh+4){c.fillStyle='#1f8aa0aa';c.beginPath();c.moveTo(0,mh+40);for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.lineTo(mw,mh+40);c.fill();c.strokeStyle='#bdeef2';c.lineWidth=1.3;c.beginPath();for(let x=0;x<=mw;x+=6)c.lineTo(x,f+Math.sin(x*.09+t*3)*1.8);c.stroke()}c.restore();out.textContent=state=='ready'?'':`${1+(s.n/NL|0)}-${1+s.n%NL}  ${(total+(state=='run'?s.t:0)).toFixed(0)}s  tide ${Math.max(0,LV[s.n][2]-s.t).toFixed(0)}`}
   SG.hold(root,{set(k,v){K[k]=v}},[['l','◀','Left'],['r','▶','Right'],['d','▼','Let go'],['j','Jump','Jump']]);
   const M={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowDown:'d',s:'d',ArrowUp:'j',w:'j',' ':'j'},kd=e=>{const q=M[e.key];if(q&&!(e.key==' '&&e.target.closest('button'))){K[q]=1;e.preventDefault()}},ku=e=>{const q=M[e.key];if(q)K[q]=0};
-  const ro=SG.fit(cv,(w,h,x)=>{W=w;H=h;c=x;z=Math.max(1.5,Math.min(w/230,h/176));cam=null}),lp=SG.loop(draw);info.textContent='Five rooms, one raccoon, one rising tide.';
-  SG.msg(st,'Coquina Keep','The old coral fort floods at high tide, and Ringo the raccoon has stayed too long. Light each lantern before the water reaches him. Jump toward a ledge to catch it, then press Jump to climb.','Wake Ringo',go);
+  const ro=SG.fit(cv,(w,h,x)=>{W=w;H=h;c=x;z=Math.max(1.5,Math.min(w/230,h/176));cam=null}),lp=SG.loop(draw);info.textContent='Five levels, five rooms in each, and one rising tide.';
+  const sv=SG.get('ftp',null);if(sv&&LV[sv.n]&&(sv.n||sv.total>5)){const m=SG.msg(st,'Welcome back',`Ringo is waiting in level ${1+(sv.n/NL|0)}, room ${1+sv.n%NL}, ${LV[sv.n][0].toLowerCase()}. The clock stands at ${Math.round(sv.total)} seconds.`,'Carry on',()=>{total=sv.total;falls=sv.falls||0;load(sv.n)}),r=el('button',{className:'b',textContent:'Start over'});r.style.marginLeft='6px';r.onclick=()=>{m.remove();go()};m.append(r);s=spawn(sv.n)}
+  else SG.msg(st,'Coquina Keep','The old coral fort floods at high tide, and Ringo the raccoon has stayed too long. Light the lantern in all 25 rooms before the water reaches him. Your place is saved as you go.','Wake Ringo',go);
   return{start(){lp.start();addEventListener('keydown',kd);addEventListener('keyup',ku)},stop(){lp.stop();K={};removeEventListener('keydown',kd);removeEventListener('keyup',ku)},end(){ro.disconnect()},dbg:{load,go,keys(k){K=k},get v(){return{s,state,total}},run(seq){for(const k of seq){K=k;for(let i=0;i<8&&state=='run';i++)tick()}}}}
 }})}
 </script>
