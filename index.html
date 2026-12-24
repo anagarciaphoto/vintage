@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261224-164742">
+<meta name="sg-build" content="20261224-165028">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -1942,7 +1942,7 @@ mount(root){
   const parade=[];let due=5;
   const AIR=['balloon','plane','blimp','parrots','flyfish','paper','balloons','squad'],SEA=['ducks','surf','turtle','crate','ring','jelly','boat','dolphins','sandal','bottles'];
   // banners for the seaplane, dealt like cards so none repeats until all have flown
-  const SIGNS=['WISH YOU WERE HERE','NICE LIGHTHOUSE','WAVE IF YOU CAN READ THIS','FRESH FISH, TURN LEFT','LOST: ONE PELICAN','THE PELICAN DID IT','YOUR AD HERE','HAVE YOU TRIED SITTING DOWN?','SEND MORE COCONUTS','MARRY ME, BRENDA','BRENDA SAID YES','SUNSET TONIGHT, FREE','PLEASE FEED THE PILOT','THIS SIGN IS TOO LO','GO FISH','REGINALD WAS HERE'],
+  const SIGNS=['WISH YOU WERE HERE','NICE LIGHTHOUSE','WAVE IF YOU CAN READ THIS','FRESH FISH, TURN LEFT','LOST: ONE PELICAN','THE PELICAN DID IT','YOUR AD HERE','HAVE YOU TRIED SITTING DOWN?','SEND MORE COCONUTS','MARRY ME, BRENDA','BRENDA SAID YES','SUNSET TONIGHT, FREE','PLEASE FEED THE PILOT','THIS SIGN IS TOO LO','GO FISH','REGINALD WAS HERE','PRINTS BY ANA GARCIA','ANAGARCIAPHOTO.COM'],
     EXTRA={winter:['STILL 80 DEGREES','SNOW? NEVER HEARD OF IT'],spring:['SPRING IS SPRUNG','BEWARE OF BUTTERFLIES'],summer:['WEAR SUNSCREEN','MIND THE TURTLES'],autumn:['LEAVES: SOLD OUT','HAPPY PUMPKIN SEASON']}[sea4];
   if(mon==11&&day>=18&&day<=26)EXTRA.push('MERRY CHRISTMAS','HAPPY HOLIDAYS','SANTA, LAND HERE');if(mon==11&&day>26||mon==0&&day<4)EXTRA.push('HAPPY NEW YEAR');if(mon==9)EXTRA.push('BOO');if(mon==1&&day>9&&day<16)EXTRA.push('BE MINE, BRENDA');if(mon==6&&day<6)EXTRA.push('HAPPY FOURTH');
   let signs=[];const sign=()=>{if(!signs.length)signs=[...SIGNS,...EXTRA,...EXTRA.slice(2)].sort(()=>Math.random()-.5);return signs.pop()};
@@ -2004,6 +2004,8 @@ mount(root){
     r(0,sea,W,H-sea,s);for(let y=0;y<H-sea;y+=3)for(let i=0;i<W/22;i++)r((i*37+y*13+Math.sin(t+y)*5+W)%W,sea+y+1,3+y/8,1,y%2?'#ffffff33':'#ffffff18');
     const X=ix,Y=sea+8;if(pr.whale!=null){const x=ix+pr.whale,y=sea+4+Math.sin(t*2)*2;for(let i=0;i<9;i++)r(x-20+i*(i<4?0:1),y-i,42-i*3,1,'#3a4f78');r(x-14,y-3,1,1,'#fff');r(x+22,y-8,3,8,'#3a4f78');r(x+20,y-11,8,3,'#3a4f78');if((t%4)<1.6)for(let i=0;i<9;i++)r(x-6+Math.sin(i*2+t*9)*(i*.5),y-11-i*2,2,2,'#d8f4ff')}
     for(const o of parade)if(!o.near&&(!o.air||o.k=='flyfish'))show(o);
+    // the wandering island keeps to the horizon, behind everything on this one
+    if(pr.twin!=null){const x=X+pr.twin,y=sea;r(x-12,y-2,24,3,'#64505f');for(let i=0;i<22;i++)r(x-2,y-3-i,5,1,(i/5|0)%2?'#1f8a86':'#fff4ea');r(x-3,y-28,7,4,'#ffe9a0');r(x-2,y-30,5,2,'#0e5a63');r(x-8,y-6,2,4,'#e8567c');r(x-8,y-8,2,2,'#c98a62');r(x-6,y-8-(fr>>2)%2*2,1,2,'#c98a62')}
     // rock, tower, hammock
     for(let i=0;i<15;i++){const w=56+i*1.5+Math.sin(i*1.9)*3;r(X-w+4,Y+i,w*2,1,i<2?'#7fa05a':i<7?'#8a7480':'#64505f')}for(let i=0;i<8;i++)r(X-46+i*13,Y+5+i%3*2,5,2,'#a8929c');for(let i=0;i<9;i++)r(X-52+i*13+Math.sin(t*1.2+i)*3,Y+15,11,1,'#ffffffaa');
     const tw=X+1;r(tw-13,Y-18,26,18,'#fff4ea');r(tw-13,Y-18,26,2,'#c23a63');for(let i=0;i<62;i++){const w=9-i*.05|0;r(tw-w,Y-19-i,w*2,1,(i/12|0)%2?'#e8567c':'#fff4ea');r(tw+w-3,Y-19-i,3,1,'#2c163033')}r(tw-3,Y-10,6,10,'#0e5a63');r(tw+1,Y-6,1,1,'#ffc857');r(tw-11,Y-12,5,5,night?'#ffd97a':'#8fc7f0');r(tw-2,Y-52,4,6,night?'#ffd97a':'#5c7ca0');
@@ -2017,7 +2019,6 @@ mount(root){
     if(mon==11)for(let i=0;i<9;i++)r(X+45+(i/9)**2*6+(i%2)*2,Y-4-i*4,2,2,['#ffc857','#5cf0dc','#ff5d5d','#7fe06a'][(i+(fr>>4))%4]);
     if(pr.nut){const n=pr.nut,fl=n.on||-4;if(n.y<fl||n.v<0){n.v+=.35;n.y+=n.v;if(n.y>=fl){n.y=fl;if(Math.abs(n.v)>1.5){n.v*=-.35;fx.bonk()}else n.v=0}}r(X+n.x-2,Y+n.y,4,4,'#6b3f2b');r(X+n.x-1,Y+n.y,1,1,'#b07a4e')}
     for(let i=0;i<=32;i++)r(X+14+i,Y-15+Math.sin(i/32*Math.PI)*(k.pose=='nap'?7:4),1,2,'#5cc4bd');{const y=Y-(pr.lift||0),b=pr.big;r(X-44,y-7,7,7,'#b5734a');r(X-41,y-(b?20:13),1,b?13:6,'#3f7d3a');r(X-(b?49:43),y-(b?20:12),b?8:2,b?8:2,'#e2492f');r(X-39,y-(b?16:10),b?6:2,b?6:2,'#e2492f')}
-    if(pr.twin!=null){const x=X+pr.twin,y=sea;r(x-12,y-2,24,3,'#64505f');for(let i=0;i<22;i++)r(x-2,y-3-i,5,1,(i/5|0)%2?'#1f8a86':'#fff4ea');r(x-3,y-28,7,4,'#ffe9a0');r(x-2,y-30,5,2,'#0e5a63');r(x-8,y-6,2,4,'#e8567c');r(x-8,y-8,2,2,'#c98a62');r(x-6,y-8-(fr>>2)%2*2,1,2,'#c98a62')}
     extras(X,Y);
     if(pr.net){r(X-17,Y-19,1,19,'#6b3f2b');for(let i=0;i<5;i++)r(X-18,Y-18+i*2,3,1,'#fff4dc')}if(pr.ball)ball(X-52,Y-3);if(pr.vb)ball(X+pr.vb.x,Y+pr.vb.y,t*6);if(pr.picnic)flotsam('hamper',X-38,Y-1);
     if(pr.man2!=null){const x=X+pr.man2,y=Y+11+Math.sin(t*2);for(let i=0;i<7;i++)r(x-15+Math.abs(i-4),y-5+i,30-Math.abs(i-4)*2,1,i<2?'#a7a3ad':'#8b8792');r(x+(k.pose=='ride'?14:-19),y-3,6,5,'#8b8792');r(x+(k.pose=='ride'?17:-17),y-2,1,1,'#112');r(x+(k.pose=='ride'?-20:15),y-1,6,3,'#76727e');r(x-16,y+2,32,1,'#ffffff88')}
