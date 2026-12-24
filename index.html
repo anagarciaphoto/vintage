@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261224-165028">
+<meta name="sg-build" content="20261224-165932">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -51,6 +51,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 #menu{position:absolute;left:3px;bottom:52px;width:min(340px,calc(100vw - 6px));max-height:calc(100% - 60px);overflow:auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:3px;z-index:9600}
 #menu[hidden]{display:none}
 #menu header{background:linear-gradient(90deg,var(--pink),#f08a5d);color:#2c1630;padding:10px 12px;font-size:22px;font-weight:600}
+#shop{display:flex;align-items:center;gap:10px;margin:4px 3px 0;padding:6px 8px;min-height:54px;background:#ffd98a;color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;line-height:1.15;border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi)}#shop svg{width:36px;height:36px;flex:none}#shop small{display:block;font-size:14px;font-weight:400}#shop:hover,#shop:active{background:#ffe6ad}#shop:focus-visible{outline:3px solid #0e5a63;outline-offset:-3px}
 #menu h3{margin:8px 10px 2px;font-size:14px;font-weight:400;color:#74384f}
 .row{display:flex}.row>button:first-child{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:5px 8px;min-height:48px;text-align:left;font-size:17px;cursor:pointer}
 .row>button:first-child:hover,.row>button:first-child:active{background:var(--bar);color:#fff}.row svg{width:34px;height:34px;flex:none}
@@ -60,7 +61,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 #saver{position:fixed;inset:0;z-index:9999;background:#000}#kctl{position:absolute;right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));display:flex}#kctl button{width:44px;height:44px;padding:8px;border:0;background:none;cursor:pointer;touch-action:manipulation}#kctl svg{display:block;width:28px;height:28px;padding:5px;background:#120c2acc;border:1px solid #ffffff66}#saver[hidden]{display:none}#saver canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
-<nav id="menu" hidden><header>Sawgrass</header><h3>Programs. The button on the right keeps one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
+<nav id="menu" hidden><header>Sawgrass</header><a id="shop" href="https://anagarciaphoto.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7a4a2a" d="M1 2h14v12H1z"/><path fill="#fffaf0" d="M2 3h12v10H2z"/><path fill="#f08a5d" d="M3 4h10v4H3z"/><path fill="#ffe08a" d="M7 6h4v2H7z"/><path fill="#0e5a63" d="M3 8h10v4H3z"/><path fill="#ffc857" d="M6 9h6v1H6zM7 11h4v1H7z"/></svg><span>Visit Ana's gallery<small>Fine art prints of South Florida</small></span></a><h3>Programs. The button on the right keeps one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
 <footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
 <div id="saver" hidden></div>
 <script>
@@ -1942,10 +1943,12 @@ mount(root){
   const parade=[];let due=5;
   const AIR=['balloon','plane','blimp','parrots','flyfish','paper','balloons','squad'],SEA=['ducks','surf','turtle','crate','ring','jelly','boat','dolphins','sandal','bottles'];
   // banners for the seaplane, dealt like cards so none repeats until all have flown
-  const SIGNS=['WISH YOU WERE HERE','NICE LIGHTHOUSE','WAVE IF YOU CAN READ THIS','FRESH FISH, TURN LEFT','LOST: ONE PELICAN','THE PELICAN DID IT','YOUR AD HERE','HAVE YOU TRIED SITTING DOWN?','SEND MORE COCONUTS','MARRY ME, BRENDA','BRENDA SAID YES','SUNSET TONIGHT, FREE','PLEASE FEED THE PILOT','THIS SIGN IS TOO LO','GO FISH','REGINALD WAS HERE','PRINTS BY ANA GARCIA','ANAGARCIAPHOTO.COM'],
+  const SIGNS=['WISH YOU WERE HERE','NICE LIGHTHOUSE','WAVE IF YOU CAN READ THIS','FRESH FISH, TURN LEFT','LOST: ONE PELICAN','THE PELICAN DID IT','YOUR AD HERE','HAVE YOU TRIED SITTING DOWN?','SEND MORE COCONUTS','MARRY ME, BRENDA','BRENDA SAID YES','SUNSET TONIGHT, FREE','PLEASE FEED THE PILOT','THIS SIGN IS TOO LO','GO FISH','REGINALD WAS HERE'],
+    // Ana's own banners fly every fifth or sixth time, turn about; the count carries over between visits
+    MINE=['PRINTS BY ANA GARCIA','ANAGARCIAPHOTO.COM'],
     EXTRA={winter:['STILL 80 DEGREES','SNOW? NEVER HEARD OF IT'],spring:['SPRING IS SPRUNG','BEWARE OF BUTTERFLIES'],summer:['WEAR SUNSCREEN','MIND THE TURTLES'],autumn:['LEAVES: SOLD OUT','HAPPY PUMPKIN SEASON']}[sea4];
   if(mon==11&&day>=18&&day<=26)EXTRA.push('MERRY CHRISTMAS','HAPPY HOLIDAYS','SANTA, LAND HERE');if(mon==11&&day>26||mon==0&&day<4)EXTRA.push('HAPPY NEW YEAR');if(mon==9)EXTRA.push('BOO');if(mon==1&&day>9&&day<16)EXTRA.push('BE MINE, BRENDA');if(mon==6&&day<6)EXTRA.push('HAPPY FOURTH');
-  let signs=[];const sign=()=>{if(!signs.length)signs=[...SIGNS,...EXTRA,...EXTRA.slice(2)].sort(()=>Math.random()-.5);return signs.pop()};
+  let signs=[];const sign=()=>{const f=SG.get('fly',{left:2,turn:0});if(--f.left<=0){SG.set('fly',{left:Math.random()<.5?5:6,turn:f.turn+1});return MINE[f.turn%2]}SG.set('fly',f);if(!signs.length)signs=[...SIGNS,...EXTRA,...EXTRA.slice(2)].sort(()=>Math.random()-.5);return signs.pop()};
   function pass(q){const d=Math.random()<.5?1:-1,air=AIR.includes(q)||q=='star'||q=='sleigh',near=!air&&q!='dolphins'&&Math.random()<.6&&H-sea>70;parade.push({k:q,d,x:d>0?-60:W+60,air,near,v:({plane:.75,parrots:.7,paper:.5,squad:.55,star:4,sleigh:.6,dolphins:.6,flyfish:1.1})[q]||R(.14,.26),y:q=='flyfish'||q=='dolphins'?sea+5:air?sea*R(.14,.5):near?R(sea+36,H-30):sea+R(3,5),s:Math.random()*6,msg:q=='plane'?sign():''});if(q=='ducks')fx.quack();if(q=='plane')snd.n(92,3,'sawtooth',.012,0,84)}
   function drift(){due-=1/30;if(due<0){due=R(7,15);const n=hr()<6||hr()>=18.5,yule=mon==11&&day>=20&&day<=26;if(parade.length<4)pass(yule&&Math.random()<.2?'sleigh':n&&Math.random()<.35?'star':Math.random()<.45?AIR[R(0,AIR.length)|0]:SEA[R(0,SEA.length)|0])}for(let i=parade.length-1;i>=0;i--){const o=parade[i];o.x+=o.v*o.d;const m=o.k=='plane'?210:90;if(o.x<-m||o.x>W+m)parade.splice(i,1)}}
   function show(o){const x=o.x,d=o.d,b=Math.sin(t*2+o.s)*1.3,y=o.y+(o.air?b*.6:b),w=(fr>>2)%2,K=o.k;
@@ -2051,7 +2054,7 @@ mount(root){
   const ui=()=>{const o=snd.on();mb.innerHTML=SG.svg('<path fill="#fff" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>'+(o?'<path fill="#ffc857" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#ff7f9c" d="M10 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));mb.setAttribute('aria-label',o?'Mute the screensaver':'Turn screensaver sound on')};
   const flip=()=>{const o=!snd.on();SG.set('ksnd',o);if(o&&!SG.sound)$('#snd').click();o?snd.open():snd.close();ui();SG.ksUi?.()};
   mb.onclick=e=>{e.stopPropagation();flip()};const key=e=>{if(e.key=='m'||e.key=='M')flip()},vis=()=>document.hidden?snd.close():snd.open();ui();
-  return{start(){lp.start();snd.open();addEventListener('keydown',key);document.addEventListener('visibilitychange',vis)},stop(){lp.stop();snd.close();removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis)},snd,dbg:{SIGNS,EXTRA,tales,odd,pr,k,parade,pass,AIR,SEA,scene,set(n){cur=(function*(){yield*(tales[n]||odd[n])();while(true)yield})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next();drift()}scene()}}}
+  return{start(){lp.start();snd.open();addEventListener('keydown',key);document.addEventListener('visibilitychange',vis)},stop(){lp.stop();snd.close();removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis)},snd,dbg:{sign,MINE,SIGNS,EXTRA,tales,odd,pr,k,parade,pass,AIR,SEA,scene,set(n){cur=(function*(){yield*(tales[n]||odd[n])();while(true)yield})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next();drift()}scene()}}}
 }});
 </script>
 
