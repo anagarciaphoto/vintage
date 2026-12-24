@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261224-170318">
+<meta name="sg-build" content="20261224-203916">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -192,7 +192,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
 SG.HELP={
 klondike:['Build all four suits from ace to king in the top right corner.',['Tap a card to send it to its best place, or drag it yourself.','In the lower piles, build downward in alternating colors.','Tap the deck for more cards. Tap the empty space to go through it again.','Only a king may start an empty pile.'],'Turn over the face-down cards early. Hint shows a move, and Undo takes one back.'],
 marsh:['Clear all the sawgrass without waking a gator.',['Tap a tile to wade in. The number tells you how many gators touch it.','Press and hold a tile to mark a gator with a buoy, or tap Wade to switch to Buoy.','Tap a number whose gators are all marked to clear the tiles around it.','Tap Creek to change the size of the field.'],'There are five sizes, from Pond to Big Cypress. The first step is always safe.'],
-ski:['Ski as far as you can before the avalanche catches you.',['Hold a finger on the snow and slide it to where you want to go.','Press Hop, at the bottom, to jump over rocks and stumps.','Pass between the flags for 50 points, and take ramps for 20.','Orange slices give 25 points and a burst of speed.'],'Trees are too tall for an ordinary hop. After 150 meters the avalanche is on its way, and every tumble brings it closer.'],
+ski:['Ski as far as you can before the avalanche catches you.',['Slide a finger anywhere on the snow, and he skis toward it. Below him is faster, and out to the side is slower.','Let go and he keeps the same direction.','Press Hop, at the bottom, to jump over rocks and stumps. You can also double-tap the snow.','Pass between the flags for 50 points, and take ramps for 20.','Orange slices give 25 points and a burst of speed.'],'Trees are too tall for an ordinary hop. After 150 meters the avalanche is on its way, and every tumble brings it closer.'],
 pinball:['Keep the ball in play and raise the moon.',['Hold the right side of the table to pull the plunger, then let go.','Tap the left or right side to work that flipper.','Hit all six side targets to raise the moon, which doubles your score for 30 seconds.','Light T, I, D and E at the top for a higher multiplier.'],'You have three balls. Nudge helps when the ball is headed somewhere regrettable.'],
 burrow:['Gather every firefly, then step into the burrow.',['Swipe or use the arrows. Nothing moves until you do.','Push coconuts into water to make stepping stones.','A shell opens one gate of the same color.','Breezes carry you along their arrows. Crabs take one step each time you do.'],'There are 20 levels, and every one you reach stays open. Wait lets a crab pass. Fewest steps wins the high score.'],
 canal:['Lead the spring past enough flower beds to make them bloom.',['Tap an empty square to lay the highlighted piece. The next few are shown beside it.','Water flows when the countdown ends. Any bed beside a filled canal blooms.','You may replace a dry piece, for a cost of 20 points.','Open the sluice hurries the water along.'],'Your place is saved after each garden. A leak ends the run, so the water must always have a next piece to run into.'],
@@ -399,17 +399,18 @@ icon:'<path fill="#dff1ff" d="M0 0h16v16H0z"/><path fill="#fff" d="M0 6h4v2h4v2h
 mount(root){
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage'}),cv=el('canvas');st.append(cv);root.append(tools,st);
   const jb=el('button',{className:'b',textContent:'Hop'}),out=el('output');const hopBar=el('div',{className:'pad'});jb.style.cssText='flex:1;max-width:none;min-height:66px;font-size:24px;background:#ffd98a';hopBar.append(jb);root.append(hopBar);tools.append(out);SG.scoreBtn('ski',tools,st);
-  let W=300,H=400,c,o,x,y,vx,vy,ang,z,vz,down,av,pts,fruit,gate,state='ready',next,tr,aim=null,keys={},best=SG.get('skb',0),t=0,inv=0,flakes=[];
+  let W=300,H=400,c,o,x,y,vx,vy,ang,z,vz,down,av,pts,fruit,gate,state='ready',next,tr,aim=null,keys={},best=SG.get('skb',0),t=0,inv=0,flakes=[],want2=0,steered=0;
   const R=(a,b)=>a+Math.random()*(b-a);
   function reset(){o=[];tr=[];x=0;y=0;vx=0;vy=60;ang=0;z=0;vz=0;down=0;av=-900;pts=0;fruit=0;inv=0;next=260;gate=0;t=0;for(let i=260;i<1200;i+=1)spawn(i)}
   function spawn(at){if(at<next)return;const d=at/10;next=at+Math.max(13,30-d*.03);const X=x+R(-W*1.1,W*1.1),q=Math.random();
     if(at>gate+520){gate=at;o.push({k:'gate',x:x+R(-W*.3,W*.3),y:at,g:74});return}
     o.push({k:q<.46?'pine':q<.6?'rock':q<.7?'stump':q<.8?'ramp':q<.9?'fruit':'drift',x:X,y:at,s:R(.85,1.25)})}
-  const hop=()=>{if(state!='run')return go();if(z<=0&&!down){vz=150;z=.1;SG.beep(360,.12,'square',.04,300)}};
-  function go(){if(state=='run')return;st.querySelector('.msg')?.remove();reset();state='run';SG.beep(600,.1)}
+  // a press made in the air or mid-tumble is remembered for a moment and used on landing
+  const hop=()=>{if(state!='run')return go();want2=down>0?down+.3:.35;leap()},leap=()=>{if(want2>0&&z<=0&&!(down>0)){want2=0;vz=150;z=.1;SG.beep(360,.12,'square',.04,300)}};
+  function go(){if(state=='run')return;st.querySelector('.msg')?.remove();reset();aim=null;ptr=null;want2=0;steered=0;state='run';SG.beep(600,.1)}
   const crash=()=>{if(inv>0)return;down=1.1;inv=2.4;vy=0;vx=0;z=0;SG.beep(180,.3,'sawtooth',.07,-120)};
-  function step(dt){t+=dt;if(state!='run')return;inv-=dt;
-    if(down>0)down-=dt;else{
+  function step(dt){t+=dt;if(state!='run')return;inv-=dt;want2-=dt;
+    if(down>0)down=Math.max(0,down-dt);else{leap();
       let want=ang;if(keys.l||keys.r)want=(keys.r?1:0)*1.15-(keys.l?1:0)*1.15;else if(aim)want=Math.max(-1.45,Math.min(1.45,Math.atan2(aim[0]-W/2,Math.max(6,aim[1]-H*.3))));else if(keys.d)want=0;
       if(z<=0)ang+=(want-ang)*Math.min(1,dt*7);const top=(210+Math.min(130,y/90))*Math.cos(ang)*(keys.d?1.15:1)*(boost>0?1.35:1);boost-=dt;
       if(z<=0){vy+=(top-vy)*Math.min(1,dt*1.8);vx+=(Math.sin(ang)*Math.max(90,vy*1.25)-vx)*Math.min(1,dt*5)}
@@ -419,12 +420,12 @@ mount(root){
     for(const a of o){const dx=a.x-x,dy=a.y-y;if(a.k=='gate'){if(!a.done&&dy<0){a.done=1;if(Math.abs(dx)<a.g/2){pts+=50;a.ok=1;SG.beep(900,.08)}else a.ok=0}continue}
       if(a.done||Math.abs(dy)>9)continue;const r={pine:13,rock:17,stump:11,ramp:22,fruit:20,drift:24}[a.k];if(Math.abs(dx)>r)continue;
       if(a.k=='fruit'){if(z<26){a.done=1;fruit++;pts+=25;boost=1.4;SG.beep(1000,.07);SG.beep(1300,.12)}}
-      else if(a.k=='ramp'){if(z<=0&&!down){a.done=1;vz=235;z=.1;pts+=20;SG.beep(300,.3,'square',.04,500)}}
+      else if(a.k=='ramp'){if(z<=0&&!(down>0)){a.done=1;vz=235;z=.1;pts+=20;SG.beep(300,.3,'square',.04,500)}}
       else if(a.k=='drift'){if(z<=0)vy*=1-dt*4}
       else if(z<(a.k=='pine'?42:15))crash()}
     const gap=y-av;if(y>1500){av+=(215+Math.min(170,y/70))*dt;if(gap>H*1.3)av=y-H*1.3;if(gap<18){state='over';const m=y/10|0,s=m+pts;if(s>best){best=s;SG.set('skb',s)}SG.beep(90,.8,'sawtooth',.09,-50);SG.finish(st,'ski',0,s,'Snowed in',`${m} m downhill, ${fruit} orange slices, score ${s}. Best ${best}. The locals say it does not snow in Miami.`,'Ski again',go)}}else av=y-H*1.3;
   }
-  let boost=0;
+  let boost=0,ptr=null;
   const pf=(f,p)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fill()};
   function bird(X,Y){const a=state=='run'?ang:Math.sin(t)*.3,tum=down>0;c.save();c.translate(X,Y);c.fillStyle='#7fa4c855';c.beginPath();c.ellipse(4,3,17,5,0,0,7);c.fill();c.translate(0,-z);if(tum){c.translate(0,-14);c.rotate(down*11)}
     c.save();c.rotate(-a);c.strokeStyle='#0e5a63';c.lineWidth=3.5;c.lineCap='round';for(const s of[-5,5]){c.beginPath();c.moveTo(s,-9);c.lineTo(s,12);c.lineTo(s*1.3,16);c.stroke()}c.restore();
@@ -449,14 +450,17 @@ mount(root){
     let dr=false;for(const a of o.sort((p,q)=>p.y-q.y)){if(!dr&&a.y>y){dr=true;if(!(inv>0&&!down&&(t*12|0)%2))bird(W/2,py)}const Y=a.y-y+py,X=a.x-x+W/2;if(Y>-20&&Y<H+80&&X>-60&&X<W+60)thing(a,X,Y)}if(!dr)bird(W/2,py);
     if(y>1500){const Y=av-y+py;if(Y>-60){c.fillStyle='#a9c9e6';c.fillRect(0,0,W,Math.max(0,Y-14));for(let i=0;i<=W/22+1;i++){for(const[f,r,d]of[['#8fb5d8',22,6],['#c9e0f3',19,-4],['#fff',14,-16]]){c.fillStyle=f;c.beginPath();c.arc(i*22+Math.sin(t*6+i)*4,Y+d+Math.sin(t*9+i*2)*6,r,0,7);c.fill()}}}else if((t*3|0)%2){c.fillStyle='#c32a4b';c.font='600 18px "Pixelify Sans",Verdana';c.textAlign='center';c.fillText('Avalanche behind you',W/2,26)}}
     c.fillStyle='#fff';for(const f of flakes){f[1]+=(40+f[2]*30)*dt-(state=='run'?vy*dt*.5:0);f[0]+=Math.sin(t+f[2])*12*dt;f[0]=(f[0]+W)%W;f[1]=(f[1]+H)%H;c.fillRect(f[0],f[1],f[2],f[2])}
+    // where to steer: a hint until the first touch, then a marker under the finger
+    if(state=='run'&&!steered&&t<9){const Y=H*.72;c.fillStyle='#0e5a63d9';c.fillRect(W/2-142,Y-31,284,62);c.fillStyle='#fff';c.textAlign='center';c.font='600 17px "Pixelify Sans",Verdana';c.fillText('Slide a finger anywhere',W/2,Y-6);c.fillText('on the snow to steer',W/2,Y+15);const q=Math.sin(t*4)*4;for(const d of[-1,1])pf('#ffc857',[[W/2+d*(131+q),Y],[W/2+d*(120+q),Y-9],[W/2+d*(120+q),Y+9]])}
+    if(state=='run'&&ptr!=null&&aim){c.strokeStyle='#0e5a6388';c.lineWidth=3;c.setLineDash([3,8]);c.beginPath();c.moveTo(W/2,py+10);c.lineTo(...aim);c.stroke();c.setLineDash([]);c.beginPath();c.arc(...aim,24,0,7);c.stroke()}
     out.textContent=state=='run'?`${y/10|0} m   ${(y/10|0)+pts} pts`:`best ${best}`}
   const ro=SG.fit(cv,(w,h,g)=>{W=w;H=h;c=g;flakes=Array.from({length:40},()=>[R(0,W),R(0,H),R(1,4)]);if(!o)reset()});
   const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  let ptr=null,tapT=0;cv.onpointerdown=e=>{if(state!='run')return;if(ptr!=null)return hop();ptr=e.pointerId;aim=pt(e);cv.setPointerCapture(ptr);const n=performance.now();if(n-tapT<260)hop();tapT=n};cv.onpointermove=e=>{if(state=='run'&&(e.pointerId==ptr||e.pointerType=='mouse'))aim=pt(e)};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId==ptr)ptr=null};
+  let tapT=0;cv.onpointerdown=e=>{if(state!='run')return;if(ptr!=null)return hop();ptr=e.pointerId;steered=1;aim=pt(e);cv.setPointerCapture(ptr);const n=performance.now();if(n-tapT<260)hop();tapT=n};cv.onpointermove=e=>{if(state=='run'&&(e.pointerId==ptr||e.pointerType=='mouse'))aim=pt(e)};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId==ptr)ptr=null};
   jb.onpointerdown=e=>{e.preventDefault();hop()};jb.onclick=e=>{if(!e.detail)hop()};
   const K={ArrowLeft:'l',ArrowRight:'r',ArrowDown:'d'},kd=e=>{if(K[e.key]){keys[K[e.key]]=1;aim=null;e.preventDefault()}if(e.key==' '||e.key=='ArrowUp'){e.preventDefault();hop()}},ku=e=>{delete keys[K[e.key]]};
-  const lp=SG.loop(draw);SG.msg(st,'Flamingo Downhill','Hold and slide a finger where you want to ski. Hop over rocks and stumps, take the ramps, thread the gates and grab orange slices for speed. Past 150 m, do not dawdle.','Start skiing',go);
-  return{start(){lp.start();addEventListener('keydown',kd);addEventListener('keyup',ku)},stop(){lp.stop();removeEventListener('keydown',kd);removeEventListener('keyup',ku);keys={}},end(){ro.disconnect()},dbg:()=>({x,y,state,z,down})}
+  const lp=SG.loop(draw);SG.msg(st,'Flamingo Downhill','Slide a finger anywhere on the snow, and he skis toward it. Hop over rocks and stumps, take the ramps, thread the gates and grab orange slices for speed. Past 150 m, do not dawdle.','Start skiing',go);
+  return{start(){lp.start();addEventListener('keydown',kd);addEventListener('keyup',ku)},stop(){lp.stop();removeEventListener('keydown',kd);removeEventListener('keyup',ku);keys={};ptr=null},end(){ro.disconnect()},dbg:Object.assign(()=>({x,y,state,z,down,ang}),{crash(){inv=0;crash()},hop,step,clear(){o=[]}})}
 }});
 </script>
 <script>
