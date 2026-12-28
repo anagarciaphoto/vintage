@@ -1,15 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
-<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261224-230711">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
+<meta name="sg-build" content="20261228-154210">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sawgrass">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#a9d8cf">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--face:#f4dcd2;--hi:#fff6f0;--lo:#a8707a;--edge:#3a1836;--ink:#2c1630;--bar:#0e5a63;--bar2:#1f8a86;--sun:#ffc857;--pink:#e8567c}
+:root{color-scheme:light;--face:#f4dcd2;--hi:#fff6f0;--lo:#a8707a;--edge:#3a1836;--ink:#2c1630;--bar:#0e5a63;--bar2:#1f8a86;--sun:#ffc857;--pink:#e8567c;--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:#a9d8cf;color:var(--ink);font:16px/1.3 "Pixelify Sans",Verdana,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column}
+body{background:#a9d8cf;color:var(--ink);font:16px/1.3 "Pixelify Sans",Verdana,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 button,select{font:inherit;color:inherit}
 .b{background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:4px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
 .b:active,.b[aria-pressed=true]{border-color:var(--edge) var(--hi) var(--hi) var(--edge);box-shadow:inset 2px 2px var(--lo);background:#fbeae3}
@@ -43,26 +50,27 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 .msg h2{margin:0 0 6px;font-size:23px;line-height:1.1}.msg p{margin:0 0 12px;font-size:16px}.msg[hidden]{display:none}
 .msg input{display:block;width:100%;height:46px;margin:0 0 12px;padding:0 10px;font:16px "Pixelify Sans",Verdana,sans-serif;text-align:center;color:var(--ink);background:#fffaf3;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge)}.msg .share{display:flex;gap:10px;align-items:center;text-align:left;font-size:15px;margin:0 0 12px;min-height:44px;cursor:pointer}.msg .share input{width:24px;height:24px;margin:0;flex:none;accent-color:#0e5a63}.tabs{display:flex;gap:4px;margin-bottom:5px}.tabs .b{flex:1}.msg .won{font-weight:600;color:#a3264c;margin-bottom:8px}
 .msg.board{top:50%;width:min(350px,96%);max-height:97%;overflow-y:auto;padding:12px;z-index:9001;touch-action:pan-y}.board p{margin:0 0 6px}.board select{width:100%;height:44px;font-size:16px;background:#fffaf3;border:2px solid var(--edge);padding:0 8px;margin-bottom:6px}.board ol{list-style:none;margin:0 0 4px;padding:0;background:#fffaf3;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);text-align:left}.board li{display:flex;gap:8px;align-items:baseline;padding:1px 10px;font-size:16px}.board li:nth-child(even){background:#fbe9e1}.board li.me{background:#ffd98a;font-weight:600}.board b{width:20px;text-align:right;color:#a3264c}.board span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board small{font-size:13px;color:#74384f;white-space:nowrap}.board i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}.board h2{font-size:21px;margin-bottom:2px}.brow{position:sticky;bottom:-12px;background:var(--face);margin:0 -4px;padding:4px 0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.brow [hidden]{display:none}
-#bar{height:52px;display:flex;gap:4px;padding:3px;background:var(--face);border-top:2px solid var(--hi);z-index:9500;position:relative}
+#bar{height:calc(52px + var(--sb));display:flex;gap:4px;padding:3px 3px calc(3px + var(--sb));background:var(--face);border-top:2px solid var(--hi);z-index:9500;position:relative}
 #start{font-weight:600;font-size:18px;padding:0 12px}#start svg{width:24px;height:24px}
 #tasks{flex:1;display:flex;gap:3px;overflow:hidden}
 #tasks .b{flex:0 1 150px;justify-content:start;padding:0 7px;min-width:36px}#tasks svg{width:22px;height:22px;flex:none}#tasks span{overflow:hidden;white-space:nowrap}
 #tray{display:flex;align-items:center;gap:2px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:0 8px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
 #snd{background:none;border:0;width:40px;height:100%;padding:8px;cursor:pointer}
-#menu{position:absolute;left:3px;bottom:52px;width:min(340px,calc(100vw - 6px));max-height:calc(100% - 60px);overflow:auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:3px;z-index:9600}
-#menu[hidden]{display:none}
+#menu{position:absolute;left:max(3px,env(safe-area-inset-left));bottom:calc(52px + var(--sb));width:min(340px,calc(100vw - 6px));max-height:calc(100% - 60px - var(--sb) - env(safe-area-inset-top,0px));overflow:auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:3px;z-index:9600}
+#menu[hidden],#phone[hidden]{display:none}
 #menu header{background:linear-gradient(90deg,var(--pink),#f08a5d);color:#2c1630;padding:10px 12px;font-size:22px;font-weight:600}
 #shop{display:flex;align-items:center;gap:10px;margin:4px 3px 0;padding:6px 8px;min-height:54px;background:#ffd98a;color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;line-height:1.15;border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi)}#shop svg{width:36px;height:36px;flex:none}#shop small{display:block;font-size:14px;font-weight:400}#shop:hover,#shop:active{background:#ffe6ad}#shop:focus-visible{outline:3px solid #0e5a63;outline-offset:-3px}
 #menu h3{margin:8px 10px 2px;font-size:14px;font-weight:400;color:#74384f}
 .row{display:flex}.row>button:first-child{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:5px 8px;min-height:48px;text-align:left;font-size:17px;cursor:pointer}
 .row>button:first-child:hover,.row>button:first-child:active{background:var(--bar);color:#fff}.row svg{width:34px;height:34px;flex:none}
+.fold{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-top:1px solid #a8707a55;padding:5px 12px 5px 8px;min-height:54px;text-align:left;font-size:18px;font-weight:600;cursor:pointer}.fold svg{width:34px;height:34px;flex:none}.fold span{flex:1}.fold small{display:block;font-size:13px;font-weight:400;color:#74384f}.fold i{font-style:normal;font-size:14px}.fold[aria-expanded=true]{background:#e9c5ba}.fold:hover{background:#ecd0c6}.kids{border-left:4px solid var(--bar);margin-left:8px;background:#fbeae3}.kids[hidden]{display:none}
 .pin{font-size:13px;width:92px;padding:2px 4px!important;margin:2px}
 .pad{display:flex;gap:5px;justify-content:center;padding:5px 0 1px}.pad .b{flex:0 1 84px;min-height:52px;font-size:20px;touch-action:none}
-#toast{position:absolute;left:8px;right:8px;bottom:60px;max-width:430px;margin:auto;z-index:9700;display:flex;gap:6px;align-items:center;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163055;padding:8px}#toast span{flex:1;padding-left:4px}
+#toast{position:absolute;left:8px;right:8px;bottom:calc(60px + var(--sb));max-width:430px;margin:auto;z-index:9700;display:flex;gap:6px;align-items:center;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163055;padding:8px}#toast span{flex:1;padding-left:4px}
 #saver{position:fixed;inset:0;z-index:9999;background:#000}#kctl{position:absolute;right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));display:flex}#kctl button{width:44px;height:44px;padding:8px;border:0;background:none;cursor:pointer;touch-action:manipulation}#kctl svg{display:block;width:28px;height:28px;padding:5px;background:#120c2acc;border:1px solid #ffffff66}#saver[hidden]{display:none}#saver canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
-<nav id="menu" hidden><header>Sawgrass</header><a id="shop" href="https://anagarciaphoto.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7a4a2a" d="M1 2h14v12H1z"/><path fill="#fffaf0" d="M2 3h12v10H2z"/><path fill="#f08a5d" d="M3 4h10v4H3z"/><path fill="#ffe08a" d="M7 6h4v2H7z"/><path fill="#0e5a63" d="M3 8h10v4H3z"/><path fill="#ffc857" d="M6 9h6v1H6zM7 11h4v1H7z"/></svg><span>Visit Ana's gallery<small>Fine art prints of Florida</small></span></a><h3>Programs. The button on the right keeps one on the desktop.</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button></div></nav>
+<nav id="menu" hidden><header>Sawgrass</header><a id="shop" href="https://anagarciaphoto.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7a4a2a" d="M1 2h14v12H1z"/><path fill="#fffaf0" d="M2 3h12v10H2z"/><path fill="#f08a5d" d="M3 4h10v4H3z"/><path fill="#ffe08a" d="M7 6h4v2H7z"/><path fill="#0e5a63" d="M3 8h10v4H3z"/><path fill="#ffc857" d="M6 9h6v1H6zM7 11h4v1H7z"/></svg><span>Visit Ana's gallery<small>Fine art prints of Florida</small></span></a><h3>Programs</h3><div id="progs"></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="fwk"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button><button class="b" id="phone" hidden>Put Sawgrass on my home screen</button></div></nav>
 <footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
 <div id="saver" hidden></div>
 <script>
@@ -113,6 +121,11 @@ SG.watch=()=>{const was=SG.get('build',null),now=SG.build();if(was!==now){SG.set
   look();setInterval(look,300000);document.addEventListener('visibilitychange',look);addEventListener('online',look)};
 // a game's opening card, or an offer to carry on from the last saved level
 SG.begin=(st,key,where,cont,go,...card)=>{const v=SG.get(key,null);if(!v)return SG.msg(st,...card,go);const m=SG.msg(st,'Welcome back',where(v),'Carry on',()=>cont(v)),b=el('button',{className:'b',textContent:'Start over'});b.style.marginLeft='6px';b.onclick=()=>{m.remove();SG.set(key,null);go()};m.append(b);return m};
+// ---- keeping Sawgrass on the home screen, and playing without a connection
+SG.phone=()=>{const b=$('#phone'),fixed=matchMedia('(display-mode:standalone)').matches||navigator.standalone;if(window.claude||location.protocol!='https:'&&location.hostname!='localhost'||!$('link[rel=manifest]'))return;
+  navigator.serviceWorker?.register('sw.js').catch(()=>{});if(fixed)return;let ask=null;b.hidden=false;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>b.hidden=true);
+  b.onclick=()=>{SG.menu(false);if(ask){ask.prompt();ask=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;$('#desk>.msg')?.remove();const m=SG.msg($('#desk'),'Keep Sawgrass handy',ios?'In Safari, tap the Share button, then choose <b>Add to Home Screen</b>.':'Open your browser\'s menu, then choose <b>Add to Home screen</b> or <b>Install app</b>.','Got it');
+    m.lastChild.before(el('p',{textContent:'It opens like any other app and plays without a connection.'+(ios?' On an iPhone or iPad, the app keeps its own saved games, so they start fresh there.':'')}))}};
 // ---- windows
 const small=()=>innerWidth<760;
 SG.focus=id=>{for(const k in SG.wins){const w=SG.wins[k],on=k==id&&!w.el.hidden;w.el.classList.toggle('act',on);if(on)w.el.style.zIndex=++SG.z;if(on!==w.run){w.run=on;on?w.app.start?.():w.app.stop?.()}}SG.tasks()};
@@ -136,12 +149,16 @@ SG.tasks=()=>{const T=$('#tasks');T.textContent='';for(const id in SG.wins){cons
   b.setAttribute('aria-pressed',w.run);b.onclick=()=>{if(w.run){w.el.hidden=true;SG.top()}else{w.el.hidden=false;SG.focus(id)}};T.append(b)}};
 // ---- Start menu and shortcuts
 SG.menu=on=>{$('#menu').hidden=!on;$('#start').setAttribute('aria-expanded',on);$('#start').setAttribute('aria-pressed',on)};
-SG.shortcuts=()=>{const pins=SG.get('pins',SG.order);$('#icons').textContent='';$('#progs').textContent='';
-  for(const id of SG.order){const a=SG.apps[id],on=pins.includes(id);
-    if(on){const b=el('button',{className:'ic'},SG.svg(a.icon)+`<span>${a.name}</span>`);b.onclick=()=>SG.open(id);$('#icons').append(b)}
-    const r=el('div',{className:'row'}),o=el('button',{},SG.svg(a.icon)+`<span>${a.name}</span>`),p=el('button',{className:'b pin',textContent:on?'On desktop':'Add shortcut'});
+// Programs are filed in folders; one opens at a time, and the menu remembers which.
+SG.groups=[['Cards and Puzzles','klondike',['klondike','marsh','tiles','canal','tide','citrus','shells']],['Arcade','pinball',['ski','pinball','snake','hull','dash','hockey']],['Adventure','fort',['burrow','fort','mail','skeeter','town']],['Accessories','easel',['easel','comic','notepad','calc','keeper']]];
+SG.shortcuts=()=>{const pins=SG.get('pins',SG.order),P=$('#progs');$('#icons').textContent='';P.textContent='';
+  for(const id of SG.order)if(pins.includes(id)){const a=SG.apps[id],b=el('button',{className:'ic'},SG.svg(a.icon)+`<span>${a.name}</span>`);b.onclick=()=>SG.open(id);$('#icons').append(b)}
+  const row=id=>{const a=SG.apps[id],on=pins.includes(id),r=el('div',{className:'row'}),o=el('button',{},SG.svg(a.icon)+`<span>${a.name}</span>`),p=el('button',{className:'b pin',textContent:on?'On desktop':'Add shortcut'});
     p.setAttribute('aria-pressed',on);p.setAttribute('aria-label',(on?'Remove desktop shortcut: ':'Add desktop shortcut: ')+a.name);o.onclick=()=>SG.open(id);
-    p.onclick=()=>{SG.set('pins',on?pins.filter(x=>x!=id):[...pins,id]);SG.shortcuts();SG.beep(on?300:600,.06)};r.append(o,p);$('#progs').append(r)}};
+    p.onclick=()=>{SG.set('pins',on?pins.filter(x=>x!=id):[...pins,id]);SG.shortcuts();SG.beep(on?300:600,.06)};r.append(o,p);return r};
+  const filed=SG.groups.flatMap(q=>q[2]),open=SG.get('folder',-1);for(const id of SG.order)if(!filed.includes(id))P.append(row(id));
+  SG.groups.forEach(([name,ic,ids],i)=>{const on=open==i,h=el('button',{className:'fold'},SG.svg(SG.apps[ic].icon)+`<span>${name}<small>${ids.length} programs</small></span><i aria-hidden="true">${on?'▼':'▶'}</i>`),d=el('div',{className:'kids',id:'fold'+i,hidden:!on});h.setAttribute('aria-expanded',on);h.setAttribute('aria-controls','fold'+i);
+    h.onclick=()=>{SG.set('folder',on?-1:i);SG.beep(on?300:480,.04);SG.shortcuts();const n=P.querySelectorAll('.fold')[i];n.focus({preventScroll:true});if(!on)n.scrollIntoView({block:'start'})};if(on)for(const id of ids)d.append(row(id));P.append(h,d)})};
 // ---- screensaver host
 let idleAt=Date.now(),saver=null;
 SG.save=id=>{if(saver)return;const h=$('#saver');h.hidden=false;for(const k in SG.wins)if(SG.wins[k].run){SG.wins[k].run=false;SG.wins[k].app.stop?.()}
@@ -182,6 +199,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   const idl=()=>$('#idle').textContent='Auto screensaver: '+(SG.get('idle',true)?'on':'off');idl();$('#idle').onclick=()=>{SG.set('idle',!SG.get('idle',true));idl()};
   const SE=['by calendar','winter','spring','summer','autumn'],ses=()=>$('#season').textContent='Island season: '+SE[SG.get('season',0)];ses();$('#season').onclick=()=>{SG.set('season',(SG.get('season',0)+1)%5);ses()};
   SG.ksUi=()=>$('#isnd').textContent='Island sound: '+(SG.get('ksnd',true)?'on':'off');SG.ksUi();$('#isnd').onclick=()=>{SG.set('ksnd',!SG.get('ksnd',true));SG.ksUi()};
+  const fw=()=>$('#fwk').textContent='Fireworks: '+(SG.get('fwk',false)?'every night':'holidays');fw();$('#fwk').onclick=()=>{SG.set('fwk',!SG.get('fwk',false));fw()};SG.phone();
   $('#rewall').onclick=()=>{if(SG.get('wall',null))SG.set('wall',null);else SG.set('wallno',(SG.get('wallno',0)+1)%SG.walls.length);SG.wall()};
   const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.values(SG.wins).some(w=>w.run)&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
@@ -191,6 +209,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
 <script>
 // How to play: one page per program, opened from the Help button in its title bar.
 SG.HELP={
+daily:['Solve the same two puzzles as everyone else today.',['New puzzles arrive each midnight.','Every Klondike deal can be won, and every Gator Flats board can be solved without guessing.','The clock starts at your first move. Starting again gives you the same puzzle, and the time you have used still counts.','You can leave and carry on later the same day.','Each puzzle has its own score board for the day.'],'Solve at least one each day to keep your row of suns going.'],
 klondike:['Build all four suits from ace to king in the top right corner.',['Tap a card to send it to its best place, or drag it yourself.','In the lower piles, build downward in alternating colors.','Tap the deck for more cards. Tap the empty space to go through it again.','Only a king may start an empty pile.'],'Turn over the face-down cards early. Hint shows a move, and Undo takes one back.'],
 marsh:['Clear all the sawgrass without waking a gator.',['Tap a tile to wade in. The number tells you how many gators touch it.','Press and hold a tile to mark a gator with a buoy, or tap Wade to switch to Buoy.','Tap a number whose gators are all marked to clear the tiles around it.','Tap Creek to change the size of the field.'],'There are five sizes, from Pond to Big Cypress. The first step is always safe.'],
 ski:['Ski as far as you can before the avalanche catches you.',['Slide a finger anywhere on the snow, and he skis toward it. Below him is faster, and out to the side is slower.','Let go and he keeps the same direction.','Press Hop, at the bottom, to jump over rocks and stumps. You can also double-tap the snow.','Pass between the flags for 50 points, and take ramps for 20.','Orange slices give 25 points and a burst of speed.'],'Trees are too tall for an ordinary hop. After 150 meters the avalanche is on its way, and every tumble brings it closer.'],
@@ -223,18 +242,19 @@ const DEF={klondike:{b:['Draw 1','Draw 3'],low:1,f:time,by:'Fastest time'},marsh
   tiles:{b:['Sandbar','Atoll','Twin keys','Starfish','Lighthouse','Three docks'],low:1,f:time,by:'Fastest time'},burrow:{b:Array.from({length:20},(_,i)=>'Level '+(i+1)),low:1,f:v=>v+' steps',by:'Fewest steps'},
   ski:{b:['All runs'],f:pts,by:'Highest score'},pinball:{b:['All games'],f:pts,by:'Highest score'},canal:{b:['All games'],f:pts,by:'Highest score'},snake:{b:['All games'],f:pts,by:'Highest score'},
   tide:{b:['All games'],f:pts,by:'Highest score'},citrus:{b:['All games'],f:pts,by:'Highest score'},town:{b:['All games'],f:v=>v+' people',by:'Most residents after 120 days'},mail:{b:['All games'],f:pts,by:'Highest score'},skeeter:{b:['All games'],f:pts,by:'Highest score'},hull:{b:['All games'],f:pts,by:'Highest score'},shells:{b:['All games'],f:pts,by:'Highest score'},dash:{b:['All games'],f:pts,by:'Highest score'},hockey:{b:['All games'],f:pts,by:'Highest score'},
+  dayk:{name:'Daily Klondike',win:'daily',b:['Today','Yesterday'],key:b=>SG.daily.today()-b,low:1,f:time,by:'Fastest solve of the day'},daym:{name:'Daily Gator Flats',win:'daily',b:['Today','Yesterday'],key:b=>SG.daily.today()-b,low:1,f:time,by:'Fastest crossing of the day'},
   fort:{v:1,b:['All 25 rooms'],low:1,f:time,by:'Fastest escape'}};
-const all=()=>SG.get('hs',{}),key0=(id,b)=>b+(DEF[id].v||0),list=(id,b)=>all()[id]?.[key0(id,b)]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
+const all=()=>SG.get('hs',{}),key0=(id,b)=>DEF[id].key?DEF[id].key(b):b+(DEF[id].v||0),list=(id,b)=>all()[id]?.[key0(id,b)]||[],day=d=>d?new Date(d).toLocaleDateString([],{month:'short',day:'numeric'}):'';
 // bests saved before the boards existed keep their place
 if(!SG.get('hs',null)){const H={},put=(id,b,k)=>{const v=SG.get(k,null);if(v)(H[id]=H[id]||{})[b]=[{n:'Earlier best',v,d:0}]};
   put('klondike',SG.get('kl3',false)?1:0,'klb');[0,1,2].forEach(i=>put('marsh',i,'gfb'+i));DEF.tiles.b.forEach((n,i)=>put('tiles',i,'tpb'+n));put('ski',0,'skb');put('pinball',0,'pbb');put('canal',0,'bcb');put('snake',0,'inb');SG.set('hs',H)}
 SG.scores={DEF,list,key0,
   rank(id,b,v){if(!(v>0))return 0;const r=list(id,b).filter(e=>DEF[id].low?e.v<=v:e.v>=v).length+1;return r<=10?r:0},
-  add(id,b,v,n){const r=this.rank(id,b,v);if(!r)return 0;const H=all(),L=[...list(id,b)];L.splice(r-1,0,{n,v,d:Date.now()});(H[id]=H[id]||{})[key0(id,b)]=L.slice(0,10);SG.set('hs',H);return r},
+  add(id,b,v,n){const r=this.rank(id,b,v);if(!r)return 0;const H=all(),L=[...list(id,b)];L.splice(r-1,0,{n,v,d:Date.now()});(H[id]=H[id]||{})[key0(id,b)]=L.slice(0,10);if(DEF[id].key)for(const k in H[id])if(k<SG.daily.today()-8)delete H[id][k];SG.set('hs',H);return r},
   clear(id,b){const H=all();if(H[id])delete H[id][key0(id,b)];SG.set('hs',H)}};
 // show a board over a game; done runs when it is closed
 SG.board=(st,id,b=0,mark=0,btn='Close',done,key='',note='')=>{let pub=SG.world.on&&!note&&SG.get('hsw',true),turn=0;st.querySelector('.board')?.remove();const D=DEF[id],m=el('div',{className:'msg board'}),head=el('h2',{textContent:'High scores'}),sub=el('p'),tb=el('ol'),row=el('div',{className:'brow'});
-  m.setAttribute('role','dialog');m.setAttribute('aria-label',SG.apps[id].name+' high scores');m.append(head,sub);const tabs=[];if(SG.world.on){const r=el('div',{className:'tabs'});for(const[t,p]of[['Everyone',true],['This device',false]]){const q=el('button',{className:'b',textContent:t});q.onclick=()=>{pub=p;note='';SG.set('hsw',p);draw()};tabs.push([q,p]);r.append(q)}m.append(r)}
+  m.setAttribute('role','dialog');m.setAttribute('aria-label',(DEF[id].name||SG.apps[id].name)+' high scores');m.append(head,sub);const tabs=[];if(SG.world.on){const r=el('div',{className:'tabs'});for(const[t,p]of[['Everyone',true],['This device',false]]){const q=el('button',{className:'b',textContent:t});q.onclick=()=>{pub=p;note='';SG.set('hsw',p);draw()};tabs.push([q,p]);r.append(q)}m.append(r)}
   if(D.b.length>1){const s=el('select',{id:'hsb'+id});s.setAttribute('aria-label','Which board');D.b.forEach((n,i)=>s.append(el('option',{value:i,textContent:n})));s.value=b;s.onchange=()=>{b=+s.value;mark=0;key='';note='';draw()};m.append(s)}
   const ok=el('button',{className:'b',textContent:btn}),cl=el('button',{className:'b',textContent:'Clear board'});let sure=0;ok.onclick=()=>{m.remove();done?.()};
   cl.onclick=()=>{if(!sure){sure=1;cl.textContent='Clear it for good?';return}SG.scores.clear(id,b);mark=0;draw()};
@@ -243,35 +263,82 @@ SG.board=(st,id,b=0,mark=0,btn='Close',done,key='',note='')=>{let pub=SG.world.o
     cl.hidden=true;fill([],false);sub.textContent='Fetching the board...';try{const L=await SG.world.list(id,b);if(at!=turn)return;fill(L,false);sub.textContent=L.length?D.by:'No one is here yet. Be the first!'}catch{if(at==turn)sub.textContent='The public board cannot be reached just now.'}};
   draw();row.append(cl,ok);m.append(tb,row);st.append(m);return m};
 // the end of a game: take a name if the result earned a place, otherwise offer the board
-SG.finish=(st,id,b,v,title,text,btn,fn)=>{const r=SG.scores.rank(id,b,v);if(!r){const m=SG.msg(st,title,text,btn,fn),s=el('button',{className:'b',textContent:'High scores'});s.style.marginLeft='6px';s.onclick=()=>SG.board(st,id,b);m.append(s);return m}
+SG.finish=(st,id,b,v,title,text,btn,fn)=>{const K=SG.scores.key0(id,b),r=SG.scores.rank(id,b,v);if(!r){const m=SG.msg(st,title,text,btn,fn),s=el('button',{className:'b',textContent:'High scores'});s.style.marginLeft='6px';s.onclick=()=>SG.board(st,id,b);m.append(s);return m}
   const go=()=>{const n=inp.value.trim().slice(0,14)||'Anonymous';SG.set('who',n);const at=SG.scores.add(id,b,v,n);SG.beep(880,.1);if(!SG.world.on||!share?.checked){if(share)SG.set('hspost',false);return SG.board(st,id,b,at,btn,fn,'',share?'Saved on this device':'')}SG.set('hspost',true);
-    const w=SG.msg(st,'One moment','Taking your score to the public board.',btn,fn);SG.world.post(id,b,v,n).then(k=>{if(!w.isConnected)return;w.remove();if(k)SG.set('hsw',true);SG.board(st,id,b,at,btn,fn,k,k?'':'Saved here. The public top ten is higher still.')},x=>{const later=!x.status||x.status>=500||x.status==429;if(later)SG.world.hold([id,b,v,n]);if(!w.isConnected)return;w.remove();SG.board(st,id,b,at,btn,fn,'',later?'Saved here. It will be sent when the board can be reached.':'Saved here. The public board did not accept it.')})},m=SG.msg(st,title,text,'Save my score',go);
+    const w=SG.msg(st,'One moment','Taking your score to the public board.',btn,fn);SG.world.post(id,b,v,n,K).then(k=>{if(!w.isConnected)return;w.remove();if(k)SG.set('hsw',true);SG.board(st,id,b,at,btn,fn,k,k?'':'Saved here. The public top ten is higher still.')},x=>{const later=!x.status||x.status>=500||x.status==429;if(later)SG.world.hold([id,b,v,n,K]);if(!w.isConnected)return;w.remove();SG.board(st,id,b,at,btn,fn,'',later?'Saved here. It will be sent when the board can be reached.':'Saved here. The public board did not accept it.')})},m=SG.msg(st,title,text,'Save my score',go);
   const inp=el('input',{id:'hsname'+id,maxLength:14,value:SG.get('who',''),placeholder:'Your name',autocomplete:'off'}),p=el('p',{className:'won',textContent:r==1?'A new first place!':`Number ${r} on the high score board`});inp.setAttribute('aria-label','Your name for the high score board');
   for(const k of['keydown','keyup'])inp.addEventListener(k,e=>{e.stopPropagation();if(k=='keydown'&&e.key=='Enter'){m.remove();go()}});
   let share=null;if(SG.world.on){const l=el('label',{className:'share'});share=el('input',{type:'checkbox',id:'hspost'+id,checked:SG.get('hspost',true)});l.append(share,el('span',{textContent:'Post to the public board. Anyone can see it, so a nickname is wise.'}));m.insertBefore(l,m.lastChild)}
   const skip=el('button',{className:'b',textContent:'Skip'});skip.style.marginLeft='6px';skip.onclick=()=>{m.remove();fn?.()};const before=share?share.parentNode:m.lastChild;m.insertBefore(p,before);m.insertBefore(inp,before);m.append(skip);return m};
 // the toolbar button; the game holds still while its board is open
-SG.scoreBtn=(id,tools,st,which=()=>0)=>{const b=el('button',{className:'b',textContent:'Scores'});b.setAttribute('aria-label','High scores');b.onclick=()=>{if(st.querySelector('.board'))return;const w=SG.wins[id];w?.app.stop?.();SG.board(st,id,which(),0,'Close',()=>{if(SG.wins[id]?.run)SG.wins[id].app.start?.()})};tools.insertBefore(b,tools.querySelector('output'))}}
+SG.scoreBtn=(id,tools,st,which=()=>0)=>{const b=el('button',{className:'b',textContent:'Scores'});b.setAttribute('aria-label','High scores');b.onclick=()=>{if(st.querySelector('.board'))return;const q=DEF[id].win||id,w=SG.wins[q];w?.app.stop?.();SG.board(st,id,which(),0,'Close',()=>{if(SG.wins[q]?.run)SG.wins[q].app.start?.()})};tools.insertBefore(b,tools.querySelector('output'))}}
 </script>
 <script>
 // The public score boards, kept in a Firestore database. Off until SG_BOARD_PROJECT is filled in near the top of index.html.
 {const PID=(window.SG_BOARD_PROJECT||'').trim(),URL0=`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(PID)}/databases/(default)/documents/boards/`;
 const call=async(path,body)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(URL0+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Object.assign(new Error('board '+r.status),{status:r.status});return await r.json()}finally{clearTimeout(t)}};
 SG.world={on:!!PID&&!window.claude, // claude.ai does not let a page call other sites
-  async list(id,b){const low=SG.scores.DEF[id].low,r=await call(`${id}_${SG.scores.key0(id,b)}:runQuery`,{structuredQuery:{from:[{collectionId:'entries'}],orderBy:[{field:{fieldPath:'v'},direction:low?'ASCENDING':'DESCENDING'}],limit:10}});
+  async list(id,b,k=SG.scores.key0(id,b)){const low=SG.scores.DEF[id].low,r=await call(`${id}_${k}:runQuery`,{structuredQuery:{from:[{collectionId:'entries'}],orderBy:[{field:{fieldPath:'v'},direction:low?'ASCENDING':'DESCENDING'}],limit:10}});
     return r.filter(x=>x.document).map(({document:d})=>({n:String(d.fields?.n?.stringValue||'?').slice(0,14),v:Number(d.fields?.v?.integerValue)||0,d:Date.parse(d.createTime)||0,key:d.name}))},
   // sends a score only when it would reach the public top ten; gives back the new entry's key, or '' when it falls short
-  async post(id,b,v,n){const L=await this.list(id,b),low=SG.scores.DEF[id].low;if(L.length>=10&&(low?v>=L[9].v:v<=L[9].v))return'';return(await call(`${id}_${SG.scores.key0(id,b)}/entries`,{fields:{n:{stringValue:n},v:{integerValue:String(v)}}})).name},
+  async post(id,b,v,n,k=SG.scores.key0(id,b)){const L=await this.list(id,b,k),low=SG.scores.DEF[id].low;if(L.length>=10&&(low?v>=L[9].v:v<=L[9].v))return'';return(await call(`${id}_${k}/entries`,{fields:{n:{stringValue:n},v:{integerValue:String(v)}}})).name},
   // scores made while offline wait here for the next visit
   hold(e){SG.set('hsq',[...SG.get('hsq',[]),e].slice(-12))},
-  async flush(){if(!this.on)return;const Q=SG.get('hsq',[]);if(!Q.length)return;SG.set('hsq',[]);for(const e of Q)try{await this.post(...e)}catch(x){if(!x.status||x.status>=500||x.status==429)this.hold(e)}}};
-setTimeout(()=>SG.world.flush(),4000);addEventListener('online',()=>SG.world.flush())}
+  // one at a time, and each leaves the queue only once the board has answered
+  async flush(){if(!this.on||this.busy||navigator.onLine===false)return;this.busy=true;try{for(let n=SG.get('hsq',[]).length;n>0;n--){const e=SG.get('hsq',[])[0];if(!e)break;try{await this.post(...e)}catch(x){if(!x.status||x.status>=500||x.status==429)break}SG.set('hsq',SG.get('hsq',[]).slice(1))}}finally{this.busy=false}}};
+// try soon after opening, on reconnecting, on coming back to the page, and every minute while something waits
+const go=()=>SG.world.flush();setTimeout(go,4000);addEventListener('online',()=>{go();setTimeout(go,6000)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});setInterval(()=>{if(!document.hidden&&SG.get('hsq',[]).length)go()},60000)}
+</script>
+<script>
+// Daily Challenge: one Klondike deal and one Gator Flats board, the same for everyone, new each midnight.
+SG.daily={
+  // the calendar day where the player is, counted in days so that it can name a score board
+  today(){const d=new Date;return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)},
+  rnd(s){s=s*7919+17;const f=()=>(s=s*16807%2147483647)/2147483647;f();f();return f},
+  deck(seed){const R=this.rnd(seed),d=[...Array(52).keys()];for(let i=51;i;i--){const j=R()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d},
+  flats(seed,w,h,n){const R=this.rnd(seed+50000),x=1+(R()*(w-2)|0),y=2+(R()*(h-4)|0),m=new Set;while(m.size<n){const j=R()*w*h|0;if(Math.abs(j%w-x)>1||Math.abs((j/w|0)-y)>1)m.add(j)}return{m,start:x+y*w}},
+  // deals proved winnable, and boards proved solvable without a guess
+  K:[1,3,5,6,7,8,9,14,16,23,28,29,30,31,32,33,37,39,40,41,42,43,47,51,52,53,54,57,59,61,62,63,64,66,67,68,69,70,72,73,76,79,81,83,86,88,89,92,95,96,97,98,100,102,103,106,108,109,112,117,119,120,124,125,126,127,131,133,134,140,142,145,151,152,153,154,156,157,158,159,160,161,163,164,165,169,170,172,173,174,176,178,181,183,186,188,193,194,195,198,200,202,209,210,212,213,214,215,217,218,220,221,224,227,231,232,234,235,239,240,243,245,247,252,253,258,259,261,265,267,271,274,276,278,281,283,289,290,294,295,298,300,303,307,310,312,315,316,317,319,321,323,324,325,326,327,330,332,333,338,339,341,342,343,345,346,348,349,350,351,353,354,355,357,358,359,360,364,365,366,367,368,369,370,371,375,376,377,378,381,385,386,387,390,394,397,398,399,401,404,405,408,409,412,415,416,418,420,422,424,429,430,432,435,437,438,439,440,441,445,446,447,449,455,456,457,458,459,460,463,469,472,473,474,480,482,483,485,487,489,491,497,500,501,502,503,505,506,509,511,512,514,515,516,519,521,522,528,530,531,532,533,535,536,537,538,540,541,544,549,551,557,561,562,563,565,567,569,571,572,573,582,585,587,588,591,593,594,596,597,599,601,602,603,606,607,610,611,612,615,616,620,621,622,623,627,628,630,635,636,639,640,642,645,646,647,648,649,651,653,654,655,656,657,658,659,661,662,663,664,665,666,667,669,670,672,674,675,676,679,682,683,684,687,688,692,693,694,697,698,699,701,702,704,706,709,711,712,714,715,716,719,720,722,726,727,731,734,735,736,737,741,743,744,745,746,748,749,754,755,756,757,759,760,762,764,766,768,774,775,776,777,781,782,783,785,786,787,788,791],
+  M:[1,2,6,10,12,14,15,17,18,19,21,23,25,27,31,32,33,35,36,39,40,45,47,56,57,58,60,64,66,67,71,72,79,80,87,88,90,91,98,106,108,109,112,115,116,117,126,128,129,132,134,137,138,140,143,147,148,150,151,153,156,157,160,161,168,169,170,171,174,181,185,188,192,196,197,198,199,202,203,206,207,208,209,210,213,214,217,218,226,230,233,234,235,236,238,239,243,244,252,253,256,257,258,260,261,272,273,274,275,280,283,285,286,287,288,300,301,302,303,304,305,308,310,311,312,315,316,320,321,329,338,339,343,349,354,359,362,363,364,371,372,373,374,375,377,378,379,382,384,386,387,388,398,399,400,404,407,409,410,413,417,419,421,422,432,435,436,437,439,440,444,445,446,451,453,455,456,458,461,463,465,469,471,472,474,476,477,481,484,485,492,494,495,497,498,500,505,506,511,512,514,518,523,524,525,527,530,532,535,536,541,542,543,544,545,546,547,549,554,555,560,561,564,570,571,575,577,579,580,583,586,587,590,591,595,597,598,599,603,606,608,609,610,614,616,618,619,620,621,624,625,626,631,634,637,639,641,643,647,650,652,653,654,656,661,666,667,668,671,672,678,680,684,685,686,687,691,692,694,695,700,701,704,708,709,710,711,717,718,719,720,732,733,738,741,742,743,746,748,749,755,756,758,760,761,762,763,766,769,772,774,775,780,781,785,786,790,797,799,800,801,814,816,817,818,819,820,821,822,824,825,826,827,829,830,832,833,836,837,846,847,848,849,850,857,860,861,864,865,868,870,871,872,874,877,878,879,880,882,883,884,885,886,888,891,892,894,895,899,902,905,906,908,910,911,916,917,918,919,922,926,927,928,930,934,936,937,938,939,941,942,946,955,957,959,961,964,965,967,974],
+  seed(q,day){const L=this[q];return L[day%L.length]},
+};
+Object.assign(SG.daily,{
+  log:()=>SG.get('dly',{k:{},m:{}}),
+  done(q,day,t){const L=this.log();if(L[q][day])return;L[q][day]=t;for(const a of['k','m'])for(const d in L[a])if(d<day-60)delete L[a][d];SG.set('dly',L)},
+  // days in a row with at least one of the two solved; today still counts as open until midnight
+  streak(){const L=this.log(),on=d=>L.k[d]||L.m[d];let d=this.today(),n=0;if(!on(d))d--;while(on(d)){n++;d--}return n},
+});
+SG.add('daily',{name:'Daily Challenge',w:520,h:680,
+icon:'<path fill="#2c1630" d="M1 2h14v13H1z"/><path fill="#fffaf0" d="M2 6h12v8H2z"/><path fill="#e8567c" d="M2 3h12v3H2z"/><path fill="#fff" d="M4 1h2v3H4zM10 1h2v3h-2z"/><path fill="#ffc857" d="M6 7h4v1h1v3h-1v1H6v-1H5V8h1z"/><path fill="#1f8a86" d="M3 12h10v1H3z"/>',
+mount(root){
+  const G={k:{app:'klondike',board:'dayk',name:'Heron Klondike',about:'One card at a time. This deal can be won.',key:'dlk'},m:{app:'marsh',board:'daym',name:'Gator Flats',about:'Two dozen gators. No guessing needed.',key:'dlm'}},fmt=t=>(t/60|0)+':'+String(t%60).padStart(2,'0');
+  root.append(el('style',{},`.dc{background:#a9d8cf;overflow-y:auto!important;touch-action:pan-y!important;padding:10px}.dc h2{margin:2px 0 0;font-size:24px;line-height:1.1}.dc>p{margin:2px 0 8px}
+.dcard{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:center;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:10px 12px;margin-bottom:8px}.dcard svg{width:48px;height:48px}.dcard b{display:block;font-size:19px;font-weight:600}.dcard span{display:block;font-size:15px;line-height:1.25}.dcard div:last-child{grid-column:1/3;display:flex;gap:6px;margin-top:4px}.dcard .go{flex:1;background:#ffd98a}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}.week i{display:block;font-style:normal;height:30px;line-height:28px;background:#fffaf3;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);font-size:17px}.week .one{background:#ffe6ad}.week .two{background:#ffc857}.week .now{outline:2px solid #0e5a63}.dc small{display:block;font-size:14px;margin-top:8px}`));
+  const box=el('div');box.style.cssText='flex:1;min-height:0;display:flex;flex-direction:column';root.append(box);let kid=null,run=false,left=null,shown=0,tm=0;
+  const swap=()=>{kid?.stop?.();kid?.end?.();kid=null;box.textContent=''};
+  const until=()=>{const n=new Date,m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.ceil((m-n)/6e4));return s>=60?`${s/60|0} hr ${s%60} min`:`${s} min`};
+  function home(){swap();const day=shown=SG.daily.today(),L=SG.daily.log(),st=el('div',{className:'stage dc'}),n=SG.daily.streak(),both=L.k[day]&&L.m[day];box.append(st);
+    st.append(el('h2',{textContent:new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}),el('p',{textContent:both?'Both solved. A fine day\'s work.':'The same two puzzles for everyone today.'}));
+    for(const q in G){const g=G[q],t=L[q][day],sv=SG.get(g.key,null),mid=sv&&sv.day==day&&sv.t>0,c=el('div',{className:'dcard'},SG.svg(SG.apps[g.app].icon)),d=el('div'),row=el('div');
+      d.append(el('b',{textContent:g.name}),el('span',{textContent:t?`Solved in ${fmt(t)}`:mid?`Under way, ${fmt(sv.t)} on the clock`:g.about}));
+      if(!t){const b=el('button',{className:'b go',textContent:mid?'Carry on':'Play'});b.setAttribute('aria-label',b.textContent+': '+g.name);b.onclick=()=>play(q);row.append(b)}
+      const s=el('button',{className:'b',textContent:'Scores'});if(t)s.style.flex=1;s.setAttribute('aria-label','Scores: '+g.name);s.onclick=()=>SG.board(box,g.board);row.append(s);c.append(d,row);st.append(c)}
+    const w=el('div',{className:'week'});for(let i=6;i>=0;i--){const d=day-i,k=(L.k[d]?1:0)+(L.m[d]?1:0),x=el('div',{textContent:new Date(d*864e5).toLocaleDateString([],{weekday:'short',timeZone:'UTC'})}),e=el('i',{className:['','one','two'][k]+(i?'':' now'),textContent:['','☀','☀☀'][k]});e.style.letterSpacing=k>1?'-3px':'';x.prepend(e);x.setAttribute('aria-label',`${x.textContent}: ${k} solved`);w.append(x)}st.append(w);
+    left=el('small');st.append(left);const say=()=>{if(SG.daily.today()!=shown&&!kid)return home();if(left?.isConnected)left.textContent=(n>1?`${n} days in a row. `:n?'One day down. ':'')+`New puzzles in ${until()}.`};say.n=n;tick=say;say()}
+  let tick=()=>{};
+  function play(q){const g=G[q],day=SG.daily.today();swap();kid=SG.apps[g.app].mount(box,{day,seed:SG.daily.seed(q=='k'?'K':'M',day),key:g.key,board:g.board,b:()=>SG.daily.today()-day,done:t=>SG.daily.done(q,day,t),back:home});
+    const b=el('button',{className:'b',textContent:'◀'});b.setAttribute('aria-label','Back to today\'s challenges');b.onclick=home;box.querySelector('.tools').prepend(b);if(run)kid.start?.()}
+  home();
+  return{start(){run=true;clearInterval(tm);tm=setInterval(()=>tick(),10000);kid?kid.start?.():tick()},stop(){run=false;clearInterval(tm);kid?.stop?.()},end(){swap()},dbg:{play,home,get kid(){return kid}}}
+}});
 </script>
 <script>
 // Heron Klondike: the traditional patience game with its own deck.
 SG.add('klondike',{name:'Heron Klondike',w:680,h:640,
 icon:'<path fill="#2c1630" d="M2 1h9v12H2z"/><path fill="#1f8a86" d="M3 2h7v10H3z"/><path fill="#ffc857" d="M4 4h1v1H4zM6 6h1v1H6zM8 8h1v1H8z"/><path fill="#2c1630" d="M5 4h10v12H5z"/><path fill="#fff8f0" d="M6 5h8v10H6z"/><path fill="#e8567c" d="M8 8h1v-1h1v1h0V7h2v1h1v2h-1v1h-1v1h-1v1H9v-1H8v-1H7V8z"/>',
-mount(root){
+mount(root,D){ // D: today's shared deal, when opened from the Daily Challenge
+  const three=()=>!D&&SG.get('kl3',false),KEY=D?D.key:'kl';
   const S=['♠','♥','♦','♣'],N=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],red=c=>c.s==1||c.s==2;
   root.append(el('style',{},`.kl{background:#14635c radial-gradient(#1b766c 1px,transparent 1px) 0 0/8px 8px}
 .kc,.ks{position:absolute;left:0;top:0;border-radius:5px;touch-action:none}.kc{transition:transform .14s;border:1px solid #2c1630;background:#fffaf3;color:#251430;font-family:Georgia,serif;font-weight:700;line-height:1;cursor:pointer;overflow:hidden}
@@ -281,27 +348,27 @@ mount(root){
   const tools=el('div',{className:'tools'}),st=el('div',{className:'stage kl'});root.append(tools,st);
   const B=(t,f)=>{const b=el('button',{className:'b',textContent:t});b.onclick=f;tools.append(b);return b};
   let g,hist=[],W=300,H=400,cw,ch,gp,drag=null,tm=0,won=false;
-  B('New',()=>deal());B('Undo',()=>{if(hist.length&&!won){const t=g.t;g=JSON.parse(hist.pop());g.t=t;g.mv++;draw()}});B('Hint',hint);const dr=B('',()=>{SG.set('kl3',!SG.get('kl3',false));deal()});
-  const out=el('output');tools.append(out);SG.scoreBtn('klondike',tools,st,()=>SG.get('kl3',false)?1:0);
+  B(D?'Restart':'New',()=>{if(!won||!D)deal()});B('Undo',()=>{if(hist.length&&!won){const t=g.t;g=JSON.parse(hist.pop());g.t=t;g.mv++;draw()}});B('Hint',hint);const dr=B('',()=>{SG.set('kl3',!three());deal()});if(D)dr.style.display='none';
+  const out=el('output');tools.append(out);D?SG.scoreBtn(D.board,tools,st,()=>Math.min(1,D.b())):SG.scoreBtn('klondike',tools,st,()=>three()?1:0);
   const cards=[],slots={};
   for(let i=0;i<52;i++){const s=i/13|0,r=i%13,e=el('div',{className:'kc'+(s==1||s==2?' r':'')},`<b>${N[r]}</b><i>${S[s]}</i><u>${S[s]}</u>`);e.dataset.i=i;st.append(e);cards.push(e)}
   for(const k of['s','w','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6']){const e=el('div',{className:'ks',textContent:k=='s'?'↻':k[0]=='f'?'A':''});e.dataset.p=k;slots[k]=e;st.prepend(e)}
   const push=()=>{hist.push(JSON.stringify(g));if(hist.length>300)hist.shift()};
-  function deal(){const d=[...Array(52).keys()];for(let i=51;i;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
-    g={p:{s:[],w:[],f0:[],f1:[],f2:[],f3:[]},t:0,mv:0,sc:0};for(let i=0;i<7;i++)g.p['t'+i]=d.splice(0,i+1).map((n,j)=>({s:n/13|0,r:n%13,up:j==i}));g.p.s=d.map(n=>({s:n/13|0,r:n%13,up:false}));hist=[];won=false;st.querySelector('.msg')?.remove();draw()}
+  function deal(){const d=D?SG.daily.deck(D.seed):SG.daily.deck(1+Math.random()*2e5|0);
+    g={day:D?.day,p:{s:[],w:[],f0:[],f1:[],f2:[],f3:[]},t:D&&g?g.t:0,mv:0,sc:0};for(let i=0;i<7;i++)g.p['t'+i]=d.splice(0,i+1).map((n,j)=>({s:n/13|0,r:n%13,up:j==i}));g.p.s=d.map(n=>({s:n/13|0,r:n%13,up:false}));hist=[];won=false;st.querySelector('.msg')?.remove();draw()}
   const find=i=>{for(const k in g.p){const j=g.p[k].findIndex(c=>c.s*13+c.r==i);if(j>=0)return[k,j]}};
   const fits=(cs,k)=>{const p=g.p[k],c=cs[0],t=p[p.length-1];if(k[0]=='f')return cs.length==1&&(t?t.s==c.s&&t.r==c.r-1:c.r==0);if(k[0]=='t')return t?t.up&&red(t)!=red(c)&&t.r==c.r+1:c.r==12;return false};
   function move(k,j,to){push();const cs=g.p[k].splice(j);g.p[to].push(...cs);g.mv++;if(to[0]=='f'&&k[0]!='f')g.sc+=10;if(k[0]=='f'&&to[0]!='f')g.sc-=15;const t=g.p[k].at(-1);if(k[0]=='t'&&t&&!t.up){t.up=true;g.sc+=5}SG.beep(to[0]=='f'?700:420,.05);draw();check()}
   function target(k,j){const cs=g.p[k].slice(j);if(cs.length==1&&k[0]!='f')for(let i=0;i<4;i++)if(fits(cs,'f'+i))return'f'+i;
     let e=null;for(let i=0;i<7;i++){const q='t'+i;if(q==k||!fits(cs,q))continue;if(g.p[q].length)return q;if(!(k[0]=='t'&&j==0))e=e||q}return e}
-  function stock(){push();const s=g.p.s,w=g.p.w;if(s.length)for(let i=SG.get('kl3',false)?3:1;i&&s.length;i--){const c=s.pop();c.up=true;w.push(c)}else{while(w.length){const c=w.pop();c.up=false;s.push(c)}}g.mv++;SG.beep(300,.04);draw()}
+  function stock(){push();const s=g.p.s,w=g.p.w;if(s.length)for(let i=three()?3:1;i&&s.length;i--){const c=s.pop();c.up=true;w.push(c)}else{while(w.length){const c=w.pop();c.up=false;s.push(c)}}g.mv++;SG.beep(300,.04);draw()}
   function hint(){st.querySelectorAll('.h').forEach(e=>e.classList.remove('h'));const lit=e=>{e.classList.add('h');setTimeout(()=>e.classList.remove('h'),1200)};
     for(const k in g.p){if(k=='s'||k[0]=='f')continue;const p=g.p[k];if(!p.length)continue;const j=k=='w'?p.length-1:p.findIndex(c=>c.up);
       for(const q of new Set([j,p.length-1])){const t=target(k,q);if(t&&(t[0]=='f'||q==j)){lit(cards[p[q].s*13+p[q].r]);const d=g.p[t].at(-1);lit(d?cards[d.s*13+d.r]:slots[t]);return}}}
     const s=g.p.s.at(-1);lit(s?cards[s.s*13+s.r]:slots.s)}
-  function check(){const n=[0,1,2,3].reduce((a,i)=>a+g.p['f'+i].length,0);if(n==52&&!won){won=true;SG.tune([523,659,784,1047,1319]);const b=SG.get('klb',null);if(b==null||g.t<b)SG.set('klb',g.t);
+  function check(){const n=[0,1,2,3].reduce((a,i)=>a+g.p['f'+i].length,0);if(n==52&&!won){won=true;SG.tune([523,659,784,1047,1319]);if(D)D.done(g.t);else{const b=SG.get('klb',null);if(b==null||g.t<b)SG.set('klb',g.t)}
       cards.forEach((c,i)=>{c.style.transition='transform 1.6s ease-in '+(i%13)*.08+'s';c.style.transform=`translate(${W*(.5+.8*Math.cos(i*2.4))}px,${-ch*2}px) rotate(${i*40}deg)`});
-      setTimeout(()=>won&&SG.finish(st,'klondike',SG.get('kl3',false)?1:0,g.t,'The flock is home',`Solved in ${fmt(g.t)} and ${g.mv} moves. Best time ${fmt(SG.get('klb',g.t))}.`,'Deal again',deal),1800);return}
+      setTimeout(()=>won&&st.isConnected&&(D?SG.finish(st,D.board,D.b(),g.t,'Solved for the day',`You brought the flock home in ${fmt(g.t)} and ${g.mv} moves.`,'Back to today',D.back):SG.finish(st,'klondike',three()?1:0,g.t,'The flock is home',`Solved in ${fmt(g.t)} and ${g.mv} moves. Best time ${fmt(SG.get('klb',g.t))}.`,'Deal again',deal)),1800);return}
     if(!won&&!g.p.s.length&&!g.p.w.length&&[0,1,2,3,4,5,6].every(i=>g.p['t'+i].every(c=>c.up)))for(let i=0;i<7;i++){const k='t'+i,j=g.p[k].length-1;if(j<0)continue;for(let f=0;f<4;f++)if(fits([g.p[k][j]],'f'+f)){const now=g;return void setTimeout(()=>{if(g==now&&g.p[k].length-1==j)move(k,j,'f'+f)},130)}}}
   const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
   const pos=k=>{const y=gp;if(k=='s')return[gp,y];if(k=='w')return[gp*2+cw,y];const n=+k[1];return k[0]=='f'?[gp+(n+3)*(cw+gp),y]:[gp+n*(cw+gp),gp*2.5+ch]};
@@ -311,7 +378,7 @@ mount(root){
     for(const k in g.p){let[x,y]=pos(k);const p=g.p[k],room=H-y-ch-6,up=p.filter(c=>c.up).length,dn=p.length-up;let a=ch*.13,b=ch*.33;if(k[0]=='t'){const need=dn*a+Math.max(0,up-1)*b;if(need>room){const f=room/need;a*=f;b*=f}}
       p.forEach((c,j)=>{const e=cards[c.s*13+c.r];e.classList.toggle('d',!c.up);e.querySelector('b').style.fontSize=cw*.42+'px';e.querySelector('i').style.fontSize=cw*.34+'px';e.querySelector('u').style.fontSize=cw*.68+'px';
         let dx=0;if(k=='w')dx=Math.max(0,j-Math.max(0,p.length-3))*cw*.27;put(e,x+dx,y,j+1);if(k[0]=='t')y+=c.up?b:a})}
-    dr.textContent=SG.get('kl3',false)?'Draw 3':'Draw 1';stat();SG.set('kl',won?null:g)}
+    dr.textContent=three()?'Draw 3':'Draw 1';stat();SG.set(KEY,won?null:g)}
   const stat=()=>out.textContent=`${g.sc}  ${fmt(g.t)}`;
   st.onpointerdown=e=>{if(won||drag||e.target.closest('.msg'))return;const c=e.target.closest('.kc'),s=e.target.closest('.ks');if(s)return s.dataset.p=='s'&&stock();if(!c)return;
     const[k,j]=find(+c.dataset.i);if(k=='s')return stock();if(!g.p[k][j].up||(k=='w'&&j<g.p.w.length-1))return;
@@ -321,15 +388,16 @@ mount(root){
     const a=d.es[0][0].getBoundingClientRect(),cs=g.p[d.k].slice(d.j);let best=null,ar=0;for(const k in g.p){if(k==d.k||!fits(cs,k))continue;const l=g.p[k].at(-1),r=(l?cards[l.s*13+l.r]:slots[k]).getBoundingClientRect(),o=Math.max(0,Math.min(a.right,r.right)-Math.max(a.left,r.left))*Math.max(0,Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top));if(o>ar){ar=o;best=k}}
     best?move(d.k,d.j,best):draw()};
   st.onpointercancel=()=>{drag=null;draw()};
-  g=SG.get('kl',null);const ro=new ResizeObserver(()=>{if(!st.clientWidth)return;W=st.clientWidth;H=st.clientHeight;g?won||draw():deal()});ro.observe(st);
-  return{start(){clearInterval(tm);tm=setInterval(()=>{if(g&&!won&&g.mv){g.t++;stat()}},1000)},stop(){clearInterval(tm);if(g&&!won)SG.set('kl',g)},end(){ro.disconnect()}}
+  g=SG.get(KEY,null);if(D&&g?.day!=D.day)g=null;const ro=new ResizeObserver(()=>{if(!st.clientWidth)return;W=st.clientWidth;H=st.clientHeight;g?won||draw():deal()});ro.observe(st);
+  return{start(){clearInterval(tm);tm=setInterval(()=>{if(g&&!won&&(g.mv||g.t)){g.t++;stat()}},1000)},stop(){clearInterval(tm);if(g&&!won)SG.set(KEY,g)},end(){won=false;ro.disconnect()},dbg:{move,stock,time(t){g.t=t},get g(){return g}}}
 }});
 </script>
 <script>
 // Gator Flats: clear the sawgrass without stepping on a sleeping gator.
 SG.add('marsh',{name:'Gator Flats',w:460,h:640,
 icon:'<path fill="#2b6f5e" d="M0 9h16v7H0z"/><path fill="#5da04a" d="M1 4h1v6H1zM3 6h1v4H3zM13 3h1v7h-1zM11 6h1v4h-1z"/><path fill="#1d3b24" d="M3 11h11v3H3zM5 9h3v2H5z"/><path fill="#7fc25c" d="M4 11h9v2H4zM5 10h2v1H5z"/><path fill="#ffc857" d="M6 10h1v1H6z"/><path fill="#fff" d="M10 13h1v1h-1zM12 13h1v1h-1z"/>',
-mount(root){
+mount(root,D){ // D: today's shared board, when opened from the Daily Challenge
+  const KEY=D?D.key:'gfs';let moved=false;
   const L=[['Creek',8,10,11],['Marsh',10,14,24],['Glades',12,18,44],['Pond',6,8,7],['Big Cypress',12,20,56]];
   root.append(el('style',{},`.gf{background:#174b48;display:grid;place-content:center;gap:1px}.gf>button{border:0;padding:0;margin:0;touch-action:none;display:grid;place-items:center;font-weight:600;cursor:pointer}
 .gf .g{background:#5d9a48;box-shadow:inset 2px 2px #93c766,inset -2px -2px #2f6233}.gf .g svg,.gf .o svg{width:88%;height:88%;pointer-events:none}.gf .o{background:#cfeee6;box-shadow:inset 1px 1px #9ed3c8}.gf .x{background:#e8567c}`));
@@ -337,28 +405,29 @@ mount(root){
   const TUFT=SG.svg('<path fill="#3a7638" d="M3 7h1v7H3zM5 4h1v10H5zM8 6h1v8H8zM10 3h1v11h-1zM12 8h1v6h-1z"/>'),BUOY=SG.svg('<path fill="#2c1630" d="M7 1h2v5H7z"/><path fill="#ffc857" d="M9 1h4v3H9z"/><path fill="#fff" d="M5 6h6v3H5z"/><path fill="#d8315b" d="M4 9h8v4H4z"/><path fill="#2c1630" d="M3 13h10v1H3z"/>'),
   GATOR=SG.svg('<path fill="#1d5a30" d="M1 7h2V6h2V4h3v2h7v2h1v3h-1v1H2v-1H1z"/><path fill="#ffc857" d="M6 5h1v1H6z"/><path fill="#fff" d="M9 9h1v2H9zM11 9h1v2h-1zM13 9h1v2h-1z"/><path fill="#102d1b" d="M8 8h8v1H8z"/>');
   const C=['','#1457a8','#1d7a35','#c32a4b','#5a2c94','#9a4a12','#0b6c74','#2c1630','#6b5560'];
-  let lv=SG.get('gfl',0),w,h,n,cell,on=false,over,t,mode=0,tm,els;
-  const m=el('button',{className:'b'}),l=el('button',{className:'b'}),nb=el('button',{className:'b',textContent:'New'}),out=el('output');tools.append(nb,l,m,out);SG.scoreBtn('marsh',tools,st,()=>lv);
+  let lv=D?1:SG.get('gfl',0),w,h,n,cell,on=false,over,t,mode=0,tm,els;
+  const m=el('button',{className:'b'}),l=el('button',{className:'b'}),nb=el('button',{className:'b',textContent:'New'}),out=el('output');D?tools.append(m,out):tools.append(nb,l,m,out);D?SG.scoreBtn(D.board,tools,st,()=>Math.min(1,D.b())):SG.scoreBtn('marsh',tools,st,()=>lv);
   const ml=()=>{m.innerHTML=(mode?BUOY:TUFT)+(mode?'Buoy':'Wade');m.querySelector('svg').style.width='24px';m.setAttribute('aria-pressed',!!mode)};
   m.onclick=()=>{mode^=1;ml()};nb.onclick=()=>init();l.onclick=()=>{lv=(lv+1)%L.length;SG.set('gfl',lv);init()};
   const nb8=i=>{const r=[],x=i%w,y=i/w|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&x+a>=0&&x+a<w&&y+b>=0&&y+b<h)r.push(i+a+b*w);return r};
-  function init(){[,w,h,n]=L[lv];l.textContent=L[lv][0];cell=Array.from({length:w*h},()=>({m:0,o:0,f:0,c:0}));on=over=false;t=0;st.textContent='';els=cell.map((_,i)=>{const b=el('button',{className:'g'},TUFT);b.dataset.i=i;b.setAttribute('aria-label',`Row ${(i/w|0)+1}, column ${i%w+1}`);st.append(b);return b});size();stat()}
+  function init(){[,w,h,n]=L[lv];l.textContent=L[lv][0];cell=Array.from({length:w*h},()=>({m:0,o:0,f:0,c:0}));on=over=false;t=D&&t||0;st.textContent='';els=cell.map((_,i)=>{const b=el('button',{className:'g'},TUFT);b.dataset.i=i;b.setAttribute('aria-label',`Row ${(i/w|0)+1}, column ${i%w+1}`);st.append(b);return b});size();if(D){const F=SG.daily.flats(D.seed,w,h,n);cell.forEach((c,j)=>c.m=F.m.has(j)?1:0);count();on=true;const Q=[F.start];while(Q.length){const j=Q.pop(),c=cell[j];if(c.o)continue;c.o=1;show(j);if(!c.c)Q.push(...nb8(j))}}stat()}
+  const count=()=>cell.forEach((c,j)=>c.c=nb8(j).filter(q=>cell[q].m).length);
   function size(){if(!st.clientWidth)return;const s=Math.min(46,Math.floor(Math.min((st.clientWidth-4)/w,(st.clientHeight-4)/h))-1);st.style.gridTemplateColumns=`repeat(${w},${s}px)`;st.style.gridAutoRows=s+'px';st.style.fontSize=s*.72+'px'}
-  const keep=()=>SG.set('gfs',on&&!over?{lv,t,c:cell.map(c=>c.m|c.o<<1|c.f<<2)}:null);
-  const stat=()=>{keep();const b=SG.get('gfb'+lv,null);out.textContent=`${n-cell.filter(c=>c.f).length} left  ${t}s`+(b?`  best ${b}s`:'')};
-  function plant(i){const no=new Set([i,...nb8(i)]);let k=n;while(k){const j=Math.random()*w*h|0;if(!cell[j].m&&!no.has(j)){cell[j].m=1;k--}}cell.forEach((c,j)=>c.c=nb8(j).filter(q=>cell[q].m).length);on=true}
+  const keep=()=>SG.set(KEY,on&&!over?{day:D?.day,lv,t,c:cell.map(c=>c.m|c.o<<1|c.f<<2)}:D&&t?{day:D.day,lv,t}:null);
+  const stat=()=>{keep();const b=D?null:SG.get('gfb'+lv,null);out.textContent=`${n-cell.filter(c=>c.f).length} left  ${t}s`+(b?`  best ${b}s`:'')};
+  function plant(i){const no=new Set([i,...nb8(i)]);let k=n;while(k){const j=Math.random()*w*h|0;if(!cell[j].m&&!no.has(j)){cell[j].m=1;k--}}count();on=true}
   const show=i=>{const c=cell[i],e=els[i];e.className=c.o?'o':'g';e.innerHTML=c.o?(c.m?GATOR:c.c||''):c.f?BUOY:TUFT;e.style.color=C[c.c]};
-  function wade(i){if(over||cell[i].f)return;if(!on)plant(i);if(cell[i].o){const q=nb8(i);if(cell[i].c&&q.filter(j=>cell[j].f).length==cell[i].c)q.forEach(j=>!cell[j].o&&!cell[j].f&&wade(j));return}
+  function wade(i){if(over||cell[i].f)return;moved=true;if(!on)plant(i);if(cell[i].o){const q=nb8(i);if(cell[i].c&&q.filter(j=>cell[j].f).length==cell[i].c)q.forEach(j=>!cell[j].o&&!cell[j].f&&wade(j));return}
     const Q=[i];while(Q.length){const j=Q.pop(),c=cell[j];if(c.o||c.f)continue;c.o=1;show(j);if(c.m)return lose(j);if(!c.c)Q.push(...nb8(j))}SG.beep(500,.03);
-    if(cell.every(c=>c.m||c.o)){over=true;SG.tune([523,659,784,1047]);const b=SG.get('gfb'+lv,null);if(!b||t<b)SG.set('gfb'+lv,t);stat();SG.finish(st,'marsh',lv,Math.max(1,t),'Dry boots',`You crossed ${L[lv][0]} in ${t} seconds and every gator slept through it.`,'Cross again',init)}}
-  function lose(j){over=true;keep();SG.beep(200,.5,'sawtooth',.08,-140);cell.forEach((c,i)=>{if(c.m){c.o=1;show(i)}});els[j].classList.add('x');setTimeout(()=>over&&st.isConnected&&SG.msg(st,'Chomp','That was not a log.','Try again',init),700)}
-  const buoy=i=>{if(over||cell[i].o)return;cell[i].f^=1;show(i);SG.beep(cell[i].f?800:350,.04);stat()};
+    if(cell.every(c=>c.m||c.o)){over=true;if(D){SG.tune([523,659,784,1047]);t=Math.max(1,t);D.done(t);SG.set(KEY,null);SG.finish(st,D.board,D.b(),t,'Solved for the day',`You crossed the flats in ${t} seconds and every gator slept through it.`,'Back to today',D.back);return}SG.tune([523,659,784,1047]);const b=SG.get('gfb'+lv,null);if(!b||t<b)SG.set('gfb'+lv,t);stat();SG.finish(st,'marsh',lv,Math.max(1,t),'Dry boots',`You crossed ${L[lv][0]} in ${t} seconds and every gator slept through it.`,'Cross again',init)}}
+  function lose(j){over=true;keep();SG.beep(200,.5,'sawtooth',.08,-140);cell.forEach((c,i)=>{if(c.m){c.o=1;show(i)}});els[j].classList.add('x');setTimeout(()=>over&&st.isConnected&&SG.msg(st,'Chomp',D?'That was not a log. It is the same board, and the clock keeps its time.':'That was not a log.','Try again',init),700)}
+  const buoy=i=>{if(over||cell[i].o)return;moved=true;cell[i].f^=1;show(i);SG.beep(cell[i].f?800:350,.04);stat()};
   let hold,d=null;st.onpointerdown=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(e.button==2)return buoy(i);d={i,x:e.clientX,y:e.clientY};hold=setTimeout(()=>{if(d){d=null;mode?wade(i):buoy(i);navigator.vibrate?.(15)}},380)};
   st.onpointerup=e=>{clearTimeout(hold);if(!d)return;const i=d.i;d=null;mode&&!cell[i].o?buoy(i):wade(i);keep()};
   st.onpointermove=e=>{if(d&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>18){d=null;clearTimeout(hold)}};st.onpointercancel=()=>{d=null;clearTimeout(hold)};
   st.onkeydown=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-w,ArrowDown:w}[e.key];if(k){els[i+k]?.focus();e.preventDefault()}else if(e.key=='Enter'||e.key==' '){wade(i);e.preventDefault()}else if(e.key=='f')buoy(i)};
-  const sv=SG.get('gfs',null);ml();if(sv&&L[sv.lv])lv=sv.lv;init();if(sv&&sv.c?.length==cell.length){cell.forEach((c,i)=>{const b=sv.c[i];c.m=b&1;c.o=b>>1&1;c.f=b>>2&1});cell.forEach((c,j)=>c.c=nb8(j).filter(q=>cell[q].m).length);on=true;t=sv.t;cell.forEach((_,i)=>show(i));stat()}const ro=new ResizeObserver(size);ro.observe(st);
-  return{start(){clearInterval(tm);tm=setInterval(()=>{if(on&&!over){t++;stat()}},1000)},stop(){clearInterval(tm)},end(){ro.disconnect()}}
+  let sv=SG.get(KEY,null);if(D&&sv?.day!=D.day)sv=null;ml();if(sv&&L[sv.lv])lv=sv.lv;if(D&&sv)t=sv.t;init();if(sv&&sv.c?.length==cell.length){cell.forEach((c,i)=>{const b=sv.c[i];c.m=b&1;c.o=b>>1&1;c.f=b>>2&1});count();on=true;t=sv.t;cell.forEach((_,i)=>show(i));stat()}const ro=new ResizeObserver(size);ro.observe(st);
+  return{start(){clearInterval(tm);tm=setInterval(()=>{if(on&&!over&&(!D||moved||t)){t++;stat()}},1000)},stop(){clearInterval(tm)},end(){over=true;clearTimeout(hold);ro.disconnect()},dbg:{wade,buoy,get cell(){return cell},get t(){return t}}}
 }});
 </script>
 <script>
@@ -2110,7 +2179,7 @@ mount(root){
   const size=()=>{const k=Math.max(2,Math.min(innerWidth/190,innerHeight/190));W=cv.width=Math.ceil(innerWidth/k);H=cv.height=Math.ceil(innerHeight/k);sea=H*.68|0;ix=W/2|0};size();addEventListener('resize',size);
   const r=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),w,h)},R=(a,b)=>a+Math.random()*(b-a),ln=(x,y,X,Y,f)=>{const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)r(x+(X-x)*i/n,y+(Y-y)*i/n,1,1,f)};
   // A season chosen in the Start menu stands in for today's date.
-  const pick=[null,[11,20],[3,12],[6,4],[9,30]][SG.get('season',0)],now=new Date,hr=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60},mon=pick?pick[0]:now.getMonth(),day=pick?pick[1]:now.getDate(),sea4=mon==11||mon<2?'winter':mon<5?'spring':mon<8?'summer':'autumn';
+  const pick=[null,[11,20],[3,12],[6,4],[9,30]][SG.get('season',0)],now=new Date,always=SG.get('fwk',false),hr=()=>{if(always)return 21;const d=new Date;return d.getHours()+d.getMinutes()/60},mon=pick?pick[0]:now.getMonth(),day=pick?pick[1]:now.getDate(),sea4=mon==11||mon<2?'winter':mon<5?'spring':mon<8?'summer':'autumn';
   const k={x:0,y:0,f:1,pose:'stand',hat:1},p={x:22,y:0,f:-1,pose:'stand'};let pr={},rain=0,line='',lamp=false;
   // Each story is a generator: every yield is one frame.
   // ---- island sound: surf, weather, effects and a tune composed afresh each time from chords and a wandering melody
@@ -2226,7 +2295,28 @@ mount(root){
     if(q=='hat'){r(x-5,y-2,10,2,'#c98d18');r(x-3,y-5,7,3,'#f2b632')}
     if(q=='ball')ball(x,y-3)}
   function ball(x,y,a=0){const p=['.#####.','#######','#######','#######','#######','#######','.#####.'];p.forEach((l,j)=>[...l].forEach((c,i)=>{if(c=='#'){const u=(i-3)*Math.cos(a)-(j-3)*Math.sin(a),v=(i-3)*Math.sin(a)+(j-3)*Math.cos(a);r(x-3+i,y-3+j,1,1,Math.abs(u)<.8?'#1f9a94':v>u*.4+1?'#ffd24a':v<-u*.4-1?'#ff9f5a':'#fff4dc')}}))}
-  let bag=[],obag=[],cur=null,told=0;const spots=[[-30,0],[-52,1],[12,0],[8,-83],[40,0],[-10,-83]],mix=o=>Object.keys(o).sort(()=>Math.random()-.5);function*life(){k.x=-14;yield*wait(1.5);while(true){if(!bag.length)bag=mix(tales);line='';k.pose='stand';k.y=0;k.bald=0;yield*wait(R(1.5,3));told++;if(told==2||told>2&&Math.random()<.28){if(!obag.length)obag=mix(odd);yield*odd[obag.pop()]()}else yield*tales[bag.pop()]();if(pr.gnome!=null&&Math.random()<.6)pr.gnome=(pr.gnome+1+R(0,5)|0)%6}}cur=life();
+  // ---- fireworks over the water: New Year's Eve and Day and the Fourth after dark, or every time if the Start menu says so
+  const FW={on:false,big:false,shells:[],bits:[],glow:0,gc:'#fff',next:1,look:0,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,
+    C:[['#ffc857','#fff0b8'],['#ff5d7a','#ffc2cf'],['#5cf0dc','#d8fff6'],['#7fa8ff','#dbe6ff'],['#c58bff','#efdcff'],['#8cf07a','#e4ffd8'],['#ff9f5a','#ffe0c0']],
+    clock:()=>new Date,
+    // the date, the hour and, on New Year's Eve, the last ten seconds
+    check(){const d=this.clock(),m=d.getMonth(),q=d.getDate(),h=d.getHours()+d.getMinutes()/60,eve=m==11&&q==31,one=m==0&&q==1;this.on=always||(eve&&h>=18.5)||(one&&(h<2||h>=18.5))||(m==6&&q==4&&h>=20);this.big=one&&h<.07;
+      this.say=eve&&h>23.98&&d.getMinutes()==59&&d.getSeconds()>=50?String(60-d.getSeconds()):this.big&&d.getMinutes()<1?'Happy New Year!':''},
+    launch(x=W*(Math.random()<.5?R(.08,.36):R(.64,.92)),ty=sea*R(.12,.42)){this.shells.push({x,y:sea+2,vx:R(-.14,.14),vy:-Math.sqrt(2*.05*(sea-ty)),c:this.C[R(0,7)|0],k:['peony','peony','ring','willow','palm','two','crackle'][R(0,7)|0]});snd.n(700,.7,'sine',.008,0,1500);snd.h(.3,700,.03)},
+    burst(o){const z=Math.min(1.9,Math.max(1.3,W/150))*R(.8,1.15),n={ring:34,willow:52,palm:18,crackle:60}[o.k]||64,D=this.C[R(0,7)|0];this.glow=1;this.gc=o.c[0];snd.h(1,170,.34,.12,'lowpass');snd.n(70,.5,'sine',.1,.12,38);if(o.k=='crackle')for(let i=0;i<9;i++)snd.h(.04,3600,.05,.75+i*.07+R(0,.05));
+      for(let i=0;i<n;i++){const a=i/n*6.283+R(-.05,.05),v=(o.k=='ring'?1.25:o.k=='palm'?R(1.05,1.35):Math.sqrt(Math.random())*1.35)*z,q=o.k=='two'&&v<.75*z;this.bits.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*(o.k=='ring'?.55:1),c:o.k=='willow'?['#ffc857','#fff0b8']:q?D:o.c,l:0,m:(o.k=='willow'?R(80,110):o.k=='palm'?R(60,76):R(48,72)),g:o.k=='willow'?.012:.017,k:o.k})}
+      if(this.bits.length>700)this.bits.splice(0,this.bits.length-700)},
+    tick(){if(--this.look<0){this.look=15;this.check()}this.glow=Math.max(0,this.glow-.05);if(this.say)line=this.say;
+      if(this.on&&(this.next-=1/30)<0){const wave=this.big||(t%48)>41;this.launch();if(wave||Math.random()<.3)this.launch();this.next=this.big?R(.25,.6):wave?R(.4,.8):R(1,2.4)}
+      this.shells=this.shells.filter(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.05;if(o.vy>-.12){this.burst(o);return false}return true});
+      this.bits=this.bits.filter(b=>{b.vx*=.962;b.vy=b.vy*.962+b.g;b.x+=b.vx;b.y+=b.vy;return++b.l<b.m&&b.y<sea})},
+    // each spark is drawn twice: once in the sky, and once, broken up by the ripples, on the water
+    draw(){if(!this.on&&!this.bits.length&&!this.shells.length)return;const w=(x,y,f)=>{const d=(sea-y)*.52,Y=sea+2+d;if(Y<H&&(Math.round(Y)+(fr>>2))%3)r(x+Math.sin(Y*.9+t*3)*2,Y,2,1,f)};
+      if(this.glow>.05&&!this.calm){g.globalAlpha=this.glow*.1;r(0,0,W,sea,this.gc);g.globalAlpha=this.glow*.07;r(0,sea,W,H-sea,this.gc);g.globalAlpha=1}
+      for(const o of this.shells){r(o.x,o.y,1,2,'#fff0b8');r(o.x-o.vx*3,o.y+3,1,2,'#ffc857aa');r(o.x-o.vx*6,o.y+6,1,2,'#ff9f5a66');w(o.x,o.y,'#ffc85766')}
+      for(const b of this.bits){const u=b.l/b.m;if(b.k=='crackle'&&u>.5&&(b.l*7+b.m|0)%4)continue;const f=u<.22?b.c[1]:b.c[0],a=u<.6?'':u<.85?'bb':'66',s=u<.5&&b.k!='crackle'?2:1;if(b.k=='willow'||b.k=='palm')for(let i=1;i<4;i++)r(b.x-b.vx*i*2.2,b.y-b.vy*i*2.2,1,1,b.c[0]+['88','55','33'][i-1]);else if(u<.7)for(let i=1;i<3;i++)r(b.x-b.vx*i*2.5,b.y-b.vy*i*2.5,1,1,b.c[0]+(i<2?'99':'4d'));r(b.x,b.y,s,s,f+a);w(b.x,b.y,b.c[0]+(u<.55?'99':'44'))}}};
+  FW.check();if(FW.on)tales.fireworks=function*(){say('Front row seats, and nowhere to park');yield*walk(k,-34);k.f=1;k.pose='wave';yield*wait(4);k.pose='stand';yield*walk(p,-20,26);p.f=-1;say(['He likes the gold ones best','He asked them to keep it down','Mind the coconuts, please'][R(0,3)|0]);p.pose='dance';yield*wait(6);p.pose='stand';k.pose='drink';yield*wait(4);k.pose='stand';yield*walk(p,22)};
+  let bag=[],obag=[],cur=null,told=0;const spots=[[-30,0],[-52,1],[12,0],[8,-83],[40,0],[-10,-83]],mix=o=>Object.keys(o).sort(()=>Math.random()-.5);function*life(){k.x=-14;yield*wait(1.5);if(FW.on)yield*tales.fireworks();while(true){if(!bag.length)bag=mix(tales);line='';k.pose='stand';k.y=0;k.bald=0;yield*wait(R(1.5,3));told++;if(told==2||told>2&&Math.random()<.28){if(!obag.length)obag=mix(odd);yield*odd[obag.pop()]()}else yield*tales[bag.pop()]();if(pr.gnome!=null&&Math.random()<.6)pr.gnome=(pr.gnome+1+R(0,5)|0)%6}}cur=life();
   const sky=h=>h<5||h>=20?['#0a0c2b','#141a4a','#232a66','#0b2a4a']:h<7?['#3a2560','#a8506e','#ffc07a','#2f5f86']:h<17?['#3f8fd4','#7cc0ec','#cdeef4','#1f7f9a']:h<18.5?['#345a9c','#e08a6a','#ffd07a','#22708a']:['#2a1a52','#8a3a66','#f0825f','#234a70'];
   function keeper(X,Y){const o=k.pose,f=k.f,s=o=='walk'&&(fr>>2)%2,c='#f2b632',sk='#c98a62',dk='#2b2140';
     if(o=='nap'){r(X-4,Y-13,13,4,c);r(X+9,Y-14,4,4,sk);r(X+9,Y-16,5,2,'#c98d18');r(X-8,Y-12,4,3,dk);if((fr>>4)%3)g.fillStyle='#fff',g.font='7px monospace',g.fillText('z',X+15+(fr>>4)%3*3,Y-18-(fr>>4)%3*4);return}
@@ -2252,7 +2342,7 @@ mount(root){
     for(const o of parade)if(o.air&&o.k!='flyfish')show(o);
     if(pr.bow)['#e8567c','#f08a5d','#ffc857','#5da04a','#1c6fc0'].forEach((f,i)=>{for(let q=0;q<90;q++){const e=Math.PI*q/90;r(ix+Math.cos(e)*(W*.42-i*2),sea-Math.sin(e)*(W*.42-i*2),2,2,f)}});
     if(pr.ship!=null){const x=ix+pr.ship,y=sea;r(x-10,y-4,20,4,'#4a2a20');r(x,y-20,1,16,'#4a2a20');for(let i=0;i<13;i++){r(x+2,y-19+i,1+i*.7|0,1,'#fff');r(x-1-(i*.5|0),y-17+i,i*.5|0,1,'#ffd3dd')}}
-    r(0,sea,W,H-sea,s);for(let y=0;y<H-sea;y+=3)for(let i=0;i<W/22;i++)r((i*37+y*13+Math.sin(t+y)*5+W)%W,sea+y+1,3+y/8,1,y%2?'#ffffff33':'#ffffff18');
+    r(0,sea,W,H-sea,s);for(let y=0;y<H-sea;y+=3)for(let i=0;i<W/22;i++)r((i*37+y*13+Math.sin(t+y)*5+W)%W,sea+y+1,3+y/8,1,y%2?'#ffffff33':'#ffffff18');FW.draw();
     const X=ix,Y=sea+8;if(pr.whale!=null){const x=ix+pr.whale,y=sea+4+Math.sin(t*2)*2;for(let i=0;i<9;i++)r(x-20+i*(i<4?0:1),y-i,42-i*3,1,'#3a4f78');r(x-14,y-3,1,1,'#fff');r(x+22,y-8,3,8,'#3a4f78');r(x+20,y-11,8,3,'#3a4f78');if((t%4)<1.6)for(let i=0;i<9;i++)r(x-6+Math.sin(i*2+t*9)*(i*.5),y-11-i*2,2,2,'#d8f4ff')}
     for(const o of parade)if(!o.near&&(!o.air||o.k=='flyfish'))show(o);
     // the wandering island keeps to the horizon, behind everything on this one
@@ -2263,7 +2353,6 @@ mount(root){
     r(tw-9,Y-83,18,2,'#2c1630');r(tw-5,Y-93,10,10,night?'#fff0a8':'#bfe4f0');r(tw-6,Y-93,1,10,'#2c1630');r(tw+5,Y-93,1,10,'#2c1630');r(tw-7,Y-95,14,2,'#c23a63');r(tw-4,Y-98,8,3,'#c23a63');r(tw,Y-101,1,3,'#2c1630');
     if(night&&!pr.dark){const v=Math.cos(t*.7),L=W*v,w=Math.abs(v)*26+3;g.fillStyle='#fff0a844';g.beginPath();g.moveTo(tw,Y-89);g.lineTo(tw+L,Y-89-w);g.lineTo(tw+L,Y-89+w);g.fill()}
     if(mon==11)for(let i=0;i<22;i++)r(tw-10+((i*5)%20),Y-24-i*2.6,2,2,['#ffc857','#5cf0dc','#ff5d5d','#7fe06a'][(i+(fr>>4))%4]);if(mon==9)for(const q of[-30,-24]){r(X+q,Y-4,5,4,'#f08a2b');r(X+q+1,Y-3,1,1,'#ffe08a');r(X+q+3,Y-3,1,1,'#ffe08a')}
-    if(mon==11&&day==31||mon==0&&day==1||mon==6&&day==4)for(let j=0;j<3;j++){const e=(t+j*.9)%2.7,x=W*(.2+.3*j),y=sea*.3+j*9;for(let i=0;i<14;i++)if(e<1.3)r(x+Math.cos(i*.45)*e*22,y+Math.sin(i*.45)*e*22+e*e*6,1,1,['#ffc857','#ff7fc4','#5cf0dc'][j])}
     for(let i=0;i<42;i++){const x=X+45+(i/42)**2*6+Math.sin(t*.8)*i*.02;r(x,Y-1-i,i<4?5:3,1,i%5?'#8a5a3a':'#6b4028');r(x,Y-1-i,1,1,'#b07a4e')}
     const px=X+52+Math.sin(t*.8)*.9,py=Y-43;for(const[a,b,l]of[[-19,9,5],[19,10,5],[-22,0,8],[21,1,8],[-13,-8,7],[13,-9,7],[-7,13,3],[8,14,3]])for(let i=0;i<=20;i++){const u=i/20,x=px+a*u+Math.sin(t*1.1+a)*1.6*u,y=py+b*u-l*4*u*(1-u)*.8;r(x,y,2,2,b<0?'#5fae52':'#3f8a48');if(i>3&&i%2)r(x,y+2,1,2+(1-u)*4,b<0?'#3f8a48':'#2c6b3e')}
     for(const[a,b]of pr.few?[[-4,3],[3,3]]:[[-4,3],[3,3],[-1,5]]){r(px+a,py+b,4,4,'#6b3f2b');r(px+a+1,py+b,1,1,'#b07a4e')}
@@ -2298,11 +2387,11 @@ mount(root){
     if(T.chest){const[a,n]=T.chest,x=X+a,y=Y+(a<-52?9:0);if(n<3)box(x,y,9-n*2,n>0);if(n==1)box(x+15,y,7,1);if(n==2)box(x+13,y,4,1);if(n==3){r(x-4,y-5,8,4,'#ffc857');r(x+2,y-9,5,5,'#ffc857');r(x+7,y-7,2,1,'#f08a2b');r(x+4,y-8,1,1,'#223')}}
     if(T.piano!=null){const x=X+T.piano,y=Y+22+Math.sin(t*2)*2;r(x-18,y,36,3,'#7a4a2a');r(x-10,y-8,2,8,'#17101f');r(x+12,y-8,2,8,'#17101f');r(x-12,y-13,28,5,'#241a30');for(let i=0;i<8;i++)r(x-1+i*2,y-22-i,1,9+i,'#17101f');r(x-14,y-10,6,1,'#fff');r(x-18,y-8,5,8,'#e8903a');r(x-17,y-13,5,5,'#e8903a');r(x-17,y-15,1,2,'#e8903a');r(x-13,y-15,1,2,'#e8903a');r(x-14,y-7-(fr>>2)%2,4,1,'#e8903a')}
     if(T.deep){const x=X+W*.16,y=sea+(H-sea)*.55,on=(t%2.4)<.25||(t%2.4>.5&&t%2.4<.75);for(let i=0;i<12;i++)r(x-34+Math.abs(i-6)*4,y-6+i,68-Math.abs(i-6)*8,1,'#04142c88');if(T.eye){r(x-9,y-3,18,6,'#ffe08a');r(x-6,y-5,12,10,'#ffe08a');r(x-1,y-5,3,10,'#17101f')}else if(on)for(const q of[-12,10])r(x+q,y-1,3,3,'#c8ffe8')}}
-  let acc=0;const tick=dt=>{acc+=dt;if(acc<1/30)return;acc=Math.min(acc-1/30,1/30);t+=1/30;fr++;cur.next();drift();scene();snd.tick()},lp=SG.loop(tick);
+  let acc=0;const tick=dt=>{acc+=dt;if(acc<1/30)return;acc=Math.min(acc-1/30,1/30);t+=1/30;fr++;cur.next();drift();FW.tick();scene();snd.tick()},lp=SG.loop(tick);
   const ui=()=>{const o=snd.on();mb.innerHTML=SG.svg('<path fill="#fff" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>'+(o?'<path fill="#ffc857" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#ff7f9c" d="M10 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));mb.setAttribute('aria-label',o?'Mute the screensaver':'Turn screensaver sound on')};
   const flip=()=>{const o=!snd.on();SG.set('ksnd',o);if(o&&!SG.sound)$('#snd').click();o?snd.open():snd.close();ui();SG.ksUi?.()};
   mb.onclick=e=>{e.stopPropagation();flip()};const key=e=>{if(e.key=='m'||e.key=='M')flip()},vis=()=>document.hidden?snd.close():snd.open();ui();
-  return{start(){lp.start();snd.open();addEventListener('keydown',key);document.addEventListener('visibilitychange',vis)},stop(){lp.stop();snd.close();removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis)},snd,dbg:{sign,MINE,SIGNS,EXTRA,tales,odd,pr,k,parade,pass,AIR,SEA,scene,set(n){cur=(function*(){yield*(tales[n]||odd[n])();while(true)yield})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next();drift()}scene()}}}
+  return{start(){lp.start();snd.open();addEventListener('keydown',key);document.addEventListener('visibilitychange',vis)},stop(){lp.stop();snd.close();removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',vis)},snd,dbg:{sign,MINE,SIGNS,EXTRA,tales,odd,pr,k,parade,pass,AIR,SEA,scene,set(n){cur=(function*(){yield*(tales[n]||odd[n])();while(true)yield})()},run(s){for(let i=0;i<s*30;i++){t+=1/30;fr++;cur.next();drift();FW.tick()}scene()},FW,get line(){return line}}}
 }});
 </script>
 
