@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261228-161958">
+<meta name="sg-build" content="20261228-162211">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,7 +70,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 .fold{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-top:1px solid #a8707a55;padding:5px 12px 5px 8px;min-height:54px;text-align:left;font-size:18px;font-weight:600;cursor:pointer}.fold svg{width:34px;height:34px;flex:none}.fold span{flex:1}.fold small{display:block;font-size:13px;font-weight:400;color:#74384f}.fold i{font-style:normal;font-size:14px}.fold[aria-expanded=true]{background:#e9c5ba}.fold:hover{background:#ecd0c6}.kids{border-left:4px solid var(--bar);margin-left:8px;background:#fbeae3}.kids[hidden]{display:none}
 .pin{font-size:13px;width:92px;padding:2px 4px!important;margin:2px}
 .pad{display:flex;gap:5px;justify-content:center;padding:5px 0 1px}.pad .b{flex:0 1 84px;min-height:52px;font-size:20px;touch-action:none}
-#toast{position:absolute;left:8px;right:8px;bottom:calc(60px + var(--sb));max-width:430px;margin:auto;z-index:9700;display:flex;gap:6px;align-items:center;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163055;padding:8px}#toast span{flex:1;padding-left:4px}
+.note{position:absolute;left:8px;right:8px;bottom:calc(60px + var(--sb));max-width:430px;margin:auto;z-index:9700;display:flex;gap:6px;align-items:center;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),5px 5px 0 #2c163055;padding:8px}#update{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));z-index:9750}.note span{flex:1;padding-left:4px}
 #saver{position:fixed;inset:0;z-index:9999;background:#000}#kctl{position:absolute;right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));display:flex}#kctl button{width:44px;height:44px;padding:8px;border:0;background:none;cursor:pointer;touch-action:manipulation}#kctl svg{display:block;width:28px;height:28px;padding:5px;background:#120c2acc;border:1px solid #ffffff66}#saver[hidden]{display:none}#saver canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
@@ -116,12 +116,12 @@ SG.arrows={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:
 SG.saver=async()=>{const blob=x=>x instanceof Blob?Promise.resolve(x):new Promise(r=>x.toBlob(r,'image/png'));if(!window.claude)return(x,name)=>blob(x).then(b=>{const u=URL.createObjectURL(b),l=el('a',{href:u,download:name});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
   try{const d=await claude.use('downloads');return d&&(async(x,name)=>{try{await d.save({filename:name,data:await blob(x)})}catch{}})}catch{return null}};
 // ---- notices, and watching for a newer copy of the page
-SG.toast=(text,btn,fn)=>{$('#toast')?.remove();const t=el('div',{id:'toast'}),m=el('span',{textContent:text}),b=el('button',{className:'b',textContent:btn}),x=el('button',{className:'b',textContent:'✕'});t.setAttribute('role','status');x.setAttribute('aria-label','Dismiss');b.onclick=()=>{t.remove();fn?.()};x.onclick=()=>t.remove();t.append(m,b,x);document.body.append(t)};
+SG.toast=(text,btn,fn,id='toast')=>{$('#'+id)?.remove();const t=el('div',{id,className:'note'}),m=el('span',{textContent:text}),b=el('button',{className:'b',textContent:btn}),x=el('button',{className:'b',textContent:'✕'});t.setAttribute('role','status');x.setAttribute('aria-label','Dismiss');b.onclick=()=>{t.remove();fn?.()};x.onclick=()=>t.remove();t.append(m,b,x);document.body.append(t)};
 SG.build=()=>$('meta[name=sg-build]').content;
-SG.watch=()=>{const was=SG.get('build',null),now=SG.build();if(was!==now){SG.set('build',now);if(was||SG.get('pins',null))setTimeout(()=>{SG.toast('Sawgrass has been updated.','Lovely');const n=$('#toast');setTimeout(()=>n.remove(),5000)},600)}
+SG.watch=()=>{const now=SG.build();
   if(window.claude||!location.protocol.startsWith('http'))return; // claude.ai reloads its own pages
   let told='',last=0;const look=async()=>{if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{const r=await fetch(location.pathname+'?check='+last,{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).match(/name="sg-build" content="([^"]+)"/)?.[1];
-    if(v&&v!=now&&v!=told){told=v;SG.toast('A new version of Sawgrass is ready.','Refresh',async()=>{try{await fetch(location.href,{cache:'reload'})}catch{}location.reload()})}}catch{}};SG.look=()=>{last=0;return look()};
+    if(v&&v!=now&&v!=told){told=v;SG.toast('A new version of Sawgrass is ready.','Refresh',async()=>{try{await fetch(location.href,{cache:'reload'})}catch{}location.reload()},'update')}}catch{}};SG.look=()=>{last=0;return look()};
   look();setInterval(look,300000);document.addEventListener('visibilitychange',look);addEventListener('online',look)};
 // a game's opening card, or an offer to carry on from the last saved level
 SG.begin=(st,key,where,cont,go,...card)=>{const v=SG.get(key,null);if(!v)return SG.msg(st,...card,go);const m=SG.msg(st,'Welcome back',where(v),'Carry on',()=>cont(v)),b=el('button',{className:'b',textContent:'Start over'});b.style.marginLeft='6px';b.onclick=()=>{m.remove();SG.set(key,null);go()};m.append(b);return m};
