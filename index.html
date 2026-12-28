@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Sawgrass retro desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Sawgrass, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261228-161104">
+<meta name="sg-build" content="20261228-161958">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2243,7 +2243,7 @@ mount(root){
   const size=()=>{const k=Math.max(2,Math.min(innerWidth/190,innerHeight/190));W=cv.width=Math.ceil(innerWidth/k);H=cv.height=Math.ceil(innerHeight/k);sea=H*.68|0;ix=W/2|0};size();addEventListener('resize',size);
   const r=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),w,h)},R=(a,b)=>a+Math.random()*(b-a),ln=(x,y,X,Y,f)=>{const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)r(x+(X-x)*i/n,y+(Y-y)*i/n,1,1,f)};
   // A season chosen in the Start menu stands in for today's date.
-  const pick=[null,[11,20],[3,12],[6,4],[9,30]][SG.get('season',0)],now=new Date,always=SG.get('fwk',false),hr=()=>{if(always)return 21;const d=new Date;return d.getHours()+d.getMinutes()/60},mon=pick?pick[0]:now.getMonth(),day=pick?pick[1]:now.getDate(),sea4=mon==11||mon<2?'winter':mon<5?'spring':mon<8?'summer':'autumn';
+  const pick=[null,[11,20],[3,12],[6,4],[9,30]][SG.get('season',0)],now=new Date,always=SG.get('fwk',false),hr=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60},mon=pick?pick[0]:now.getMonth(),day=pick?pick[1]:now.getDate(),sea4=mon==11||mon<2?'winter':mon<5?'spring':mon<8?'summer':'autumn';
   const k={x:0,y:0,f:1,pose:'stand',hat:1},p={x:22,y:0,f:-1,pose:'stand'};let pr={},rain=0,line='',lamp=false;
   // Each story is a generator: every yield is one frame.
   // ---- island sound: surf, weather, effects and a tune composed afresh each time from chords and a wandering melody
@@ -2359,12 +2359,12 @@ mount(root){
     if(q=='hat'){r(x-5,y-2,10,2,'#c98d18');r(x-3,y-5,7,3,'#f2b632')}
     if(q=='ball')ball(x,y-3)}
   function ball(x,y,a=0){const p=['.#####.','#######','#######','#######','#######','#######','.#####.'];p.forEach((l,j)=>[...l].forEach((c,i)=>{if(c=='#'){const u=(i-3)*Math.cos(a)-(j-3)*Math.sin(a),v=(i-3)*Math.sin(a)+(j-3)*Math.cos(a);r(x-3+i,y-3+j,1,1,Math.abs(u)<.8?'#1f9a94':v>u*.4+1?'#ffd24a':v<-u*.4-1?'#ff9f5a':'#fff4dc')}}))}
-  // ---- fireworks over the water: New Year's Eve and Day and the Fourth after dark, or every time if the Start menu says so
+  // ---- fireworks over the water: New Year's Eve and Day and the Fourth after dark, or every night if the Start menu says so
   const FW={on:false,big:false,shells:[],bits:[],glow:0,gc:'#fff',next:1,look:0,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,
     C:[['#ffc857','#fff0b8'],['#ff5d7a','#ffc2cf'],['#5cf0dc','#d8fff6'],['#7fa8ff','#dbe6ff'],['#c58bff','#efdcff'],['#8cf07a','#e4ffd8'],['#ff9f5a','#ffe0c0']],
     clock:()=>new Date,
     // the date, the hour and, on New Year's Eve, the last ten seconds
-    check(){const d=this.clock(),m=d.getMonth(),q=d.getDate(),h=d.getHours()+d.getMinutes()/60,eve=m==11&&q==31,one=m==0&&q==1;this.on=always||(eve&&h>=18.5)||(one&&(h<2||h>=18.5))||(m==6&&q==4&&h>=20);this.big=one&&h<.07;
+    check(){const d=this.clock(),m=d.getMonth(),q=d.getDate(),h=d.getHours()+d.getMinutes()/60,eve=m==11&&q==31,one=m==0&&q==1;this.on=(always&&(h>=18.5||h<6))||(eve&&h>=18.5)||(one&&(h<2||h>=18.5))||(m==6&&q==4&&h>=20);this.big=one&&h<.07;
       this.say=eve&&h>23.98&&d.getMinutes()==59&&d.getSeconds()>=50?String(60-d.getSeconds()):this.big&&d.getMinutes()<1?'Happy New Year!':''},
     launch(x=W*(Math.random()<.5?R(.08,.36):R(.64,.92)),ty=sea*R(.12,.42)){this.shells.push({x,y:sea+2,vx:R(-.14,.14),vy:-Math.sqrt(2*.05*(sea-ty)),c:this.C[R(0,7)|0],k:['peony','peony','ring','willow','palm','two','crackle'][R(0,7)|0]});snd.n(700,.7,'sine',.008,0,1500);snd.h(.3,700,.03)},
     burst(o){const z=Math.min(1.9,Math.max(1.3,W/150))*R(.8,1.15),n={ring:34,willow:52,palm:18,crackle:60}[o.k]||64,D=this.C[R(0,7)|0];this.glow=1;this.gc=o.c[0];snd.h(1,170,.34,.12,'lowpass');snd.n(70,.5,'sine',.1,.12,38);if(o.k=='crackle')for(let i=0;i<9;i++)snd.h(.04,3600,.05,.75+i*.07+R(0,.05));
