@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ana's Retro Desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Ana's Retro Desktop, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, chess, checkers, three more card games, a word tile game, crosswords, a swamp explorer, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261231-152105">
+<meta name="sg-build" content="20261231-160405">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,6 +36,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 .win{position:absolute;display:flex;flex-direction:column;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo),6px 6px 0 #2c163055;padding:3px}
 .win.max{inset:0!important;width:auto!important;height:auto!important;box-shadow:none}
 .win[hidden]{display:none}
+.grip{position:absolute;right:0;bottom:0;width:34px;height:16px;cursor:nwse-resize;touch-action:none;z-index:9002;background:repeating-linear-gradient(135deg,#74384f 0 2px,transparent 2px 5px) right 3px bottom 3px/14px 10px no-repeat}.win:not(.max):has(.grip){padding-bottom:16px}.win.max .grip{display:none}@media(max-width:759px),(max-height:479px){.grip{display:none}.win:not(.max):has(.grip){padding-bottom:3px}}
 .tb{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,var(--bar),var(--bar2));color:#fff;padding:2px 2px 2px 8px;font-weight:600;touch-action:none}
 .win:not(.act) .tb{background:#8f6b7d}
 .tb svg{width:22px;height:22px}.tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -85,6 +86,9 @@ window.SG_BOARD_PROJECT = "sawgrass-retro";
 </script>
 <script>
 // Ana's Retro Desktop: window manager, Start menu, shortcuts, sound and shared helpers.
+// two drawing and list helpers for browsers a few years old
+if(!Array.prototype.at)for(const T of[Array,String,Int8Array])Object.defineProperty(T.prototype,'at',{value(i){return this[i<0?this.length+i:i]},configurable:true,writable:true});
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r=0){r=Math.min(Array.isArray(r)?r[0]:r,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const $=s=>document.querySelector(s);
 const el=(tag,props={},html)=>{const e=Object.assign(document.createElement(tag),props);if(html!=null)e.innerHTML=html;return e};
 const SG={apps:{},order:[],wins:{},z:1,
@@ -132,18 +136,25 @@ SG.phone=()=>{const b=$('#phone'),fixed=matchMedia('(display-mode:standalone)').
   b.onclick=()=>{SG.menu(false);if(ask){ask.prompt();ask=null;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;$('#desk>.msg')?.remove();const m=SG.msg($('#desk'),'Keep it handy',ios?'In Safari, tap the Share button, then choose <b>Add to Home Screen</b>.':'Open your browser\'s menu, then choose <b>Add to Home screen</b> or <b>Install app</b>.','Got it');
     m.lastChild.before(el('p',{textContent:'It opens like any other app and plays without a connection.'+(ios?' On an iPhone or iPad, the app keeps its own saved games, so they start fresh there.':'')}))}};
 // ---- windows
-const small=()=>innerWidth<760;
+const small=()=>innerWidth<760||innerHeight<480;
+// Window sizes belong to this device, so they are kept out of backups. A phone always uses the whole screen.
+const sizes=()=>SG.get('win',{}),recall=(id,v)=>{const S=sizes();S[id]={...S[id],...v};SG.set('win',S)};
+const natural=(id,a)=>{const D=$('#desk'),W=a.w||640,H=a.h||600,f=a.snug||a.fixed||small()?1:Math.max(1,Math.min(1.7,(D.clientWidth-60)/W,(D.clientHeight-40)/H));return[W*f,H*f]};
+// keeps a window inside whatever screen it is on now
+const settle_=w=>{const D=$('#desk'),a=SG.apps[w.dataset.app];if(!a||w.hidden)return;if(small()){if(!a.snug&&!w.classList.contains('max')){w.classList.add('max');w.dataset.forced=1}}else if(w.dataset.forced){delete w.dataset.forced;w.classList.remove('max')}
+  if(w.classList.contains('max'))return;const v=a.snug?null:sizes()[w.dataset.app],n=v?.w?[v.w,v.h]:natural(w.dataset.app,a),W=Math.min(n[0],D.clientWidth-20),H=Math.min(n[1],D.clientHeight-10);w.style.width=W+'px';w.style.height=H+'px';w.style.left=Math.max(0,Math.min(w.offsetLeft,D.clientWidth-W))+'px';w.style.top=Math.max(0,Math.min(w.offsetTop,D.clientHeight-H))+'px'};
 SG.focus=id=>{for(const k in SG.wins){const w=SG.wins[k],on=k==id&&!w.el.hidden;w.el.classList.toggle('act',on);if(on)w.el.style.zIndex=++SG.z;if(on!==w.run){w.run=on;on?w.app.start?.():w.app.stop?.()}}SG.tasks()};
 SG.top=()=>{const v=Object.keys(SG.wins).filter(k=>!SG.wins[k].el.hidden).sort((a,b)=>SG.wins[b].el.style.zIndex-SG.wins[a].el.style.zIndex);SG.focus(v[0])};
 SG.open=id=>{SG.menu(false);const a=SG.apps[id];if(a.saver)return SG.save(id);
   if(SG.wins[id]){SG.wins[id].el.hidden=false;return SG.focus(id)}
   const w=el('section',{className:'win'},`<div class="tb">${SG.svg(a.icon)}<span>${a.name}</span><button class="b hb" aria-label="Help: how to use ${a.name}">Help</button><button class="b" aria-label="Minimize">_</button><button class="b" aria-label="Resize">▢</button><button class="b" aria-label="Close">✕</button></div><div class="body"></div>`);
   w.setAttribute('aria-label',a.name);
-  const D=$('#desk'),n=Object.keys(SG.wins).length,W=Math.min(a.w||640,D.clientWidth-20),H=Math.min(a.h||600,D.clientHeight-10);
+  const D=$('#desk'),n=Object.keys(SG.wins).length,kept=a.snug?null:sizes()[id],nat=kept?.w?[kept.w,kept.h]:natural(id,a),W=Math.round(Math.min(nat[0],D.clientWidth-20)),H=Math.round(Math.min(nat[1],D.clientHeight-10));
   w.style.cssText=`width:${W}px;height:${H}px;left:${Math.max(4,Math.min((D.clientWidth-W)/2+n*24,D.clientWidth-W))}px;top:${Math.max(2,Math.min((D.clientHeight-H)/2+n*18,D.clientHeight-H))}px`;
-  if(small()&&!a.snug)w.classList.add('max');if(small()&&a.snug)w.style.top=Math.max(2,D.clientHeight-H-8)+'px';w.dataset.app=id;
+  if(small()&&!a.snug){w.classList.add('max');w.dataset.forced=1}else if(kept?.m)w.classList.add('max');if(small()&&a.snug)w.style.top=Math.max(2,D.clientHeight-H-8)+'px';w.dataset.app=id;
   const [hb,mi,mx,cl]=w.querySelectorAll('.tb .b');hb.hidden=!SG.HELP[id];hb.onclick=()=>SG.help(id);
-  mi.onclick=()=>{w.hidden=true;SG.top()};mx.onclick=()=>w.classList.toggle('max');cl.onclick=()=>SG.close(id);
+  mi.onclick=()=>{w.hidden=true;SG.top()};const big=()=>{const on=w.classList.toggle('max');delete w.dataset.forced;if(!small()&&!a.snug)recall(id,{m:on?1:0});if(!on)settle_(w)};mx.onclick=big;w.querySelector('.tb').ondblclick=e=>{if(!e.target.closest('button')&&!small()&&!a.snug)big()};
+  if(!a.snug){const r=el('i',{className:'grip'});r.setAttribute('aria-hidden','true');w.append(r);r.onpointerdown=e=>{e.preventDefault();const x=w.offsetWidth-e.clientX,y=w.offsetHeight-e.clientY;r.setPointerCapture(e.pointerId);let moved=false;r.onpointermove=m=>{moved=true;w.style.width=Math.max(330,Math.min(D.clientWidth-w.offsetLeft,m.clientX+x))+'px';w.style.height=Math.max(380,Math.min(D.clientHeight-w.offsetTop,m.clientY+y))+'px'};r.onpointerup=r.onpointercancel=()=>{r.onpointermove=r.onpointerup=r.onpointercancel=null;if(moved)recall(id,{w:w.offsetWidth,h:w.offsetHeight,m:0})}}}cl.onclick=()=>SG.close(id);
   w.addEventListener('pointerdown',()=>{if(!w.classList.contains('act'))SG.focus(id)},true);
   const tb=w.querySelector('.tb');tb.onpointerdown=e=>{if(e.target.closest('button')||w.classList.contains('max'))return;const x=e.clientX-w.offsetLeft,y=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId);
     tb.onpointermove=m=>{w.style.left=Math.max(60-w.offsetWidth,Math.min(D.clientWidth-60,m.clientX-x))+'px';w.style.top=Math.max(0,Math.min(D.clientHeight-40,m.clientY-y))+'px'};
@@ -199,7 +210,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   SG.shortcuts();SG.watch();SG.wall();
   $('#start').onclick=()=>{SG.menu($('#menu').hidden);SG.beep(420,.04)};
   addEventListener('pointerdown',e=>{idleAt=Date.now();if(!$('#menu').hidden&&!e.target.closest('#menu,#start'))SG.menu(false)},true);
-  addEventListener('pointermove',()=>idleAt=Date.now(),{passive:true});addEventListener('keydown',e=>{idleAt=Date.now();if(e.key=='Escape')SG.menu(false)});addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+  addEventListener('pointermove',()=>idleAt=Date.now(),{passive:true});addEventListener('keydown',e=>{idleAt=Date.now();if(e.key?.startsWith('Arrow'))SG.keyed=true;if(e.key=='Escape')SG.menu(false)});addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
   const snd=()=>$('#snd').innerHTML=SG.svg(`<path fill="#2c1630" d="M2 6h3V5h1V4h1V3h2v10H7v-1H6v-1H5v-1H2z"/>`+(SG.sound?'<path fill="#e8567c" d="M11 5h1v6h-1zM13 3h1v10h-1z"/>':'<path fill="#a8707a" d="M11 6h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1z"/>'));
   snd();$('#snd').onclick=()=>{SG.sound=!SG.sound;SG.set('sound',SG.sound);snd();SG.beep()};
   const idl=()=>$('#idle').textContent='Auto screensaver: '+(SG.get('idle',true)?'on':'off');idl();$('#idle').onclick=()=>{SG.set('idle',!SG.get('idle',true));idl()};
@@ -210,7 +221,7 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   $('#rewall').onclick=()=>{if(SG.get('wall',null))SG.set('wall',null);else SG.set('wallno',(SG.get('wallno',0)+1)%SG.walls.length);SG.wall()};
   const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.keys(SG.wins).some(k=>SG.wins[k].run&&!SG.apps[k].quiet)&&!$('#sheet')&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
-  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{SG.wall();if(small())document.querySelectorAll('.win').forEach(w=>{if(!SG.apps[w.dataset.app]?.snug)w.classList.add('max')})},150)});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{SG.wall();document.querySelectorAll('.win').forEach(settle_)},150)});
 };
 </script>
 <script>
@@ -270,14 +281,15 @@ const GUIDE=[['Getting around',['Tap an icon to open it. Programs with a level o
   ['Daily Challenge',['Six puzzles a day, the same for everyone, new at midnight: two card games, Gator Flats, a crossword, a best word and a chess problem.','Play one or all six. Each has its own score board for the day.','Solve at least one each day to keep your row of suns going.']],
   ['The Lighthouse Keeper',['The screensaver starts after two quiet minutes, or whenever you open it.','Tap ✕ to leave it and the small speaker to mute it.','Settings can change the season and the fireworks, or turn the automatic start off.','Leave it running a while. Rare visitors do turn up.']],
   ['On your phone',['On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, use Put this on my home screen in Settings.','The games then play without a connection.','Saved games, scores and folders stay on the device where you made them. Clearing the browser\'s data removes them, so save a backup now and then.']],
+  ['On a tablet or computer',['Games open in larger windows when there is room.','Drag a window by its title bar. Drag its bottom right corner to change its size. Double-click the title bar, or press ▢, to fill the screen.','Each device remembers its own window sizes, so a computer never changes how things look on a phone.','With a keyboard or mouse, the Help button lists the keys for each game.']],
   ['Backing up',['In Settings, Back up and restore puts everything on this device into one file: scores, saved games, folders, notes and pictures.','To move to another phone or computer, open this page there and choose Restore from a file.','On an iPhone, choose Save to Files, and look for it there when restoring.','Restoring replaces what is on the device. Tap Undo right after if you change your mind.','Public scores are kept online, so they need no backup.']]];
-SG.apps.guide={name:'How to use this desktop',w:480,h:640,quiet:true,icon:'<path fill="#0e5a63" d="M2 1h12v14H2z"/><path fill="#1f8a86" d="M4 1h10v13H4z"/><path fill="#fffaf0" d="M5 3h8v9H5z"/><path fill="#e8567c" d="M7 4h4v1H7zM10 5h1v2h-1zM8 7h2v2H8zM8 10h2v1H8z"/><path fill="#fffaf0" d="M4 14h10v1H4z"/>',
+SG.apps.guide={fixed:true,name:'How to use this desktop',w:480,h:640,quiet:true,icon:'<path fill="#0e5a63" d="M2 1h12v14H2z"/><path fill="#1f8a86" d="M4 1h10v13H4z"/><path fill="#fffaf0" d="M5 3h8v9H5z"/><path fill="#e8567c" d="M7 4h4v1H7zM10 5h1v2h-1zM8 7h2v2H8zM8 10h2v1H8z"/><path fill="#fffaf0" d="M4 14h10v1H4z"/>',
   mount(root){const g=el('div',{className:'guide'});GUIDE.forEach(([t,l],i)=>{const d=el('details',{open:!i}),u=el('ul');d.append(el('summary',{textContent:t}),u);l.forEach(x=>u.append(el('li',{textContent:x})));g.append(d)});root.append(g);return{}}};
 }
 </script>
 <script>
 // Back up and restore: one file with everything this device remembers.
-{const PRE='sg.',SKIP=['build','hsq','bk','gone'],MARK='retro-desktop-backup',FREE=['np','cm','art'],iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+{const PRE='sg.',SKIP=['build','hsq','bk','gone','win'],MARK='retro-desktop-backup',FREE=['np','cm','art'],iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
 const grab=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE)&&!SKIP.includes(k.slice(3)))d[k.slice(3)]=localStorage.getItem(k)}return d};
 // open programs tuck their latest move away first
 const settle=()=>{for(const k in SG.wins){const w=SG.wins[k];w.app.stop?.();if(w.run)w.app.start?.()}};
@@ -317,6 +329,10 @@ SG.restored=()=>{let n,w;try{n=sessionStorage.getItem('sg.note');w=sessionStorag
 </script>
 <script>
 // How to play: one page per program, opened from the Help button in its title bar.
+// keys, shown in Help on devices that have a keyboard or a mouse
+const ALL_='Arrow keys or W A S D';
+SG.KEYS={ski:['Left and Right arrows steer, and Down goes straight.','Space or Up hops.'],pinball:['Left and Right arrows, or Z and M, work the flippers.','Hold Space or Down, then let go, to launch.','Up nudges the table.'],snake:[ALL_+' turn.','P pauses.'],hull:['Left and Right arrows move the boat.','Space or Up launches the pearl.'],dash:['Space or Up jumps.','Down rolls.'],hockey:[ALL_+' move your mallet. The mouse works too.'],ruby:[ALL_+' run and climb.','Space jumps.'],burrow:[ALL_+' move.','Space waits, and Z takes back a step.'],fort:['Left and Right arrows run.','Space or Up jumps, and Down lets go of a ledge.'],skeeter:[ALL_+' turn and walk.','Space sprays.'],tide:['Left and Right arrows move, and Up turns.','Down lowers, and Space drops.','C stows a piece.'],citrus:['Left and Right arrows aim.','Space or Up tosses.'],shells:['Space brings the next wave.'],marsh:['Click a tile first, then the arrow keys move about.','Enter wades, and F marks a gator.'],drift:['Enter plays your word.','Backspace takes back a letter.'],cross:['Type your letters. Backspace erases.','Tab goes to the next clue, and the arrow keys move about.','Click a square twice to switch between across and down.'],town:['The mouse wheel zooms the map.'],calc:['Type numbers and signs as usual. Enter gives the answer.']};
+for(const k of['docks','lily','klondike'])SG.KEYS[k]=['Click a card to send it where it fits, or drag it.'];
 SG.HELP={
 daily:['Solve the same six puzzles as everyone else today.',['New puzzles arrive each midnight.','Heron Klondike and Free Docks: every deal can be won. Gator Flats never needs a guess. Their clocks start at your first move.','Crosscurrents: a small crossword. Check adds 10 seconds, and Reveal keeps you off the score board.','Driftwords: one board, seven letters, one word. Try as many as you like, then hand in your best.','Mangrove Chess: find the move that leads to checkmate on your next turn, whatever the reply. A wrong try adds 15 seconds.','The chess and crossword clocks start when you open them.','You can leave and carry on later the same day. Starting over keeps the time you have used.'],'Solve at least one each day to keep your row of suns going.'],
 docks:['Move all 52 cards home, each suit from ace to king.',['Build columns down in alternating colors.','The four docks at the top left hold one card each.','You may move a run of cards at once if there are enough empty docks and columns.','Tap a card to send it to the best place, or drag it where you like.'],'Every card is face up, so there is no luck after the deal. Keep docks empty as long as you can.'],
@@ -350,7 +366,7 @@ comic:['Make a comic, one panel at a time.',['Tap a panel, then choose a scene a
 notepad:['Keep plain notes.',['Just type. Notes save themselves.','Use the list at the top to switch between notes.','Save makes a text file, and Open reads one.'],'Notes stay in this browser, so save important ones as files.'],
 calc:['Do your sums.',['Multiplication and division come before addition and subtraction.','Tap a line on the paper tape to use its answer again.','M+ and M− change the stored number, MR recalls it, and MC clears it.'],'C clears everything. CE clears only the last number.']};
 SG.help=id=>{const w=SG.wins[id],H=SG.HELP[id],b=w.el.querySelector('.body');if(b.querySelector('.help'))return;w.app.stop?.();const m=el('div',{className:'msg board help'}),ul=el('ul'),ok=el('button',{className:'b',textContent:'Got it'});m.setAttribute('role','dialog');m.setAttribute('aria-label','How to play');
-  H[1].forEach(t=>ul.append(el('li',{textContent:t})));m.append(el('h2',{textContent:SG.apps[id].name}),el('p',{className:'goal',textContent:H[0]}),ul,el('p',{textContent:H[2]}));const r=el('div',{className:'brow'});r.append(ok);m.append(r);ok.onclick=()=>{m.remove();if(SG.wins[id]?.run)SG.wins[id].app.start?.()};b.append(m);ok.focus()};
+  H[1].forEach(t=>ul.append(el('li',{textContent:t})));m.append(el('h2',{textContent:SG.apps[id].name}),el('p',{className:'goal',textContent:H[0]}),ul,el('p',{textContent:H[2]}));if(SG.KEYS[id]&&(SG.keyed||matchMedia('(any-pointer:fine)').matches)){const k=el('ul',{className:'keys'});SG.KEYS[id].forEach(t=>k.append(el('li',{textContent:t})));ul.after(el('p',{className:'goal',textContent:'With a keyboard or mouse'}),k)}const r=el('div',{className:'brow'});r.append(ok);m.append(r);ok.onclick=()=>{m.remove();if(SG.wins[id]?.run)SG.wins[id].app.start?.()};b.append(m);ok.focus()};
 </script>
 <script>
 // High score boards: a top ten for each game, and for each level or layout where that is fairer.
@@ -2736,7 +2752,7 @@ mount(root){
 </script>
 <script>
 // Calculator: multiplies before it adds, keeps a paper tape, and remembers one number.
-SG.add('calc',{name:'Calculator',w:360,h:600,
+SG.add('calc',{fixed:true,name:'Calculator',w:360,h:600,
 icon:'<path fill="#2c1630" d="M2 0h12v16H2z"/><path fill="#f4dcd2" d="M3 1h10v14H3z"/><path fill="#bfe6c4" d="M4 2h8v3H4z"/><path fill="#2c1630" d="M10 3h1v1h-1zM8 3h1v1H8z"/><path fill="#0e5a63" d="M4 6h2v2H4zM7 6h2v2H7zM4 9h2v2H4zM7 9h2v2H7zM4 12h2v2H4zM7 12h2v2H7z"/><path fill="#e8567c" d="M10 6h2v2h-2zM10 9h2v2h-2z"/><path fill="#ffc857" d="M10 12h2v2h-2z"/>',
 mount(root){
   root.append(el('style',{},`.ca{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:3px;width:100%;max-width:460px;margin:0 auto}.ca .tape{flex:1 1 50px;min-height:0;overflow-y:auto;background:#fffaf0;border:2px solid;border-color:var(--edge) var(--hi) var(--hi) var(--edge);display:flex;flex-direction:column;font-size:15px}.ca .tape button{border:0;border-bottom:1px dashed #d9b9b0;background:none;padding:6px 10px;text-align:right;min-height:34px;cursor:pointer;overflow-wrap:anywhere}.ca .tape button:first-child{margin-top:auto}.ca .tape p{margin:auto;color:#74384f}
