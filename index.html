@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ana's Retro Desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Ana's Retro Desktop, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, chess, checkers, three more card games, a word tile game, crosswords, a swamp explorer, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261231-160405">
+<meta name="sg-build" content="20261231-161255">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -61,6 +61,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 #tasks{flex:1;display:flex;gap:3px;overflow:hidden}
 #tasks .b{flex:0 1 150px;justify-content:start;padding:0 7px;min-width:36px}#tasks svg{width:22px;height:22px;flex:none}#tasks span{overflow:hidden;white-space:nowrap}
 #tray{display:flex;align-items:center;gap:2px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:0 8px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#clk{background:none;border:0;padding:0 4px;height:100%;min-height:44px;min-width:78px;font:inherit;font-size:16px;line-height:1.15;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;touch-action:manipulation}#clk>*{display:block}#clk:not(.date)>span,#clk.date>time{display:none}#clk:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}@media(min-width:760px) and (min-height:480px){#clk{cursor:default;font-size:15px;text-align:right}#clk:not(.date)>span,#clk.date>time{display:block}}
 #snd{background:none;border:0;width:40px;height:100%;padding:8px;cursor:pointer}
 #menu{position:absolute;left:max(3px,env(safe-area-inset-left));bottom:calc(52px + var(--sb));width:min(340px,calc(100vw - 6px));max-height:calc(100% - 60px - var(--sb) - env(safe-area-inset-top,0px));overflow:auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--edge) var(--edge) var(--hi);box-shadow:inset -2px -2px var(--lo);padding:3px;z-index:9600}
 #menu[hidden],#phone[hidden]{display:none}
@@ -77,7 +78,7 @@ input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:d
 </style>
 <main id="desk"><canvas id="wall"></canvas><div id="icons"></div><div id="wins"></div></main>
 <nav id="menu" hidden><header>Ana's Retro Desktop</header><a id="shop" href="https://anagarciaphoto.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7a4a2a" d="M1 2h14v12H1z"/><path fill="#fffaf0" d="M2 3h12v10H2z"/><path fill="#f08a5d" d="M3 4h10v4H3z"/><path fill="#ffe08a" d="M7 6h4v2H7z"/><path fill="#0e5a63" d="M3 8h10v4H3z"/><path fill="#ffc857" d="M6 9h6v1H6zM7 11h4v1H7z"/></svg><span>Visit Ana Garcia Photography's Gallery<small>Fine Art Prints of Florida and beyond</small></span></a><h3>Programs</h3><div id="progs"></div><h3>Desktop</h3><div class="tools" style="padding:4px 6px 2px"><button class="b" id="newf">New folder</button><button class="b" id="tidy">Tidy into folders</button><button class="b" id="spread">Show every icon</button></div><h3>Settings</h3><div class="tools" style="padding:4px 6px 6px"><button class="b" id="guide">How to use this desktop</button><button class="b" id="bkup">Back up and restore</button><button class="b" id="idle"></button><button class="b" id="season"></button><button class="b" id="fwk"></button><button class="b" id="isnd"></button><button class="b" id="rewall">Wallpaper</button><button class="b" id="phone" hidden>Put this on my home screen</button></div></nav>
-<footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><time id="clk"></time></div></footer>
+<footer id="bar"><button class="b" id="start" aria-expanded="false"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffc857" d="M4 4h8v1h1v5H3V5h1z"/><path fill="#0e5a63" d="M1 10h14v2H1zM3 13h10v1H3z"/><path fill="#3f7d3a" d="M2 3h1v7H2zM4 6h1v4H4zM13 2h1v8h-1zM11 5h1v5h-1z"/></svg>Start</button><div id="tasks"></div><div id="tray"><button id="snd" aria-label="Sound"></button><button id="clk"><time></time><span></span></button></div></footer>
 <div id="saver" hidden></div>
 <script>
 // PUBLIC SCORE BOARDS: put your Firebase project ID between the quotes, for example "sawgrass-1a2b3".
@@ -219,7 +220,9 @@ SG.boot=()=>{ // programs added since the last visit go onto the desktop once
   const fw=()=>$('#fwk').textContent='Fireworks: '+(SG.get('fwk',false)?'every night':'holidays');fw();$('#fwk').onclick=()=>{SG.set('fwk',!SG.get('fwk',false));fw()};SG.phone();
   $('#guide').onclick=()=>SG.open('guide');$('#bkup').onclick=()=>{SG.menu(false);SG.backup()};SG.restored();SG.arrive();for(const[i,f]of[['#newf',()=>SG.newFolder()],['#tidy',SG.tidyDesk],['#spread',SG.spreadDesk]])$(i).onclick=()=>{SG.menu(false);f()};
   $('#rewall').onclick=()=>{if(SG.get('wall',null))SG.set('wall',null);else SG.set('wallno',(SG.get('wallno',0)+1)%SG.walls.length);SG.wall()};
-  const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.keys(SG.wins).some(k=>SG.wins[k].run&&!SG.apps[k].quiet)&&!$('#sheet')&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
+  const ck=$('#clk');ck.classList.toggle('date',SG.get('clk',false));ck.onclick=()=>{if(small()){SG.set('clk',ck.classList.toggle('date'));SG.beep(520,.03);face()}};
+  const face=()=>{const n=new Date,h=n.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),long=n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'});ck.children[0].textContent=h;ck.children[1].textContent=n.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});ck.title=long;ck.setAttribute('aria-label',`${h}, ${long}`+(small()?'. Tap to switch between time and date':''))};
+  addEventListener('resize',face);const tick=()=>{face();if(SG.get('idle',true)&&!saver&&!document.hidden&&!Object.keys(SG.wins).some(k=>SG.wins[k].run&&!SG.apps[k].quiet)&&!$('#sheet')&&Date.now()-idleAt>120000)SG.save('keeper')};tick();setInterval(tick,5000);
   document.addEventListener('visibilitychange',()=>{for(const k in SG.wins)if(SG.wins[k].run)document.hidden?SG.wins[k].app.stop?.():SG.wins[k].app.start?.()});
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{SG.wall();document.querySelectorAll('.win').forEach(settle_)},150)});
 };
@@ -274,7 +277,7 @@ function land(q,t){if(!t)return;const F=isF(q),ic=t.closest('.ic'),g=t.closest('
 document.addEventListener('touchmove',e=>{if(lift)e.preventDefault()},{passive:false});
 SG.drawDesk=()=>{const I=$('#icons');I.textContent='';for(const q of D)I.append(button(q))};
 // ---- the guide, opened from Settings in the Start menu
-const GUIDE=[['Getting around',['Tap an icon to open it. Programs with a level or a place to keep will remember it.','Start lists every program, in five folders, with a word on what each one is. Tap a folder to open it.','At the top of each window, _ tucks it away, ▢ changes its size and ✕ closes it.','Tap a name in the bar at the bottom to bring a window back.','Every game has a yellow Help button with its own instructions.']],
+const GUIDE=[['Getting around',['Tap an icon to open it. Programs with a level or a place to keep will remember it.','Start lists every program, in five folders, with a word on what each one is. Tap a folder to open it.','At the top of each window, _ tucks it away, ▢ changes its size and ✕ closes it.','Tap a name in the bar at the bottom to bring a window back.','On a phone, tap the clock to switch between the time and the date. Larger screens show both.','Every game has a yellow Help button with its own instructions.']],
   ['Folders on the desktop',['Tap a folder to open it.','To move a program, press and hold its icon, then drag it onto a folder, out to the desktop or to a new spot.','Or press and hold, then let go, to pick from a list of places. On a computer, right-click.','To make your own, tap Start, then New folder. Name it and tick what belongs inside.','Inside a folder, Add or remove, Rename and Delete are along the top. Deleting a folder never deletes a program.','Changed your mind? Tap Undo in the notice at the bottom.']],
   ['Shortcuts',['In the Start menu, the button beside each program puts it on the desktop or takes it off.','Tidy into folders goes back to the five original folders.','Show every icon takes everything out of its folder.']],
   ['High scores',['When a score earns a place, type a name and save it. A nickname is wise, because anyone can see the public board.','Everyone shows the public board. This device shows your own.','Without a connection, up to 12 scores wait and are sent when you are back online.']],
@@ -289,7 +292,7 @@ SG.apps.guide={fixed:true,name:'How to use this desktop',w:480,h:640,quiet:true,
 </script>
 <script>
 // Back up and restore: one file with everything this device remembers.
-{const PRE='sg.',SKIP=['build','hsq','bk','gone','win'],MARK='retro-desktop-backup',FREE=['np','cm','art'],iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+{const PRE='sg.',SKIP=['build','hsq','bk','gone','win','clk'],MARK='retro-desktop-backup',FREE=['np','cm','art'],iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
 const grab=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE)&&!SKIP.includes(k.slice(3)))d[k.slice(3)]=localStorage.getItem(k)}return d};
 // open programs tuck their latest move away first
 const settle=()=>{for(const k in SG.wins){const w=SG.wins[k];w.app.stop?.();if(w.run)w.app.start?.()}};
