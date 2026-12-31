@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ana's Retro Desktop</title>
 <meta name="claude:search" content="A playable 1990s-style retro computer desktop called Ana's Retro Desktop, with a Start menu, taskbar, windows and desktop shortcuts. It runs original programs: a daily puzzle challenge, chess, checkers, three more card games, a word tile game, crosswords, a swamp explorer, Klondike solitaire, a marsh-clearing logic puzzle, a paint program, a downhill skiing flamingo, a moonlit pinball table, an owl puzzle adventure, a canal-laying puzzle, tile matching, a snake game, a timber stacking game, a fruit shooter, an island town builder, a raccoon platformer, an 1880s mail walk, a first-person bug maze, a barnacle-breaking paddle game, a shell-matching beach, an armadillo runner, a table hockey ladder, a comic strip maker, a notepad, a calculator, top-ten high score boards and a lighthouse keeper screensaver with seasons, New Year's fireworks, music, sound effects and surprise visitors. Light seafoam desktop with a choice of plain wallpapers, made for phones and computers.">
-<meta name="sg-build" content="20261231-170417">
+<meta name="sg-build" content="20261231-174118">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -262,7 +262,7 @@ SG.spreadDesk=()=>change(()=>D=SG.order.slice(),'Every program is on the desktop
 // ---- a folder opens as a small window, so the desktop stays in reach
 SG.openDir=f=>{const id='dir_'+f,q=dir(f);if(!q)return;SG.apps[id]={name:q.n,icon:icon(q),w:370,h:tall(q),quiet:true,snug:true,mount(root){const t=el('div',{className:'tools'}),g=el('div',{className:'fgrid'});g.dataset.dir=f;for(const[n,fn]of[['Add or remove',choose],['Rename',rename],['Delete',drop]]){const b=el('button',{className:'b',textContent:n});b.onclick=()=>fn(f);t.append(b)}root.append(t,g);
     const fill=()=>{const q=dir(f),w=SG.wins[id]?.el;g.textContent='';q.ids.forEach(i=>g.append(button(i)));if(!q.ids.length)g.append(el('p',{textContent:'Nothing here yet. Tap Add or remove, or drag a shortcut in.'}));SG.apps[id].name=q.n;SG.apps[id].icon=icon(q);if(w){w.querySelector('.tb span').textContent=q.n;w.querySelector('.tb svg').outerHTML=SG.svg(icon(q));w.setAttribute('aria-label',q.n);if(!w.classList.contains('max')){const H=$('#desk').clientHeight,h=Math.min(tall(q),H-10);w.style.height=h+'px';if(innerWidth<760||w.offsetTop+h>H)w.style.top=Math.max(2,H-h-8)+'px'}SG.tasks()}};fill();return{fill}}};SG.open(id)};
-const tall=q=>116+Math.max(1,Math.ceil(q.ids.length/4))*100;
+const tall=q=>{const n=Math.ceil(q.ids.length/4);return 116+(n>4?4.45:Math.max(2,n))*100};
 // ---- icons: tap to open; hold, then drag to move or let go for choices
 let hold=0,lift=null,skip=0,kind='mouse';
 const button=q=>{const F=isF(q),b=el('button',{className:'ic'+(F?' dir':'')},SG.svg(F?icon(q):SG.apps[q].icon)+'<span></span>');b.lastChild.textContent=F?q.n:SG.apps[q].name;if(F){b.dataset.f=q.f;b.setAttribute('aria-label',`${q.n}, folder with ${q.ids.length} programs`)}else b.dataset.id=q;
