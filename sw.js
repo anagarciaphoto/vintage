@@ -1,4 +1,4 @@
-// Sawgrass offline helper. It keeps the last copy of the page so the games open without a connection.
+// Ana's Retro Desktop offline helper. It keeps the last copy of the page so the games open without a connection.
 // With a connection, the newest page always comes first, so there is nothing to change here when index.html is updated.
 const NAME = 'sawgrass-1', FONT = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap';
 const HOME = new URL('./', self.location).href;
@@ -32,7 +32,9 @@ self.addEventListener('activate', e => {
 // The page: ask the network first, and fall back to the kept copy if it fails or is slow.
 async function page() {
   const c = await caches.open(NAME), kept = await c.match(HOME);
-  const net = fetch(HOME, { cache: 'no-cache' }).then(async r => {
+  // If this address ever forwards to a new one, the kept page stays up and offers to move everything across.
+  const net = fetch(HOME, { cache: 'no-cache', redirect: 'manual' }).then(async r => {
+    if (r.type === 'opaqueredirect') return kept || r;
     if (r.ok) await c.put(HOME, r.clone());
     return r;
   });

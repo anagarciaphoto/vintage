@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Sawgrass",
-  "short_name": "Sawgrass",
+  "name": "Ana's Retro Desktop",
+  "short_name": "Retro Desktop",
   "description": "A retro desktop of original games, with a lighthouse keeper screensaver.",
   "start_url": "./",
   "scope": "./",
